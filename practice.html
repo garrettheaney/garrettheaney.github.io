@@ -507,6 +507,122 @@ dialog.sheet[open]{animation:sheetin .35s cubic-bezier(.2,.7,.2,1)}
 .sbody .sh{padding-right:0}
 .sbody section.stop{padding-bottom:0}
 @media(prefers-reduced-motion:reduce){dialog.sheet[open]{animation:none}.card{transition:none}}
+
+/* ===== PRACTICE: TYPE REVISION (textbook / study guide, with a brutalist nod) ===== */
+/* Fonts: Helvetica stack for everything, DotGothic16 for labels and folios, Shippori Mincho for kanji only. */
+.p-practice{--rule-h:4px}
+
+/* hero */
+.p-practice .stop-hero h1{font-size:clamp(3.8rem,14vw,11rem);line-height:.86;letter-spacing:-.055em}
+.p-practice .stop-hero .band{height:.7rem;border-radius:0;margin:clamp(1.1rem,2.6vw,1.8rem) 0 1.3rem}
+.p-practice .lede{color:var(--ink);font-size:clamp(1.35rem,2.3vw,1.75rem);line-height:1.4;letter-spacing:-.01em;max-width:34rem}
+
+/* contents (the five section cards, set as a book's table of contents) */
+.toc-head{display:flex;justify-content:space-between;gap:1rem;margin:clamp(.6rem,2vw,1.4rem) var(--pad) 0 0;padding:.75rem 0;border-top:6px solid var(--ink);font:400 .95rem/1 var(--dots);letter-spacing:.14em;text-transform:uppercase}
+.toc-head span:last-child{color:var(--green)}
+.p-practice .cards{display:block;margin:0 var(--pad) 0 0;padding:0;counter-reset:toc;border-bottom:6px solid var(--ink)}
+.p-practice .cards li,.p-practice .cards li:nth-child(n+4),.p-practice .cards li:last-child{display:block;grid-column:auto;counter-increment:toc}
+.p-practice .cards li+li{border-top:2px solid var(--ink)}
+.p-practice .card{display:grid;grid-template-columns:clamp(4rem,10vw,8rem) minmax(0,1fr) clamp(7rem,15vw,11rem);grid-template-areas:"n h f" "n d f" "n m f";column-gap:clamp(1rem,3vw,2.6rem);row-gap:.55rem;align-items:start;width:100%;padding:clamp(1.4rem,3vw,2.4rem) 0;border:0;border-radius:0;background:#fff;box-shadow:none;transform:none;transition:none}
+.p-practice .card:hover,.p-practice .card:focus-visible{border:0;box-shadow:none;transform:none;background:#fff}
+.p-practice .card:focus-visible{outline-offset:-4px}
+.p-practice .ct{display:contents}
+.p-practice .cn{grid-area:n;font:700 clamp(3.2rem,8.5vw,6.8rem)/.8 var(--sans);letter-spacing:-.06em;color:var(--ink);transition:color .25s}
+.p-practice .ch{grid-area:h;font-size:clamp(1.9rem,3.6vw,3.1rem);font-weight:700;letter-spacing:-.03em;line-height:1.02;text-underline-offset:.14em;text-decoration-thickness:.09em;text-decoration-color:transparent;text-decoration-line:underline;transition:text-decoration-color .2s}
+.p-practice .cd{grid-area:d;margin:0;max-width:35rem;color:var(--ink);font-family:var(--read);font-size:clamp(1.15rem,1.55vw,1.3rem);line-height:1.55}
+.p-practice .cm{grid-area:m;margin:.5rem 0 0;padding:0;font:400 .95rem/1 var(--dots);letter-spacing:.12em;text-transform:uppercase}
+.p-practice .cm::after{content:"\2192";display:inline-block;margin-left:.7rem;transition:transform .2s}
+.p-practice .card:hover .cm::after,.p-practice .card:focus-visible .cm::after{transform:translateX(.4rem)}
+.p-practice .card:hover .cn,.p-practice .card:focus-visible .cn,.p-practice .card:hover .cm,.p-practice .card:focus-visible .cm{color:var(--hc)}
+.p-practice .card:hover .ch,.p-practice .card:focus-visible .ch{text-decoration-color:var(--hc)}
+.p-practice .cov{grid-area:f;position:relative;display:grid;place-items:center;height:auto;width:100%;aspect-ratio:1;padding:14%;border:2px solid var(--ink);border-radius:0;background:#fff;transition:border-color .25s}
+.p-practice .cov svg{width:100%;height:auto;stroke-width:2.8}
+.p-practice .cov svg.wide{width:100%;stroke-width:2}
+.p-practice .cov::after{content:"Fig. " counter(toc,decimal-leading-zero);position:absolute;left:-2px;bottom:-2px;background:var(--ink);color:#fff;font:400 .8rem/1 var(--dots);letter-spacing:.1em;text-transform:uppercase;padding:.35rem .55rem}
+.p-practice .card:hover .cov,.p-practice .card:focus-visible .cov{background:#fff;border-color:var(--hc)}
+.p-practice .card:hover .cov::after,.p-practice .card:focus-visible .cov::after{background:var(--hc)}
+@media(max-width:40rem){
+  .p-practice .card{grid-template-columns:minmax(0,1fr) 6rem;grid-template-areas:"n f" "h h" "d d" "m m";row-gap:.7rem}
+  .p-practice .cn{font-size:4rem}
+  .p-practice .ch{font-size:2rem;margin-top:.4rem}
+  .p-practice .cov{padding:10% 10% 24%}
+  .p-practice .cov::after{font-size:.62rem;padding:.28rem .4rem}
+}
+
+/* section headings: chapter openers */
+section.stop#shobogenzo{border-top:0}
+.p-practice .sh{border-top:6px solid var(--ink);padding-top:clamp(1.2rem,3vw,2rem);margin-top:clamp(2.5rem,6vw,4.5rem)}
+.p-practice .sbody .sh{border-top:0;margin-top:0;padding-top:clamp(1.8rem,4vw,3rem)}
+.p-practice h2.sign{background:none;color:var(--ink);border-radius:0;padding:0;gap:clamp(.7rem,1.6vw,1.2rem);margin:0 0 1rem;font-size:clamp(2.4rem,6.4vw,5rem);line-height:.95;letter-spacing:-.045em}
+.p-practice h2.sign .bul{font-size:.5em}
+.p-practice h2.sign .bul.hkb{font-size:.42em}
+.p-practice .sum{color:var(--ink);font-size:clamp(1.2rem,1.9vw,1.5rem);line-height:1.4;max-width:38rem}
+
+/* parts of the Shobogenzo */
+.p-practice .ph{border-top:6px solid var(--ink);margin-top:clamp(2rem,5vw,3.5rem);padding:1.1rem var(--pad) 1.2rem 0}
+.p-practice .ph h3{display:flex;flex-direction:column;gap:.7rem;margin:0 0 .5rem;font-size:clamp(2.2rem,5.4vw,4.2rem);line-height:.95;letter-spacing:-.045em}
+.p-practice .ph h3 .pn{font:400 .95rem/1 var(--dots);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.p-practice .ph p{margin:0;color:var(--ink);max-width:36rem;font-size:clamp(1.15rem,1.6vw,1.3rem);line-height:1.45}
+
+/* fascicle index rows */
+.p-practice details.f{border-top:1px solid var(--ink)}
+.p-practice .ph+details.f{border-top:2px solid var(--ink)}
+.p-practice details.f>summary{grid-template-columns:clamp(2.6rem,5vw,3.6rem) minmax(0,1.15fr) minmax(0,1fr) 1.6rem;column-gap:clamp(.8rem,2vw,1.6rem);row-gap:.25rem;align-items:baseline;padding:1.05rem var(--pad) 1.05rem 0}
+.p-practice details.f>summary::after{font-weight:400;font-size:1.7rem;line-height:1}
+.p-practice .f .n{display:block;width:auto;height:auto;border-radius:0;background:none;color:var(--green);font:400 1.15rem/1 var(--dots);letter-spacing:.06em}
+.p-practice .f .rt{font-size:clamp(1.45rem,2.7vw,2.2rem);letter-spacing:-.03em;line-height:1.05}
+.p-practice .f .et{font-size:clamp(1.02rem,1.4vw,1.18rem);line-height:1.3;color:var(--mute)}
+@media(max-width:46rem){
+  .p-practice details.f>summary{grid-template-columns:2.6rem minmax(0,1fr) 1.5rem;align-items:baseline}
+  .p-practice .f .et{grid-column:2/3;grid-row:2}
+  .p-practice details.f>summary::after{grid-column:3;grid-row:1}
+}
+.p-practice .f .body{padding:.5rem var(--pad) 2.6rem calc(clamp(2.6rem,5vw,3.6rem) + clamp(.8rem,2vw,1.6rem))}
+@media(max-width:46rem){.p-practice .f .body{padding-left:0}}
+
+/* the takeaway: a key-idea opener */
+.p-practice .f .lesson{background:#fff;color:var(--ink);border-radius:0;border-top:var(--rule-h) solid var(--ink);padding:.9rem 0 1.1rem;font-size:clamp(1.45rem,2.4vw,1.9rem);line-height:1.22;letter-spacing:-.02em;max-width:var(--m)}
+.p-practice .f .lesson .d{font:400 .85rem/1 var(--dots);letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:.7rem}
+
+/* running text: a drop cap opens each entry */
+.p-practice .f .lesson+p::first-letter{float:left;font-weight:700;font-size:5.3em;line-height:.72;padding:.08em .08em 0 0;margin-left:-.03em;color:var(--green);letter-spacing:0}
+.p-practice .f .lesson+p::after{content:"";display:block;clear:both}
+
+/* quotes, discernment, sidenotes */
+.p-practice .f .qs .lab,.p-practice .box strong{font:400 .85rem/1 var(--dots);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.p-practice .f .qs .lab{margin-bottom:.7rem}
+.p-practice .f .qs blockquote{font:500 clamp(1.3rem,2vw,1.55rem)/1.4 var(--sans);letter-spacing:-.012em;border-left:var(--rule-h) solid var(--green);padding:.1rem 0 .1rem 1.2rem}
+.p-practice .f .disc{border:0;border-top:1px solid var(--ink);border-radius:0;padding:1rem 0 0;font-size:1.2rem;line-height:1.5}
+.p-practice .f .disc strong{font:400 .85rem/1 var(--dots);letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-right:.6rem}
+.p-practice .box{background:#fff;border:0;border-left:var(--rule-h) solid var(--green);border-radius:0;padding:.15rem 0 .2rem 1.1rem;font-size:1.15rem;line-height:1.5}
+.p-practice .box strong{margin-bottom:.55rem}
+
+/* tiles and path factors */
+.p-practice .tile{border-radius:0;border-width:2px}
+.p-practice .tile .num{letter-spacing:-.06em}
+.p-practice .tile .sm{font-size:1rem;opacity:1}
+.p-practice .tile:hover{transform:none}
+.p-practice .pp h3{letter-spacing:-.035em;line-height:1}
+.p-practice .pp .tag{background:none;color:var(--ink);border-radius:0;padding:0;font:400 .95rem/1 var(--dots);letter-spacing:.14em;text-transform:uppercase}
+
+/* profile plates and numbered lists */
+.p-practice .id{border:0;border-top:6px solid var(--ink);border-bottom:2px solid var(--ink);border-radius:0;padding:1.4rem 0;margin-right:var(--pad)}
+.p-practice .id h3{margin:0;font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:.95;letter-spacing:-.045em}
+.p-practice .id .yr{margin-top:.8rem}
+.p-practice .id dt{font:400 .85rem/1 var(--dots);letter-spacing:.14em;color:var(--green);margin-top:.9rem}
+.p-practice .id dd{font-weight:700;font-size:1.15rem}
+.p-practice .id>p{border-top:1px solid var(--ink);color:var(--ink)}
+.p-practice ul.o{counter-reset:o;margin-right:var(--pad)}
+.p-practice .id{margin-bottom:0}
+.p-practice ul.o>li:first-child{border-top:0}
+.p-practice ul.o>li{counter-increment:o;border-top:2px solid var(--ink);grid-template-columns:minmax(0,15rem) minmax(0,1fr);padding:1.3rem 0 1.5rem}
+.p-practice ul.o>li>strong::before{content:"\00A7 " counter(o,decimal-leading-zero);display:block;margin-bottom:.6rem;font:400 .9rem/1 var(--dots);letter-spacing:.14em;color:var(--green)}
+.p-practice ul.o>li>strong{letter-spacing:-.03em}
+@media(max-width:46rem){.p-practice ul.o>li{grid-template-columns:1fr}}
+
+/* sheet bar and footnote */
+.p-practice .sbar{border-bottom:2px solid var(--ink)}
+.p-practice .note{border-top:2px solid var(--ink);color:var(--mute);padding-top:1.2rem}
 </style>
 <noscript><style>dialog.sheet{display:block;position:static;width:auto;height:auto}.sbar,.gallery{display:none}</style></noscript>
 </head>
@@ -540,7 +656,7 @@ dialog.sheet[open]{animation:sheetin .35s cubic-bezier(.2,.7,.2,1)}
   
   <p class="lede">Dōgen, the Four Noble Truths, Brad Warner, and how to tell truth from delusion. Yours included.</p>
   
-</header><section class="gallery" aria-label="Practice sections"><ul class="cards"><li><button type="button" class="card" data-open="truths" aria-haspopup="dialog"><span class="cov"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M14 76H38L58 56H86" style="stroke:var(--ink)"/><circle cx="14" cy="76" r="5.5" stroke="none" style="fill:var(--ink)"/><circle cx="38" cy="76" r="5.5" stroke="none" style="fill:var(--ink)"/><circle cx="58" cy="56" r="5.5" stroke="none" style="fill:var(--ink)"/><circle cx="86" cy="56" r="10" style="fill:var(--mist);stroke:var(--ink)"/><circle cx="86" cy="56" r="4.5" stroke="none" style="fill:var(--green)"/></svg></span><span class="ct"><span class="cn">01</span><span class="ch">Four noble truths</span></span><span class="cd">The Buddha’s first teaching, run like a medical workup: what hurts, why, can it be fixed, how. Each truth in plain English, in Zen, and through Dōgen.</span><span class="cm">Open section</span></button></li><li><button type="button" class="card" data-open="path" aria-haspopup="dialog"><span class="cov"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="13"/><circle cx="50" cy="50" r="5" stroke="none" style="fill:var(--orange)"/><path d="M63 50L82 50" style="stroke:var(--ink)"/><circle cx="86" cy="50" r="4" stroke="none" style="fill:var(--ink)"/><path d="M59.2 59.2L72.6 72.6" style="stroke:var(--ink)"/><circle cx="75.5" cy="75.5" r="4" stroke="none" style="fill:var(--ink)"/><path d="M50 63L50 82" style="stroke:var(--ink)"/><circle cx="50" cy="86" r="4" stroke="none" style="fill:var(--ink)"/><path d="M40.8 59.2L27.4 72.6" style="stroke:var(--ink)"/><circle cx="24.5" cy="75.5" r="4" stroke="none" style="fill:var(--ink)"/><path d="M37 50L18 50" style="stroke:var(--ink)"/><circle cx="14" cy="50" r="4" stroke="none" style="fill:var(--ink)"/><path d="M40.8 40.8L27.4 27.4" style="stroke:var(--ink)"/><circle cx="24.5" cy="24.5" r="4" stroke="none" style="fill:var(--ink)"/><path d="M50 37L50 18" style="stroke:var(--ink)"/><circle cx="50" cy="14" r="4" stroke="none" style="fill:var(--ink)"/><path d="M59.2 40.8L72.6 27.4" style="stroke:var(--ink)"/><circle cx="75.5" cy="24.5" r="4" stroke="none" style="fill:var(--ink)"/></svg></span><span class="ct"><span class="cn">02</span><span class="ch">The eightfold path</span></span><span class="cd">The fix, in eight parts: wisdom, ethics, concentration. Each gets a Zen translation and a Dōgen tie-in.</span><span class="cm">Open section</span></button></li><li><button type="button" class="card" data-open="dogen" aria-haspopup="dialog"><span class="cov"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M12 58H88L77 76H23Z" style="stroke:var(--ink)"/><rect x="33" y="40" width="34" height="18" rx="2" style="stroke:var(--ink)"/><path d="M42 40V28H58V40" style="stroke:var(--ink)"/><path d="M40 49H44M48 49H52M56 49H60" style="stroke:var(--ink)"/><path d="M10 86Q18 79 26 86T42 86T58 86T74 86T90 86" style="stroke:var(--blue)"/></svg></span><span class="ct"><span class="cn">03</span><span class="ch">Dōgen</span></span><span class="cd">The Sōtō founder (1200–1253) in short: the China trip, the turning point, the return, the Shōbōgenzō.</span><span class="cm">Open section</span></button></li><li><button type="button" class="card" data-open="brad" aria-haspopup="dialog"><span class="cov"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="12" y="36" width="76" height="46" rx="6" style="stroke:var(--ink)"/><path d="M32 36V28Q32 24 36 24H64Q68 24 68 28V36" style="stroke:var(--ink)"/><circle cx="30" cy="61" r="11"/><circle cx="30" cy="61" r="3.5" stroke="none" style="fill:var(--red)"/><circle cx="70" cy="61" r="11"/><circle cx="70" cy="61" r="3.5" stroke="none" style="fill:var(--red)"/><rect x="41" y="46" width="18" height="10" rx="2" style="stroke:var(--ink)"/><path d="M42 67H58" style="stroke:var(--ink)"/></svg></span><span class="ct"><span class="cn">04</span><span class="ch">Brad Warner</span></span><span class="cd">Hardcore punk bassist turned Sōtō priest. His road through Japan and Nishijima, how he teaches, and which books are worth your time.</span><span class="cm">Open section</span></button></li><li><button type="button" class="card" data-open="authenticity" aria-haspopup="dialog"><span class="cov"><svg class="wide" viewBox="0 0 300 130" aria-hidden="true" focusable="false"><g><circle cx="37.5" cy="40" r="13" style="fill:var(--blue)"/><path d="M19.5 84C19.5 70 27.5 62 37.5 62C37.5 62 47.5 70 55.5 84"/><rect x="7.5" y="84" width="60" height="18" rx="3"/></g><g><circle cx="112.5" cy="40" r="13" style="fill:var(--orange)"/><path d="M94.5 84C94.5 70 102.5 62 112.5 62C112.5 62 122.5 70 130.5 84"/><rect x="82.5" y="84" width="60" height="18" rx="3"/></g><g><circle cx="187.5" cy="40" r="13" style="fill:var(--green)"/><path d="M169.5 84C169.5 70 177.5 62 187.5 62C187.5 62 197.5 70 205.5 84"/><rect x="157.5" y="84" width="60" height="18" rx="3"/></g><g><circle cx="262.5" cy="40" r="13" style="fill:var(--red)"/><path d="M244.5 84C244.5 70 252.5 62 262.5 62C262.5 62 272.5 70 280.5 84"/><rect x="232.5" y="84" width="60" height="18" rx="3"/></g></svg></span><span class="ct"><span class="cn">05</span><span class="ch">Authenticity</span></span><span class="cd">How to spot delusion, yours included: how the mind builds a self, the three poisons, verified transmission, and why conduct beats any title.</span><span class="cm">Open section</span></button></li></ul></section><section id="shobogenzo" class="stop">
+</header><section class="gallery" aria-label="Practice sections"><div class="toc-head"><span>Contents</span><span>Five sections</span></div><ul class="cards"><li><button type="button" class="card" data-open="truths" aria-haspopup="dialog"><span class="cov"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M14 76H38L58 56H86" style="stroke:var(--ink)"/><circle cx="14" cy="76" r="5.5" stroke="none" style="fill:var(--ink)"/><circle cx="38" cy="76" r="5.5" stroke="none" style="fill:var(--ink)"/><circle cx="58" cy="56" r="5.5" stroke="none" style="fill:var(--ink)"/><circle cx="86" cy="56" r="10" style="fill:var(--mist);stroke:var(--ink)"/><circle cx="86" cy="56" r="4.5" stroke="none" style="fill:var(--green)"/></svg></span><span class="ct"><span class="cn">01</span><span class="ch">Four noble truths</span></span><span class="cd">The Buddha’s first teaching, run like a medical workup: what hurts, why, can it be fixed, how. Each truth in plain English, in Zen, and through Dōgen.</span><span class="cm">Open section</span></button></li><li><button type="button" class="card" data-open="path" aria-haspopup="dialog"><span class="cov"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="13"/><circle cx="50" cy="50" r="5" stroke="none" style="fill:var(--orange)"/><path d="M63 50L82 50" style="stroke:var(--ink)"/><circle cx="86" cy="50" r="4" stroke="none" style="fill:var(--ink)"/><path d="M59.2 59.2L72.6 72.6" style="stroke:var(--ink)"/><circle cx="75.5" cy="75.5" r="4" stroke="none" style="fill:var(--ink)"/><path d="M50 63L50 82" style="stroke:var(--ink)"/><circle cx="50" cy="86" r="4" stroke="none" style="fill:var(--ink)"/><path d="M40.8 59.2L27.4 72.6" style="stroke:var(--ink)"/><circle cx="24.5" cy="75.5" r="4" stroke="none" style="fill:var(--ink)"/><path d="M37 50L18 50" style="stroke:var(--ink)"/><circle cx="14" cy="50" r="4" stroke="none" style="fill:var(--ink)"/><path d="M40.8 40.8L27.4 27.4" style="stroke:var(--ink)"/><circle cx="24.5" cy="24.5" r="4" stroke="none" style="fill:var(--ink)"/><path d="M50 37L50 18" style="stroke:var(--ink)"/><circle cx="50" cy="14" r="4" stroke="none" style="fill:var(--ink)"/><path d="M59.2 40.8L72.6 27.4" style="stroke:var(--ink)"/><circle cx="75.5" cy="24.5" r="4" stroke="none" style="fill:var(--ink)"/></svg></span><span class="ct"><span class="cn">02</span><span class="ch">The eightfold path</span></span><span class="cd">The fix, in eight parts: wisdom, ethics, concentration. Each gets a Zen translation and a Dōgen tie-in.</span><span class="cm">Open section</span></button></li><li><button type="button" class="card" data-open="dogen" aria-haspopup="dialog"><span class="cov"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M12 58H88L77 76H23Z" style="stroke:var(--ink)"/><rect x="33" y="40" width="34" height="18" rx="2" style="stroke:var(--ink)"/><path d="M42 40V28H58V40" style="stroke:var(--ink)"/><path d="M40 49H44M48 49H52M56 49H60" style="stroke:var(--ink)"/><path d="M10 86Q18 79 26 86T42 86T58 86T74 86T90 86" style="stroke:var(--blue)"/></svg></span><span class="ct"><span class="cn">03</span><span class="ch">Dōgen</span></span><span class="cd">The Sōtō founder (1200–1253) in short: the China trip, the turning point, the return, the Shōbōgenzō.</span><span class="cm">Open section</span></button></li><li><button type="button" class="card" data-open="brad" aria-haspopup="dialog"><span class="cov"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="12" y="36" width="76" height="46" rx="6" style="stroke:var(--ink)"/><path d="M32 36V28Q32 24 36 24H64Q68 24 68 28V36" style="stroke:var(--ink)"/><circle cx="30" cy="61" r="11"/><circle cx="30" cy="61" r="3.5" stroke="none" style="fill:var(--red)"/><circle cx="70" cy="61" r="11"/><circle cx="70" cy="61" r="3.5" stroke="none" style="fill:var(--red)"/><rect x="41" y="46" width="18" height="10" rx="2" style="stroke:var(--ink)"/><path d="M42 67H58" style="stroke:var(--ink)"/></svg></span><span class="ct"><span class="cn">04</span><span class="ch">Brad Warner</span></span><span class="cd">Hardcore punk bassist turned Sōtō priest. His road through Japan and Nishijima, how he teaches, and which books are worth your time.</span><span class="cm">Open section</span></button></li><li><button type="button" class="card" data-open="authenticity" aria-haspopup="dialog"><span class="cov"><svg class="wide" viewBox="0 0 300 130" aria-hidden="true" focusable="false"><g><circle cx="37.5" cy="40" r="13" style="fill:var(--blue)"/><path d="M19.5 84C19.5 70 27.5 62 37.5 62C37.5 62 47.5 70 55.5 84"/><rect x="7.5" y="84" width="60" height="18" rx="3"/></g><g><circle cx="112.5" cy="40" r="13" style="fill:var(--orange)"/><path d="M94.5 84C94.5 70 102.5 62 112.5 62C112.5 62 122.5 70 130.5 84"/><rect x="82.5" y="84" width="60" height="18" rx="3"/></g><g><circle cx="187.5" cy="40" r="13" style="fill:var(--green)"/><path d="M169.5 84C169.5 70 177.5 62 187.5 62C187.5 62 197.5 70 205.5 84"/><rect x="157.5" y="84" width="60" height="18" rx="3"/></g><g><circle cx="262.5" cy="40" r="13" style="fill:var(--red)"/><path d="M244.5 84C244.5 70 252.5 62 262.5 62C262.5 62 272.5 70 280.5 84"/><rect x="232.5" y="84" width="60" height="18" rx="3"/></g></svg></span><span class="ct"><span class="cn">05</span><span class="ch">Authenticity</span></span><span class="cd">How to spot delusion, yours included: how the mind builds a self, the three poisons, verified transmission, and why conduct beats any title.</span><span class="cm">Open section</span></button></li></ul></section><section id="shobogenzo" class="stop">
 <div class="sh"><h2 class="sign"><span class="bul line hkb" lang="ja" aria-hidden="true">正</span>Shōbōgenzō</h2><p class="sum">The Treasury of the True Dharma Eye, one entry per fascicle. Each has the takeaway, a short summary, and a few paraphrased lines.</p></div>
 <div class="ctl">
 <input id="find" type="search" placeholder="Filter by name" aria-label="Filter fascicles">
@@ -548,7 +664,7 @@ dialog.sheet[open]{animation:sheetin .35s cubic-bezier(.2,.7,.2,1)}
 <button type="button" class="lite" id="closeall">Collapse all</button>
 <span id="count" aria-live="polite"></span>
 </div>
-<div class="ph"><h3 class="d">Part one: the seventy-five</h3><p>Dōgen’s own arrangement, in order.</p></div>
+<div class="ph"><h3 class="d"><span class="pn">Part one</span><span class="sr">: </span>The seventy-five</h3><p>Dōgen’s own arrangement, in order.</p></div>
 <details class="f" id="f-genjokoan" data-s="genjōkōan actualizing the fundamental point">
 <summary class="lite"><span class="n d">01</span><span class="rt d"><span class="hk" lang="ja" aria-hidden="true">現</span>Genjōkōan</span><span class="et">Actualizing the Fundamental Point</span></summary>
 <div class="body">
@@ -1224,7 +1340,7 @@ dialog.sheet[open]{animation:sheetin .35s cubic-bezier(.2,.7,.2,1)}
 <p class="disc"><strong>Discernment.</strong> The outward form isn’t the proof. Dōgen asks whether the inward turn has really happened.</p>
 </div>
 </details>
-<div class="ph"><h3 class="d">Part two: the late twelve</h3><p>Written late in life. The last entry closes the collection.</p></div>
+<div class="ph"><h3 class="d"><span class="pn">Part two</span><span class="sr">: </span>The late twelve</h3><p>Written late in life. The last entry closes the collection.</p></div>
 <details class="f" id="f-shukke-kudoku" data-s="shukke kudoku the merit of leaving home">
 <summary class="lite"><span class="n d">01</span><span class="rt d"><span class="hk" lang="ja" aria-hidden="true">功</span>Shukke kudoku</span><span class="et">The Merit of Leaving Home</span></summary>
 <div class="body">
@@ -1333,7 +1449,7 @@ dialog.sheet[open]{animation:sheetin .35s cubic-bezier(.2,.7,.2,1)}
 <p class="disc"><strong>Discernment.</strong> Dōgen’s last word is practical and checkable. You can tell within a day whether you’re doing it.</p>
 </div>
 </details>
-<div class="ph"><h3 class="d">Part three: printed alongside</h3><p>Texts traditional editions include with the Shōbōgenzō.</p></div>
+<div class="ph"><h3 class="d"><span class="pn">Part three</span><span class="sr">: </span>Printed alongside</h3><p>Texts traditional editions include with the Shōbōgenzō.</p></div>
 <details class="f" id="f-bendowa" data-s="bendōwa a talk on endeavoring in the way">
 <summary class="lite"><span class="n d">01</span><span class="rt d"><span class="hk" lang="ja" aria-hidden="true">辨</span>Bendōwa</span><span class="et">A Talk on Endeavoring in the Way</span></summary>
 <div class="body">
