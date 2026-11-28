@@ -378,10 +378,9 @@ details.f[open] .body{animation:openb .5s cubic-bezier(.2,.6,.3,1) both}
 @media print{.top,#menu,#doors,.strip,.nextstop,.rail{display:none!important}}
 
 
-/* ===== ART: BRUTAL PLATES ===== */
+/* ===== ART: INDEX + FULL-SCREEN PLATE ===== */
 body.p-art main.route{max-width:none;padding-left:0;margin:0}
 body.p-art .rail{display:none}
-body.p-art .hero::before,body.p-art .stop::before{display:none}
 :root{--tight:-.055em}
 
 /* hero */
@@ -394,101 +393,63 @@ body.p-art .hero::before,body.p-art .stop::before{display:none}
 .ahero .row .big{font-size:clamp(3rem,11vw,10rem);font-weight:700;line-height:.8;letter-spacing:var(--tight);color:var(--red)}
 .ahero .row .big small{display:block;font-family:var(--dots);font-size:.9rem;letter-spacing:.1em;color:var(--ink);font-weight:400;margin-top:.5rem;text-align:right}
 
-/* plates */
-.plates{display:block}
-.plate{position:relative;padding:clamp(1.5rem,4vw,3.5rem) var(--pad) clamp(2.5rem,7vw,6rem);border-bottom:6px solid var(--ink);scroll-margin-top:0}
-.plate .meta{display:flex;justify-content:space-between;gap:1rem;font-family:var(--dots);font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;border-bottom:4px solid var(--ink);padding-bottom:.6rem;margin-bottom:clamp(1rem,3vw,2rem)}
-.plate .num{display:block;font-weight:700;font-size:clamp(5rem,24vw,24rem);line-height:.74;letter-spacing:-.075em;color:var(--red);margin-left:-.04em}
-.plate .ttl{margin:0;font-weight:700;text-transform:uppercase;font-size:clamp(2.6rem,10.5vw,11rem);line-height:.84;letter-spacing:var(--tight);color:var(--ink);overflow-wrap:anywhere;hyphens:none}
-.plate .head{display:block}
-.plate .ttl.long{font-size:clamp(2.2rem,8vw,8.4rem)}
-.plate .frame{display:flex;align-items:center;justify-content:center;background:#fff;border:0;padding:clamp(1.4rem,6vw,6rem) clamp(0rem,3vw,3rem);cursor:zoom-in;text-decoration:none;position:relative;min-width:0}
-.plate .frame img{display:block;width:auto;height:auto;max-width:min(100%,var(--mw,100%));max-height:84vh;object-fit:contain;box-shadow:0 2px 2px rgba(20,23,26,.12),0 18px 40px rgba(20,23,26,.2)}
-.plate .frame::after{content:"View full screen \2197";position:absolute;right:0;bottom:0;background:var(--ink);color:#fff;font-family:var(--dots);letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;padding:.45rem .8rem;opacity:0;transition:opacity .2s}
-.plate .frame:hover::after,.plate .frame:focus-visible::after{opacity:1}
-.plate .frame:focus-visible{outline-offset:-8px}
-
-/* wide: type on top, image full width */
-.plate.land .head{margin-bottom:clamp(1.4rem,4vw,3rem);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;column-gap:clamp(1rem,3vw,3rem)}
-/* tall + square: image beside type, alternating sides */
-.plate.port .body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.4rem,4vw,3.5rem);align-items:start}
-.plate.port.sq .body{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
-.plate.port .head{position:sticky;top:1.2rem;align-self:start;order:2}
-.plate.port .frame{order:1}
-.plate.port.flip .head{order:1}.plate.port.flip .frame{order:2}
-.plate.port.flip .body{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.plate.port.flip.sq .body{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
-.plate.port .num{margin-bottom:clamp(.8rem,2vw,1.6rem)}
-.plate.port .ttl{font-size:clamp(2.4rem,7vw,7.4rem)}
-.plate.port .ttl.long{font-size:clamp(2rem,5.2vw,5.4rem)}
-@media(max-width:52rem){
-  .plate.port .body,.plate.port.flip .body,.plate.port.sq .body,.plate.port.flip.sq .body{grid-template-columns:1fr}
-  .plate.port .head,.plate.port.flip .head{order:1;position:static;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;column-gap:1rem}
-  .plate.port .frame,.plate.port.flip .frame{order:2}
-  .plate.port .num{margin-bottom:0}
-  .plate.port .ttl,.plate.port .ttl.long,.plate .ttl,.plate .ttl.long{font-size:clamp(2rem,10vw,4.4rem)}
-  .plate .num{font-size:clamp(4rem,22vw,9rem)}
-  .plate.land .head{grid-template-columns:1fr;row-gap:.6rem}
-}
+/* index: the main page */
+.ix{padding:clamp(1.4rem,3.5vw,3rem) var(--pad) clamp(2rem,5vw,4rem)}
+.ix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(9.5rem,19vw,16rem),1fr));border-top:3px solid var(--ink);border-left:3px solid var(--ink)}
+.ix-grid a{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:var(--ink);background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transition:none}
+.ix-grid .th{position:relative;display:block;aspect-ratio:1;background:#fff}
+.ix-grid .th img{position:absolute;inset:0;margin:auto;display:block;width:auto;height:auto;max-width:74%;max-height:74%;object-fit:contain}
+.ix-grid .lb{display:block;border-top:3px solid var(--ink);padding:.55rem .7rem .7rem}
+.ix-grid .lb b{display:block;font-size:clamp(1.5rem,2.4vw,2.2rem);font-weight:700;line-height:.9;letter-spacing:-.06em;color:var(--red)}
+.ix-grid .lb i{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:.4rem;font-style:normal;font-weight:700;font-size:clamp(.8rem,1.1vw,.98rem);line-height:1.05;letter-spacing:-.01em;text-transform:uppercase;min-height:2.1em}
+.ix-grid a:hover,.ix-grid a:focus-visible{background:var(--red);color:#fff}
+.ix-grid a:hover .lb,.ix-grid a:focus-visible .lb{border-top-color:#fff}
+.ix-grid a:hover .lb b,.ix-grid a:focus-visible .lb b{color:#fff}
+.ix-grid a:hover .th,.ix-grid a:focus-visible .th{background:#fff}
+.ix-grid a:focus-visible{outline:4px solid var(--ink);outline-offset:-4px;border-radius:0}
 
 /* end */
-.aend{padding:clamp(2rem,6vw,5rem) var(--pad);border-bottom:6px solid var(--ink);display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:end}
+.aend{padding:clamp(2rem,6vw,5rem) var(--pad);border-top:6px solid var(--ink);border-bottom:6px solid var(--ink);display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:end}
 .aend a{font-weight:700;text-transform:uppercase;text-decoration:none;font-size:clamp(2.6rem,10vw,9rem);line-height:.82;letter-spacing:var(--tight)}
 .aend a:hover{color:var(--red)}
 .aend .top2{font-size:clamp(1.2rem,2.4vw,2rem)}
 
-/* floating index button */
-#idx{position:fixed;right:clamp(.8rem,2.5vw,1.6rem);bottom:clamp(.8rem,2.5vw,1.6rem);z-index:700;appearance:none;font:inherit;cursor:pointer;display:flex;align-items:stretch;border:1px solid var(--ink);background:#fff;color:var(--ink);padding:0;box-shadow:none}
-#idx:hover,#idx:focus-visible{background:var(--ink);color:#fff}
-#idx:hover .t small,#idx:focus-visible .t small{color:#fff}
-#idx .g{display:grid;grid-template-columns:repeat(3,.55rem);gap:.22rem;align-content:center;padding:0 .9rem;background:var(--red)}
-#idx .g i{display:block;width:.55rem;height:.55rem;background:#fff}
-#idx .t{display:flex;flex-direction:column;justify-content:center;padding:.5rem .95rem .5rem .8rem;text-align:left;text-transform:uppercase;line-height:1}
-#idx .t b{font-size:1.3rem;letter-spacing:-.04em}
-#idx .t small{font-family:var(--dots);font-size:.8rem;letter-spacing:.08em;margin-top:.25rem;color:var(--ink)}
-body.sheet-open #idx,body.viewer-open #idx{display:none}
-
-/* contact sheet */
-#sheet{position:fixed;inset:0;z-index:750;display:none;flex-direction:column;background:var(--paper);height:100vh;height:100dvh}
-#sheet.open{display:flex}
-.sh-top{display:flex;align-items:center;gap:1rem;padding:.7rem var(--pad);border-bottom:6px solid var(--ink);background:#fff;flex:none}
-.sh-top h2{margin:0;flex:1;font-weight:700;text-transform:uppercase;font-size:clamp(1.8rem,5vw,3.6rem);line-height:.85;letter-spacing:var(--tight)}
-.sh-top h2 span{color:var(--red)}
-.sh-close{appearance:none;font:inherit;cursor:pointer;border:4px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.02em;padding:.55rem 1.1rem;transition:background .15s}
-.sh-close:hover,.sh-close:focus-visible{background:var(--red);border-color:var(--ink)}
-.sh-scroll{flex:1;min-height:0;overflow:auto;padding:clamp(.8rem,2vw,1.6rem) var(--pad) 3rem;-webkit-overflow-scrolling:touch}
-.sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(6.2rem,13vw,9.5rem),1fr));gap:clamp(.5rem,1vw,.8rem)}
-.sh-grid a{display:block;text-decoration:none;border:3px solid var(--ink);background:#fff;color:var(--ink);position:relative}
-.sh-grid .th{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#fff;padding:.5rem}
-.sh-grid .th img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.sh-grid .lb{display:block;padding:.3rem .4rem .35rem;border-top:3px solid var(--ink);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh-grid .lb b{font-family:var(--dots);font-weight:400;color:var(--red);margin-right:.35em;letter-spacing:.04em}
-.sh-grid a:hover,.sh-grid a:focus-visible{background:var(--red);color:#fff}
-.sh-grid a:hover .lb b,.sh-grid a:focus-visible .lb b{color:#fff}
-.sh-grid a:focus-visible{outline-offset:2px}
-.sh-grid a.cur{outline:5px solid var(--red);outline-offset:-1px;z-index:1}
-.sh-grid a.cur .lb{background:var(--red);color:#fff}
-.sh-grid a.cur .lb b{color:#fff}
-
-/* page counter */
-.count{display:inline-block;margin-left:.6rem;font-family:var(--dots);color:var(--line)}
-
-/* viewer (opens over the gallery; URL becomes ?piece=slug) */
-#board{position:fixed;inset:0;z-index:800;display:none;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;background:#fff}
-#board.open{display:grid}
-.btop{position:relative;display:flex;align-items:center;gap:.7rem;padding:.55rem clamp(.7rem,2vw,1.4rem);background:#fff;border-bottom:1px solid var(--rule)}
-.bstripe{position:absolute;left:0;right:0;bottom:-1px;height:4px;background:var(--red)}
-.bid{display:flex;align-items:baseline;gap:.8rem;flex:1;min-width:0}
-.bnum{flex:none;font-family:var(--dots);font-size:.95rem;letter-spacing:.06em;color:var(--red)}
-.btitle{margin:0;min-width:0;font-size:clamp(1.05rem,2vw,1.4rem);font-weight:700;text-transform:uppercase;letter-spacing:-.03em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bcount{flex:none;font-family:var(--dots);font-size:.95rem;letter-spacing:.04em;white-space:nowrap;color:var(--mute)}
-.bpill{appearance:none;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;flex:none;height:2.3rem;padding:0 1rem;border:2px solid var(--ink);border-radius:2rem;background:#fff;color:var(--ink);font-weight:700;font-size:.92rem;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
-.bpill.ic{width:2.3rem;padding:0}
-.bpill:hover,.bpill:focus-visible{background:var(--ink);color:#fff}
-.bpill svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.bstage{position:relative;min-height:0;--m:clamp(.4rem,1vw,.9rem)}
-#bimg{position:absolute;left:var(--m);top:var(--m);width:calc(100% - 2*var(--m));height:calc(100% - 2*var(--m));object-fit:contain;display:block;-webkit-user-drag:none;user-select:none;filter:drop-shadow(0 1px 1px rgba(20,23,26,.10)) drop-shadow(0 10px 18px rgba(20,23,26,.14))}
-@media(max-width:40rem){.bnum,.bcount{display:none}.bpill.x{width:2.3rem;padding:0}.bpill.x .t{display:none}}
+/* full-screen plate (opens when a piece is picked; URL becomes ?piece=slug) */
+#board{position:fixed;inset:0;z-index:800;display:none;flex-direction:column;height:100vh;height:100dvh;background:#fff;overflow-y:auto;overflow-x:hidden}
+#board.open{display:flex}
+.btop{flex:none;position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:.5rem;padding:.6rem var(--pad);background:#fff;border-bottom:6px solid var(--ink)}
+.bbtn{appearance:none;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;height:2.5rem;padding:0 1rem;border:1px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font-weight:700;font-size:.95rem;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.bbtn.ic{width:2.5rem;padding:0}
+.bbtn:hover,.bbtn:focus-visible{background:var(--ink);color:#fff}
+.bbtn svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+.bcount{margin:0 auto 0 .8rem;font-family:var(--dots);font-size:1rem;letter-spacing:.1em;white-space:nowrap}
+.bmain{flex:1 0 auto;min-height:0;display:flex;flex-direction:column;gap:clamp(1rem,2.5vw,2rem);padding:clamp(1rem,2.4vw,2rem) var(--pad) clamp(1.2rem,3vw,2.4rem)}
+.bhead{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;column-gap:clamp(1rem,3vw,3rem)}
+.bnum{display:block;font-weight:700;color:var(--red);font-size:clamp(4rem,12vw,11rem);line-height:.74;letter-spacing:-.075em;margin-left:-.04em}
+.btitle{margin:0;font-weight:700;text-transform:uppercase;font-size:clamp(2.2rem,7vw,7.2rem);line-height:.84;letter-spacing:var(--tight);overflow-wrap:anywhere;color:var(--ink)}
+.btitle.long{font-size:clamp(1.8rem,5.2vw,5.2rem)}
+.bstage{position:relative;flex:1 1 auto;min-height:clamp(16rem,52vh,40rem)}
+.bfit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(.4rem,1.5vw,1.2rem)}
+#bimg{display:block;width:auto;height:auto;max-width:min(100%,var(--mw,100%));max-height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none;box-shadow:0 2px 2px rgba(20,23,26,.12),0 18px 40px rgba(20,23,26,.2)}
+@media(min-width:52rem){
+  #board.port .bmain{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.4rem,4vw,3.5rem);align-items:stretch}
+  #board.port.sq .bmain{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+  #board.port .bhead{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;row-gap:1.5rem}
+  #board.port .bnum{font-size:clamp(5rem,17vw,17rem)}
+  #board.port .btitle{font-size:clamp(2.4rem,6.2vw,6.8rem)}
+  #board.port .btitle.long{font-size:clamp(2rem,4.6vw,4.8rem)}
+  #board.port .bstage{min-height:0}
+}
+@media(max-width:52rem){
+  .bnum{font-size:clamp(3.4rem,20vw,8rem)}
+  .btitle,.btitle.long{font-size:clamp(1.8rem,9vw,3.6rem)}
+  .bcount{display:none}
+  .bbtn .t{display:none}.bbtn.x{width:2.5rem;padding:0}
+  .btop{gap:.4rem}.btop .sp{flex:1}
+}
+@media(max-width:40rem){
+  .ix-grid{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body class="p-art" data-name="Art" data-line-name="Red Line" data-next="Music">
@@ -520,35 +481,30 @@ body.sheet-open #idx,body.viewer-open #idx{display:none}
   <p class="eyebrow"><span class="bul r">R</span>Red Line &middot; Art</p>
   <h1>Art<span>.</span></h1>
   <div class="row">
-    <p><b>Auto Heaney</b> &mdash; illustration, drawings and prints. Scroll the plates, or hit Index to jump anywhere.</p>
+    <p><b>Auto Heaney</b> &mdash; illustration, drawings and prints. Select any piece to open it full screen.</p>
     <div class="big"><span id="total">0</span><small>Pieces &middot; Newest first</small></div>
   </div>
 </section>
-<section class="plates" id="gallery" aria-label="Artwork">
-  <div id="mason"></div>
-  <noscript><p class="block-note" style="padding:2rem var(--pad)">The gallery needs JavaScript turned on.</p></noscript>
+<section class="ix" id="gallery" aria-label="Index of works">
+  <div class="ix-grid" id="ixgrid"></div>
+  <noscript><p class="block-note">The gallery needs JavaScript turned on.</p></noscript>
 </section>
 <div class="aend"><a href="music.html" data-k="blue" data-n="Music">Music &rarr;</a><a class="top2" href="#content" data-plain>Back to top &uarr;</a></div>
 </main>
 <footer class="f"><span>&copy; Garrett Heaney</span><a href="mailto:garrettheaney@gmail.com">garrettheaney@gmail.com</a></footer>
 <div class="sr" id="live" aria-live="polite"></div>
 
-<button id="idx" type="button" aria-haspopup="dialog" aria-controls="sheet" aria-expanded="false" aria-label="Open index of all works"><span class="g" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="t"><b>Index</b><small id="idxcur">R-01</small></span></button>
-<div id="sheet" role="dialog" aria-modal="true" aria-label="Index of all works" aria-hidden="true">
-  <div class="sh-top"><h2>Index<span>.</span></h2><button class="sh-close" id="shclose" type="button">Close &times;</button></div>
-  <div class="sh-scroll"><div class="sh-grid" id="shgrid"></div></div>
-</div>
-
 <div id="board" role="dialog" aria-modal="true" aria-label="Artwork viewer" aria-hidden="true">
   <header class="btop">
-    <button class="bpill x" id="bclose" type="button" aria-label="Back to gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span class="t">All works</span></button>
-    <div class="bid"><span class="bnum" id="bnum"></span><p class="btitle" id="btitle"></p></div>
-    <span class="bcount" id="bcount"></span>
-    <a class="bpill ic" id="bprev" href="#" rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></a>
-    <a class="bpill ic" id="bnext" href="#" rel="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></a>
-    <span class="bstripe"></span>
+    <button class="bbtn x" id="bclose" type="button" aria-label="Back to index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span class="t">Index</span></button>
+    <span class="bcount" id="bcount"></span><span class="sp"></span>
+    <a class="bbtn ic" id="bprev" href="#" rel="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></a>
+    <a class="bbtn ic" id="bnext" href="#" rel="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></a>
   </header>
-  <div class="bstage"><img id="bimg" alt="" draggable="false"></div>
+  <div class="bmain">
+    <div class="bhead"><span class="bnum" id="bnum"></span><h2 class="btitle" id="btitle"></h2></div>
+    <div class="bstage"><div class="bfit"><img id="bimg" alt="" draggable="false"></div></div>
+  </div>
 </div>
 
 <script>
@@ -792,111 +748,55 @@ if(links.length&&'IntersectionObserver' in window){
     { file: "40-bandit-masks.jpg", title: "Bandit Masks", alt: "A bandit mask poster priced at five dollars", w: 500, h: 646 }
   ];
   works.forEach(function (w) { w.thumb = 'art/thumb/' + w.file; w.src = 'art/full/' + w.file; w.slug = w.file.replace(/\.jpe?g$/i, '').replace(/^\d+-/, ''); w.href = '?piece=' + w.slug; });
-  const N = works.length, cells = [];
+  const N = works.length, tiles = [];
   const pad2 = n => String(n).padStart(2, '0');
   const mod = (a, b) => ((a % b) + b) % b;
   const $ = id => document.getElementById(id);
   const S = window.GHsnd || { tick: function () {}, open: function () {} };
   const baseTitle = document.title;
   $('total').textContent = N;
-  const mason = $('mason');
-  const idxBtn = $('idx'), idxCur = $('idxcur'), sheet = $('sheet'), shgrid = $('shgrid');
-  const plates = [], tiles = [];
+
+  /* ===== the index (main page) ===== */
+  const grid = $('ixgrid');
   works.forEach(function (w, i) {
-    const r = (w.w && w.h) ? w.w / w.h : 1;
-    const kind = r >= 1.22 ? 'land' : (r > 0.85 ? 'port sq' : 'port');
-    const el = document.createElement('article');
-    el.className = 'plate ' + kind + (i % 2 ? ' flip' : '');
-    el.id = w.slug; el.dataset.i = i;
+    const t = document.createElement('a'); t.href = w.href;
     const title = w.title || 'Untitled';
-    const long = title.length > 14 ? ' long' : '';
-    const imgHtml = '<img alt="" draggable="false">';
-    el.innerHTML =
-      '<div class="meta"><span>Auto Heaney</span><span>' + pad2(i + 1) + ' / ' + pad2(N) + '</span></div>' +
-      '<div class="body"><div class="head"><span class="num">R-' + pad2(i + 1) + '</span><h2 class="ttl' + long + '"></h2></div>' +
-      '<a class="frame" href="' + w.href + '">' + imgHtml + '</a></div>';
-    el.querySelector('.ttl').textContent = title;
-    const f = el.querySelector('.frame'), im = el.querySelector('img');
-    f.setAttribute('aria-label', 'View ' + title + ' full screen, ' + (i + 1) + ' of ' + N);
-    im.alt = w.alt || title; im.loading = i < 2 ? 'eager' : 'lazy'; im.decoding = 'async';
-    if (w.w && w.h) { im.width = w.w; im.height = w.h; f.style.setProperty('--mw', Math.round(w.w * 1.6) + 'px'); }
-    // use the large file for sharp display; thumbnail is a fast placeholder fallback
-    im.src = w.src; im.addEventListener('error', function () { if (im.src.indexOf(w.thumb) < 0) im.src = w.thumb; });
-    f.addEventListener('click', function (e) { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); openBoard(i, true); });
-    mason.appendChild(el); plates.push(el); cells.push(f);
-
-    const t = document.createElement('a'); t.href = '#' + w.slug;
-    t.setAttribute('aria-label', 'Jump to ' + title + ', ' + (i + 1) + ' of ' + N);
-    t.innerHTML = '<span class="th"><img alt="" draggable="false" loading="lazy" decoding="async"></span><span class="lb"><b>' + pad2(i + 1) + '</b></span>';
-    t.querySelector('.th img').src = w.thumb;
-    t.querySelector('.lb').appendChild(document.createTextNode(title));
-    t.addEventListener('click', function (e) { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); closeSheet(false); plates[i].scrollIntoView({ block: 'start', behavior: 'instant' }); S.tick(); });
-    shgrid.appendChild(t); tiles.push(t);
+    t.setAttribute('aria-label', 'Open ' + title + ', ' + (i + 1) + ' of ' + N);
+    t.innerHTML = '<span class="th"><img alt="" draggable="false" loading="lazy" decoding="async"></span><span class="lb"><b>R-' + pad2(i + 1) + '</b><i></i></span>';
+    const im = t.querySelector('img'); im.src = w.thumb; im.alt = w.alt || title;
+    if (w.w && w.h) { im.width = w.w; im.height = w.h; }
+    t.querySelector('i').textContent = title;
+    t.addEventListener('click', function (e) { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); openBoard(i, true); });
+    grid.appendChild(t); tiles.push(t);
   });
 
-  /* current plate tracking: feeds the floating button + highlights the index tile */
-  let cur = 0;
-  function setCur(i) {
-    if (i === cur && idxCur.textContent === 'R-' + pad2(i + 1)) return;
-    tiles[cur].classList.remove('cur'); cur = i; tiles[cur].classList.add('cur');
-    idxCur.textContent = 'R-' + pad2(i + 1);
-  }
-  tiles[0].classList.add('cur');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) setCur(+en.target.dataset.i); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    plates.forEach(function (p) { io.observe(p); });
-  }
-
-  /* ===== floating index / contact sheet ===== */
-  let sOpen = false;
-  function openSheet() {
-    if (sOpen) return; sOpen = true;
-    sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false'); idxBtn.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('sheet-open'); document.documentElement.style.overflow = 'hidden';
-    tiles[cur].scrollIntoView({ block: 'center', behavior: 'instant' });
-    $('shclose').focus(); S.open();
-  }
-  function closeSheet(refocus) {
-    if (!sOpen) return; sOpen = false;
-    sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); idxBtn.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('sheet-open'); document.documentElement.style.overflow = '';
-    if (refocus !== false) idxBtn.focus();
-  }
-  idxBtn.addEventListener('click', openSheet);
-  $('shclose').addEventListener('click', function () { closeSheet(); });
-  document.addEventListener('keydown', function (e) {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (sOpen && e.key === 'Escape') { e.preventDefault(); closeSheet(); }
-    else if (!sOpen && !bOpen && (e.key === 'i' || e.key === 'I') && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); openSheet(); }
-  });
-  sheet.addEventListener('keydown', function (e) {
-    if (e.key !== 'Tab') return;
-    const f = [].slice.call(sheet.querySelectorAll('a[href],button')), k = f.indexOf(document.activeElement);
-    e.preventDefault(); f[(k + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
-  });
-
-  /* ===== viewer: the address bar always shows art.html?piece=slug ===== */
+  /* ===== full-screen plate: the address bar always shows art.html?piece=slug ===== */
   const board = $('board'), bimg = $('bimg');
-  let bOpen = false, bi = 0, pushed = false, prevFocus = null;
+  let bOpen = false, bi = 0, pushed = false;
   const urlFor = w => location.pathname + '?piece=' + w.slug;
   function show(i) {
     bi = mod(i, N); const w = works[bi], pw = works[mod(bi - 1, N)], nw = works[mod(bi + 1, N)];
-    bimg.alt = w.alt || w.title || ''; bimg.src = w.src;
-    $('btitle').textContent = w.title || 'Untitled';
+    const r = (w.w && w.h) ? w.w / w.h : 1, title = w.title || 'Untitled';
+    board.classList.toggle('land', r >= 1.22);
+    board.classList.toggle('port', r < 1.22);
+    board.classList.toggle('sq', r < 1.22 && r > 0.85);
+    bimg.alt = w.alt || title;
+    if (w.w && w.h) { bimg.width = w.w; bimg.height = w.h; bimg.style.setProperty('--mw', Math.round(w.w * 1.6) + 'px'); }
+    bimg.src = w.src;
+    $('btitle').textContent = title; $('btitle').classList.toggle('long', title.length > 14);
     $('bnum').textContent = 'R-' + pad2(bi + 1);
-    $('bcount').textContent = (bi + 1) + ' / ' + N;
+    $('bcount').textContent = pad2(bi + 1) + ' / ' + pad2(N);
     $('bprev').href = pw.href; $('bprev').setAttribute('aria-label', 'Previous piece: ' + (pw.title || 'Untitled'));
     $('bnext').href = nw.href; $('bnext').setAttribute('aria-label', 'Next piece: ' + (nw.title || 'Untitled'));
-    document.title = (w.title || 'Untitled') + ' \u2013 Art by Auto Heaney';
+    document.title = title + ' \u2013 Art by Auto Heaney';
+    board.scrollTop = 0;
     new Image().src = nw.src; new Image().src = pw.src;
   }
   function go(i) { show(i); try { history.replaceState(null, '', urlFor(works[bi])); } catch (e) {} S.tick(); }
   function openBoard(i, push) {
     if (bOpen) { show(i); return; }
-    bOpen = true; prevFocus = document.activeElement;
-    board.classList.add('open'); board.setAttribute('aria-hidden', 'false'); document.body.classList.add('viewer-open');
+    bOpen = true;
+    board.classList.add('open'); board.setAttribute('aria-hidden', 'false');
     document.documentElement.style.overflow = 'hidden';
     show(i);
     if (push) { try { history.pushState(null, '', urlFor(works[bi])); pushed = true; } catch (e) { pushed = false; } }
@@ -904,7 +804,7 @@ if(links.length&&'IntersectionObserver' in window){
   }
   function closeBoard(fromPop) {
     if (!bOpen) return;
-    bOpen = false; board.classList.remove('open'); board.setAttribute('aria-hidden', 'true'); document.body.classList.remove('viewer-open');
+    bOpen = false; board.classList.remove('open'); board.setAttribute('aria-hidden', 'true');
     document.documentElement.style.overflow = ''; bimg.removeAttribute('src');
     document.title = baseTitle;
     if (!fromPop) {
@@ -912,7 +812,7 @@ if(links.length&&'IntersectionObserver' in window){
       else { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
     }
     pushed = false;
-    plates[bi].scrollIntoView({ block: 'start', behavior: 'instant' }); cells[bi].focus({ preventScroll: true });
+    tiles[bi].scrollIntoView({ block: 'center', behavior: 'instant' }); tiles[bi].focus({ preventScroll: true });
   }
   $('bprev').addEventListener('click', function (e) { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); go(bi - 1); });
   $('bnext').addEventListener('click', function (e) { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); go(bi + 1); });
@@ -931,7 +831,7 @@ if(links.length&&'IntersectionObserver' in window){
   board.addEventListener('pointerdown', function (e) { if (!e.target.closest('button, a')) sx = e.clientX; });
   board.addEventListener('pointerup', function (e) {
     if (sx === null) return; const dx = e.clientX - sx; sx = null;
-    if (Math.abs(dx) > 60) go(bi + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 70) go(bi + (dx < 0 ? 1 : -1));
   });
 
   /* back / forward buttons, and links like art.html?piece=pigeon */
