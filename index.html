@@ -215,7 +215,9 @@ dialog#viewer::backdrop{background:#fff}
 .homehero{position:relative;padding:clamp(1.6rem,4vw,3.4rem) var(--pad) 0;max-width:92rem;margin:0 auto}
 .homehero{container-type:inline-size}
 .homehero h1{font-size:18vw;font-size:22cqw;line-height:.88}
-.homehero h1 .sq{display:inline-block;width:.2em;height:.2em;margin-left:.06em;background:var(--orange);vertical-align:baseline}
+.homehero h1 .sq{display:inline-block;width:.2em;height:.2em;margin-left:.06em;background:var(--orange);vertical-align:baseline;animation:sqcycle 5s steps(1,end) infinite}
+@keyframes sqcycle{0%{background:var(--orange)}20%{background:var(--red)}40%{background:var(--blue)}60%{background:var(--green)}80%{background:var(--ink)}}
+@media(prefers-reduced-motion:reduce){.homehero h1 .sq{animation:none}}
 .map{display:block;width:100%;height:auto;margin:clamp(1rem,3vw,2.4rem) auto 0;max-width:80rem;overflow:visible}
 .map .ln path.route{fill:none;stroke:var(--c);stroke-width:15;stroke-linecap:round;stroke-linejoin:round;transition:stroke-width .3s}
 .map .ln{transition:opacity .3s}
