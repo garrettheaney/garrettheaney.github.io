@@ -99,23 +99,92 @@ html.d-open .door.r{animation:dor .8s cubic-bezier(.65,0,.25,1) .25s both}
 html.d-open .dlcd{animation:fin .01s both,fout .35s .3s forwards}
 @media(prefers-reduced-motion:reduce){#doors{display:none}}
 
-/* menu */
-#menu{position:fixed;inset:0;z-index:900;background:#fff;overflow:auto;display:flex;flex-direction:column}
+/* menu: the ticket office */
+#menu{--cr:#80276C;--cr-d:#2a0f33;--cr-m:#4a2a59;--cr-p:#d4bae5;--cr-p2:#e6d6f0;--fx:-3rem;--fy:0rem;
+  position:fixed;inset:0;z-index:900;overflow:auto;display:flex;flex-direction:column;background-color:#fff;
+  background-image:repeating-linear-gradient(90deg,rgba(20,23,26,.06) 0 1px,transparent 1px 1.7rem),repeating-linear-gradient(0deg,rgba(20,23,26,.06) 0 1px,transparent 1px 1.7rem)}
 #menu[hidden]{display:none}
-.mhead{display:flex;align-items:center;gap:1rem;padding:.75rem var(--pad);border-bottom:1px solid var(--rule)}
+.mhead{display:flex;align-items:center;gap:1rem;padding:.75rem var(--pad);background:#fff;border-bottom:.35rem solid var(--cr)}
 .mhead .grow{flex:1}
-.mlist{list-style:none;margin:0;padding:1rem var(--pad) 2rem;max-width:64rem;width:100%;margin-inline:auto;flex:1;display:flex;flex-direction:column}
-.mlist li{position:relative;flex:1;min-height:5.2rem;display:flex}
-.mlist li::before{content:"";position:absolute;left:1.5rem;top:0;bottom:0;width:.8rem;margin-left:-.4rem;background:var(--c)}
-.mlist li:first-child::before{top:50%}.mlist li:last-child::before{bottom:50%}
-.mlist a{position:relative;flex:1;display:flex;align-items:center;gap:1.4rem;padding:.4rem 1rem .4rem 0;text-decoration:none;border-radius:1rem;transition:background .3s}
-.mlist .bul{width:3rem;height:3rem;font-size:1.1rem;border:.35rem solid #fff;box-shadow:0 0 0 3px var(--ink);position:relative;z-index:1;margin-left:0}
-.mlist .nm{font-weight:700;font-size:clamp(2.2rem,8vw,5rem);line-height:1;letter-spacing:-.03em}
-.mlist .ds{margin-left:auto;text-align:right;color:var(--mute);font-size:.95rem;max-width:15rem}
-.mlist a:hover,.mlist a:focus-visible{background:color-mix(in srgb,var(--c) 14%,#fff)}
-.mlist a[aria-current="page"] .nm::after{content:"  \2022  you are here";font-size:.28em;letter-spacing:0;font-weight:500;color:var(--mute);vertical-align:middle}
-@media(max-width:40rem){.mlist .ds{display:none}.mlist .bul{width:2.6rem;height:2.6rem}.mlist li::before{left:1.3rem}}
-.mfoot{padding:1rem var(--pad) 1.4rem;border-top:1px solid var(--rule);font-weight:700}
+.mbody{flex:1;width:100%;max-width:76rem;margin-inline:auto;display:grid;grid-template-columns:minmax(17rem,26rem) minmax(0,1fr);gap:clamp(1.4rem,4.5vw,4rem);align-items:start;padding:clamp(1.2rem,3vw,2.4rem) var(--pad) 2.4rem}
+
+/* the window */
+.office{position:sticky;top:1.2rem;display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.osign{position:relative;display:flex;align-items:center;gap:.6rem;height:2.6rem;padding:.35rem .8rem;background:#0b0c0d;border-radius:.5rem;overflow:hidden;box-shadow:inset 0 0 0 2px #2a2e31}
+.osign::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.55) 38%,transparent 40%);background-size:3px 3px;mix-blend-mode:multiply}
+.osign .ob{flex:none;width:.95rem;height:.95rem;border-radius:50%;background:var(--cr);box-shadow:0 0 8px var(--cr)}
+.osign .ot{font-family:var(--dots);font-size:1.02rem;letter-spacing:.06em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);white-space:nowrap;text-transform:uppercase;overflow:hidden}
+.stage{position:relative}
+.stage svg{display:block;width:100%;height:auto;overflow:visible}
+.office .ct{font:400 13px "DotGothic16","Courier New",monospace;letter-spacing:.38em;fill:#80276C}
+.office .eye{transform-box:fill-box;transform-origin:center;animation:lblink 5.5s infinite}
+@keyframes lblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.office .hd{animation:nod 6s ease-in-out infinite}
+@keyframes nod{50%{transform:translateY(-2px)}}
+.office.thud .stamp{animation:thud .42s ease-out}
+@keyframes thud{0%,100%{transform:translateY(0)}35%,55%{transform:translateY(14px)}}
+.office .bell{transform-origin:340px 250px}
+.office.ring .bell{animation:ring .9s ease-out}
+@keyframes ring{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-6deg)}60%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
+.say{position:absolute;right:4%;top:7%;width:46%;background:#fff;border:2px solid var(--ink);border-radius:1rem;padding:.55rem .8rem;font-weight:700;font-size:clamp(.82rem,1.1vw,1rem);line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+.say::after{content:"";position:absolute;left:-.5rem;top:1.1rem;width:.8rem;height:.8rem;background:#fff;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.say.pop{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.9);opacity:.4}}
+
+/* the tickets */
+.mlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(.8rem,1.8vw,1.2rem);min-width:0}
+.mlist li{transform:rotate(var(--r,0deg));animation:tkin .75s cubic-bezier(.2,.8,.25,1) calc(.45s + var(--i,0) * .13s) both}
+@keyframes tkin{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(calc(var(--r,0deg) - 3deg))}}
+.tk{display:block;text-decoration:none;color:var(--cr-d);filter:drop-shadow(0 .3rem 0 rgba(42,15,51,.16));transition:transform .25s cubic-bezier(.3,1.4,.5,1),filter .25s}
+.tk:hover,.tk:focus-visible{transform:translateY(-.3rem) rotate(calc(var(--r,0deg) * -1));filter:drop-shadow(0 .6rem 0 rgba(42,15,51,.2)) brightness(1.04)}
+.tk-in{--stub:7.4rem;display:flex;min-height:clamp(6rem,11vw,7.6rem);border-radius:.35rem;
+  background:radial-gradient(rgba(74,42,89,.13) 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(170deg,var(--cr-p2),var(--cr-p));
+  -webkit-mask:radial-gradient(circle .62rem at calc(100% - var(--stub)) 0,#0000 96%,#000),radial-gradient(circle .62rem at calc(100% - var(--stub)) 100%,#0000 96%,#000);
+  -webkit-mask-composite:source-in;
+  mask:radial-gradient(circle .62rem at calc(100% - var(--stub)) 0,#0000 96%,#000),radial-gradient(circle .62rem at calc(100% - var(--stub)) 100%,#0000 96%,#000);
+  mask-composite:intersect}
+.tk-main{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.3rem;padding:.7rem 1rem .8rem 1.6rem}
+.tk-main::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.65rem;background:var(--c)}
+.mlist li:first-child .tk-main::before{animation:sqcycle 5s steps(1,end) infinite}
+.tk-hd{display:flex;justify-content:space-between;gap:1rem;font-family:var(--dots);font-size:.72rem;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--cr-m);padding-bottom:.4rem;border-bottom:1px dashed rgba(42,15,51,.35)}
+.tk-row{display:flex;align-items:center;gap:1rem}
+.tk .bul{width:2.9rem;height:2.9rem;font-size:1.05rem;border:.26rem solid var(--cr-p2);box-shadow:0 0 0 3px var(--cr-d)}
+.tk .nm{font-weight:700;font-size:clamp(2rem,5.4vw,3.9rem);line-height:1;letter-spacing:-.035em;transition:color .2s}
+.tk:hover .nm,.tk:focus-visible .nm{color:var(--cr)}
+.tk .ds{font-family:var(--dots);font-size:.8rem;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--cr-m);max-width:30rem}
+.tk-stub{flex:none;width:var(--stub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;padding:.6rem .7rem;border-left:2px dashed rgba(42,15,51,.5);font-family:var(--dots);text-transform:uppercase;color:var(--cr-d)}
+.tk-stub .lb{font-size:.72rem;letter-spacing:.16em;color:var(--cr-m)}
+.tk-stub b{font:700 clamp(2rem,4vw,2.8rem)/1 var(--sans);letter-spacing:-.04em}
+.tk-stub .no{font-size:.8rem;letter-spacing:.12em}
+.tk-stub .bar{display:block;align-self:stretch;height:1.5rem;margin-top:.3rem;background:repeating-linear-gradient(90deg,var(--cr-d) 0 2px,transparent 2px 4px,var(--cr-d) 4px 5px,transparent 5px 8px,var(--cr-d) 8px 11px,transparent 11px 13px)}
+.pn{position:absolute;right:1rem;top:2.2rem;width:1rem;height:1rem;border-radius:50%;background:#fff;box-shadow:inset 0 .12rem 0 rgba(42,15,51,.35);transform:scale(0);transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
+.tk:hover .pn,.tk:focus-visible .pn,.tk[aria-current="page"] .pn{transform:scale(1)}
+.tk[aria-current="page"] .tk-main::after{content:"Punched";position:absolute;right:1.2rem;bottom:.8rem;transform:rotate(-7deg);border:2px solid rgba(128,39,108,.75);border-radius:.3rem;padding:.1rem .5rem;font-family:var(--dots);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(128,39,108,.9);pointer-events:none}
+
+.mfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem 2rem;padding:1rem var(--pad) 1.4rem;background:#fff;border-top:.35rem solid var(--cr);font-weight:700}
+.mfoot .mnote{font-family:var(--dots);font-weight:400;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+
+@media(max-width:60rem){
+  .mbody{grid-template-columns:1fr;gap:1.4rem}
+  .office{position:static;width:100%;max-width:21rem;margin-inline:auto}
+  #menu{--fx:0rem;--fy:-1.2rem}
+}
+@media(max-width:40rem){
+  .office{max-width:18rem}
+  .say{font-size:.78rem;padding:.4rem .6rem}
+  .tk-in{--stub:4.6rem}
+  .tk-main{padding:.6rem .7rem .7rem 1.3rem}
+  .tk .ds,.tk-hd span:last-child{display:none}
+  .tk .bul{width:2.4rem;height:2.4rem;font-size:.95rem}
+  .tk .nm{font-size:clamp(1.8rem,9vw,2.6rem)}
+  .tk-stub{padding:.5rem .4rem}
+  .tk-stub .no{display:none}
+  .tk[aria-current="page"] .tk-main::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .mlist li,.office .eye,.office .hd,.office.thud .stamp,.office.ring .bell,.say.pop{animation:none}
+  .tk,.pn{transition:none}
+}
 
 /* layout */
 main.route{position:relative;padding-left:var(--gutter);max-width:92rem;margin:0 auto}
@@ -479,15 +548,92 @@ details.f[open] .body{animation:openb .5s cubic-bezier(.2,.6,.3,1) both}
   <span class="stripe"></span>
 </header>
 <div id="menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
-<div class="mhead"><span class="tlogo"><svg class="glogo" viewBox="0 0 40 40" aria-hidden="true"><circle class="gc" cx="20" cy="20" r="20" fill="#ED8B00"/><text class="gt" x="20" y="28.6" text-anchor="middle">G</text></svg></span><strong>All lines</strong><span class="grow"></span><button class="mclose" id="mclose" type="button">Close</button></div>
+<div class="mhead"><span class="tlogo"><svg class="glogo" viewBox="0 0 40 40" aria-hidden="true"><circle class="gc" cx="20" cy="20" r="20" fill="#ED8B00"/><text class="gt" x="20" y="28.6" text-anchor="middle">G</text></svg></span><strong>Ticket office</strong><span class="grow"></span><button class="mclose" id="mclose" type="button">Close</button></div>
+<div class="mbody">
+<div class="office" id="office" aria-hidden="true">
+  <div class="osign"><i class="ob"></i><span class="ot" id="ot">Tickets &nbsp;Window 1</span></div>
+  <div class="stage">
+    <svg viewBox="0 0 400 330" focusable="false">
+      <defs>
+        <pattern id="otl" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#80276C" stroke-opacity=".13"/></pattern>
+        <clipPath id="owin"><path d="M14 250V40Q14 14 40 14H360Q386 14 386 40V250Z"/></clipPath>
+      </defs>
+      <!-- room behind the glass -->
+      <path d="M14 250V40Q14 14 40 14H360Q386 14 386 40V250Z" fill="#f1e8f6"/>
+      <path d="M14 250V40Q14 14 40 14H360Q386 14 386 40V250Z" fill="url(#otl)"/>
+      <g>
+        <circle cx="58" cy="66" r="22" fill="#fff" stroke="#14171a" stroke-width="3"/>
+        <path d="M58 47v4M58 81v4M39 66h4M73 66h4" stroke="#14171a" stroke-width="2" stroke-linecap="round"/>
+        <line id="ckh" x1="58" y1="66" x2="58" y2="55" stroke="#14171a" stroke-width="3" stroke-linecap="round" transform="rotate(300 58 66)"/>
+        <line id="ckm" x1="58" y1="66" x2="58" y2="50" stroke="#14171a" stroke-width="2" stroke-linecap="round" transform="rotate(60 58 66)"/>
+        <circle cx="58" cy="66" r="2" fill="#DA291C"/>
+      </g>
+      <!-- the agent -->
+      <rect x="143" y="136" width="14" height="26" rx="4" fill="#fff" stroke="#14171a" stroke-width="2.2"/>
+      <path d="M92 252V204Q92 160 130 156H170Q208 160 208 204V252Z" fill="#80276C" stroke="#14171a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M133 157L150 194L167 157Z" fill="#fff" stroke="#14171a" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="150" cy="214" r="2.6" fill="#fff" stroke="#14171a" stroke-width="1.6"/>
+      <circle cx="150" cy="234" r="2.6" fill="#fff" stroke="#14171a" stroke-width="1.6"/>
+      <rect x="160" y="196" width="22" height="13" rx="2.5" fill="#fff" stroke="#14171a" stroke-width="1.8"/>
+      <path d="M164 201h14M164 205h8" stroke="#14171a" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M104 184Q88 208 96 228" fill="none" stroke="#14171a" stroke-width="27" stroke-linecap="round"/>
+      <path d="M104 184Q88 208 96 228" fill="none" stroke="#80276C" stroke-width="21" stroke-linecap="round"/>
+      <path d="M196 184Q216 196 213 214" fill="none" stroke="#14171a" stroke-width="27" stroke-linecap="round"/>
+      <path d="M196 184Q216 196 213 214" fill="none" stroke="#80276C" stroke-width="21" stroke-linecap="round"/>
+      <g class="hd">
+        <circle cx="150" cy="68" r="13" fill="#14171a"/>
+        <circle cx="150" cy="108" r="32" fill="#fff" stroke="#14171a" stroke-width="3"/>
+        <path d="M119 106A32 32 0 0 1 181 106C178 92 160 84 146 86C134 88 124 96 119 106Z" fill="#14171a"/>
+        <ellipse cx="150" cy="79" rx="10" ry="4" fill="#80276C"/>
+        <circle cx="131" cy="125" r="4" fill="#DA291C" opacity=".18"/>
+        <circle cx="169" cy="125" r="4" fill="#DA291C" opacity=".18"/>
+        <path d="M129 101Q137 96 145 100M155 100Q163 96 171 101" fill="none" stroke="#14171a" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="138" cy="112" r="8.5" fill="#fff" fill-opacity=".5" stroke="#14171a" stroke-width="2.2"/>
+        <circle cx="162" cy="112" r="8.5" fill="#fff" fill-opacity=".5" stroke="#14171a" stroke-width="2.2"/>
+        <path d="M146.5 112h7M129.5 111L121 108M170.5 111L179 108" stroke="#14171a" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse class="eye" cx="138" cy="112" rx="2.3" ry="2.6" fill="#14171a"/>
+        <ellipse class="eye" cx="162" cy="112" rx="2.3" ry="2.6" fill="#14171a"/>
+        <path d="M140 126Q150 134 160 126" fill="none" stroke="#14171a" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <!-- counter top -->
+      <rect x="0" y="248" width="400" height="14" fill="#14171a"/>
+      <rect x="196" y="241" width="34" height="8" rx="2" fill="#80276C" stroke="#14171a" stroke-width="1.8"/>
+      <g transform="rotate(-8 78 240)"><rect x="56" y="233" width="44" height="15" rx="2" fill="#d4bae5" stroke="#14171a" stroke-width="1.8"/><path d="M62 240h20M62 244h12" stroke="#4a2a59" stroke-width="1.6" stroke-linecap="round"/></g>
+      <circle cx="96" cy="234" r="9" fill="#fff" stroke="#14171a" stroke-width="2.4"/>
+      <g class="stamp">
+        <rect x="200" y="226" width="26" height="8" rx="2" fill="#14171a"/>
+        <rect x="210" y="208" width="6" height="19" fill="#14171a"/>
+        <circle cx="213" cy="206" r="10" fill="#fff" stroke="#14171a" stroke-width="2.4"/>
+      </g>
+      <rect x="318" y="249" width="44" height="5" rx="2.5" fill="#14171a"/>
+      <g class="bell">
+        <path d="M322 250a18 17 0 0 1 36 0Z" fill="#ffb347" stroke="#14171a" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="337" y="226" width="6" height="9" rx="2" fill="#14171a"/>
+        <circle cx="340" cy="225" r="4.5" fill="#DA291C" stroke="#14171a" stroke-width="1.8"/>
+      </g>
+      <!-- glass -->
+      <g clip-path="url(#owin)"><path d="M300 14H338L262 250H224Z" fill="#fff" opacity=".22"/><path d="M350 14H362L296 250H286Z" fill="#fff" opacity=".22"/></g>
+      <g transform="translate(336 196)"><circle r="15" fill="#fff" stroke="#14171a" stroke-width="2.2"/><g fill="#14171a"><circle r="1.7"/><circle cy="-7" r="1.7"/><circle cy="7" r="1.7"/><circle cx="-6" cy="-3.5" r="1.7"/><circle cx="6" cy="-3.5" r="1.7"/><circle cx="-6" cy="3.5" r="1.7"/><circle cx="6" cy="3.5" r="1.7"/></g></g>
+      <path d="M14 250V40Q14 14 40 14H360Q386 14 386 40V250" fill="none" stroke="#14171a" stroke-width="4"/>
+      <!-- counter front -->
+      <rect x="6" y="262" width="388" height="64" fill="#fff" stroke="#14171a" stroke-width="3"/>
+      <rect x="7.5" y="263.5" width="385" height="8" fill="#80276C"/>
+      <rect x="130" y="284" width="140" height="12" rx="6" fill="#14171a"/>
+      <rect x="124" y="296" width="152" height="5" rx="2.5" fill="#7C878E" stroke="#14171a" stroke-width="1.5"/>
+      <text class="ct" x="200" y="319" text-anchor="middle">TICKETS</text>
+    </svg>
+    <div class="say" id="say">Where to today?</div>
+  </div>
+</div>
 <ul class="mlist">
-<li style="--c:#14171a"><a href="./" data-k="ink" data-n="Home" aria-current="page"><span class="bul k cyc" aria-hidden="true"></span><span class="nm">Home</span><span class="ds">You are here</span></a></li>
-<li style="--c:#ED8B00"><a href="resume.html" data-k="orange" data-n="Resume"><span class="bul o">O</span><span class="nm">Resume</span><span class="ds">Experience and skills</span></a></li>
-<li style="--c:#DA291C"><a href="art.html" data-k="red" data-n="Art"><span class="bul r">R</span><span class="nm">Art</span><span class="ds">Illustration and prints</span></a></li>
-<li style="--c:#003DA5"><a href="music.html" data-k="blue" data-n="Music"><span class="bul b">B</span><span class="nm">Music</span><span class="ds">Provisions Hip Hop</span></a></li>
-<li style="--c:#00843D"><a href="practice.html" data-k="green" data-n="Practice"><span class="bul g">G</span><span class="nm">Practice</span><span class="ds">Dogen, the Shōbōgenzō and Brad Warner</span></a></li>
+<li style="--c:#14171a;--i:0;--r:-.4deg"><a class="tk" href="./" data-k="ink" data-n="Home" data-no="0000" data-say="You're already home. Hang on to this one." aria-current="page"><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul k cyc" aria-hidden="true"></span><span class="nm">Home</span></span><span class="ds">You are here</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>0</b><span class="no">0000</span><i class="bar"></i></span></span></a></li>
+<li style="--c:#ED8B00;--i:1;--r:.5deg"><a class="tk" href="resume.html" data-k="orange" data-n="Resume" data-no="0101" data-say="Resume, track 1. All aboard." ><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul o">O</span><span class="nm">Resume</span></span><span class="ds">Experience and skills</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>1</b><span class="no">0101</span><i class="bar"></i></span></span></a></li>
+<li style="--c:#DA291C;--i:2;--r:-.3deg"><a class="tk" href="art.html" data-k="red" data-n="Art" data-no="0202" data-say="Art, track 2. Boarding now."><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul r">R</span><span class="nm">Art</span></span><span class="ds">Illustration and prints</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>2</b><span class="no">0202</span><i class="bar"></i></span></span></a></li>
+<li style="--c:#003DA5;--i:3;--r:.45deg"><a class="tk" href="music.html" data-k="blue" data-n="Music" data-no="0303" data-say="Music, track 3. Provisions Hip Hop, on time."><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul b">B</span><span class="nm">Music</span></span><span class="ds">Provisions Hip Hop</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>3</b><span class="no">0303</span><i class="bar"></i></span></span></a></li>
+<li style="--c:#00843D;--i:4;--r:-.5deg"><a class="tk" href="practice.html" data-k="green" data-n="Practice" data-no="0404" data-say="Practice, track 4. Take your time."><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul g">G</span><span class="nm">Practice</span></span><span class="ds">Dogen, the Sh&#333;b&#333;genz&#333; and Brad Warner</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>4</b><span class="no">0404</span><i class="bar"></i></span></span></a></li>
 </ul>
-<div class="mfoot"><a href="mailto:garrettheaney@gmail.com">garrettheaney@gmail.com</a></div>
+</div>
+<div class="mfoot"><span class="mnote">Keep your ticket until you reach your destination</span><a href="mailto:garrettheaney@gmail.com">garrettheaney@gmail.com</a></div>
 </div>
 <main id="content">
 <section class="homehero">
@@ -551,7 +697,9 @@ var snd={
   hover:function(k){beep(HZ[k]||440,0,.11,.035)},
   close:function(){beep(1046,0,.07,.04,'triangle');beep(1046,.13,.07,.04,'triangle');beep(1046,.26,.07,.04,'triangle');beep(698,.42,.3,.05)},
   open:function(){beep(659,0,.22,.045);beep(880,.18,.34,.045)},
-  tick:function(){beep(1500,0,.02,.012,'square')}
+  tick:function(){beep(1500,0,.02,.012,'square')},
+  bell:function(){beep(2093,0,.55,.04);beep(2637,0,.7,.022)},
+  thunk:function(){beep(110,0,.09,.05,'triangle')}
 };
 var sb=document.querySelector('.snd');
 function paintSnd(){if(!sb)return;sb.setAttribute('aria-pressed',on?'true':'false');sb.setAttribute('aria-label',on?'Sound on. Turn sound off':'Sound off. Turn sound on')}
@@ -626,11 +774,30 @@ document.addEventListener('click',function(e){
 /* ---------- menu ---------- */
 var menu=document.getElementById('menu'),mb=document.getElementById('mbtn'),mc=document.getElementById('mclose');
 function focusables(){return[].slice.call(menu.querySelectorAll('a[href],button'))}
+var office=document.getElementById('office'),say=document.getElementById('say'),ot=document.getElementById('ot');
+var SAY0=say?say.textContent:'',OT0=ot?ot.innerHTML:'',mute=false;
+function pop(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+function serve(a){
+  if(!say||mute)return;
+  say.textContent=a?a.dataset.say:SAY0;
+  ot.innerHTML=a?'Now serving &nbsp;'+a.dataset.no:OT0;
+  pop(say,'pop');
+  if(a){pop(office,'thud');snd.thunk()}
+}
+function clock(){
+  var d=new Date(),m=d.getMinutes(),h=d.getHours()%12;
+  var hh=document.getElementById('ckh'),mm=document.getElementById('ckm');
+  if(hh)hh.setAttribute('transform','rotate('+(h*30+m*.5)+' 58 66)');
+  if(mm)mm.setAttribute('transform','rotate('+(m*6)+' 58 66)');
+}
 function openMenu(){
-  closeDoors(COL.ink,'ALL LINES',function(){
+  closeDoors(COL.ink,'TICKET OFFICE',function(){
     menu.hidden=false;html.style.overflow='hidden';mb.setAttribute('aria-expanded','true');
-    var f=focusables();f[1]&&f[1].focus();
+    menu.scrollTop=0;serve(null);clock();
+    if(office){office.classList.remove('thud','ring')}
+    var f=focusables();mute=true;f[1]&&f[1].focus();mute=false;
     if(!reduce)setTimeout(openDoors,60);
+    setTimeout(function(){if(menu.hidden)return;snd.bell();pop(office,'ring')},700);
   });
 }
 function closeMenu(){
@@ -640,6 +807,10 @@ function closeMenu(){
   });
 }
 if(menu&&mb){
+  menu.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('a.tk');if(a&&!a.contains(e.relatedTarget))serve(a)});
+  menu.addEventListener('mouseout',function(e){var a=e.target.closest&&e.target.closest('a.tk');if(a&&!a.contains(e.relatedTarget))serve(null)});
+  menu.addEventListener('focusin',function(e){var a=e.target.closest&&e.target.closest('a.tk');if(a)serve(a)});
+  menu.addEventListener('focusout',function(e){var a=e.target.closest&&e.target.closest('a.tk');if(a)serve(null)});
   mb.addEventListener('click',openMenu);
   mc.addEventListener('click',closeMenu);
   document.addEventListener('keydown',function(e){
