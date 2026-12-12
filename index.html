@@ -121,7 +121,9 @@ html.d-open .dlcd{animation:fin .01s both,fout .35s .3s forwards}
 @keyframes lblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
 .office .hd{animation:nod 6s ease-in-out infinite}
 @keyframes nod{50%{transform:translateY(-2px)}}
-.office.thud .stamp{animation:thud .42s ease-out}
+.office .pk{transform-origin:138px 248px}
+.office.thud .pk{animation:peck .42s ease-out}
+@keyframes peck{0%,100%{transform:rotate(0)}35%,55%{transform:rotate(9deg)}}
 @keyframes thud{0%,100%{transform:translateY(0)}35%,55%{transform:translateY(14px)}}
 .office .bell{transform-origin:340px 250px}
 .office.ring .bell{animation:ring .9s ease-out}
@@ -182,7 +184,7 @@ html.d-open .dlcd{animation:fin .01s both,fout .35s .3s forwards}
   .tk[aria-current="page"] .tk-main::after{display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .mlist li,.office .eye,.office .hd,.office.thud .stamp,.office.ring .bell,.say.pop{animation:none}
+  .mlist li,.office .eye,.office .hd,.office.thud .pk,.office.ring .bell,.say.pop{animation:none}
   .tk,.pn{transition:none}
 }
 
@@ -554,83 +556,31 @@ details.f[open] .body{animation:openb .5s cubic-bezier(.2,.6,.3,1) both}
   <div class="osign"><i class="ob"></i><span class="ot" id="ot">Tickets &nbsp;Window 1</span></div>
   <div class="stage">
     <svg viewBox="0 0 400 330" focusable="false">
-      <defs>
-        <pattern id="otl" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#80276C" stroke-opacity=".13"/></pattern>
-        <clipPath id="owin"><path d="M14 250V40Q14 14 40 14H360Q386 14 386 40V250Z"/></clipPath>
-      </defs>
-      <!-- room behind the glass -->
-      <path d="M14 250V40Q14 14 40 14H360Q386 14 386 40V250Z" fill="#f1e8f6"/>
-      <path d="M14 250V40Q14 14 40 14H360Q386 14 386 40V250Z" fill="url(#otl)"/>
-      <g>
-        <circle cx="58" cy="66" r="22" fill="#fff" stroke="#14171a" stroke-width="3"/>
-        <path d="M58 47v4M58 81v4M39 66h4M73 66h4" stroke="#14171a" stroke-width="2" stroke-linecap="round"/>
-        <line id="ckh" x1="58" y1="66" x2="58" y2="55" stroke="#14171a" stroke-width="3" stroke-linecap="round" transform="rotate(300 58 66)"/>
-        <line id="ckm" x1="58" y1="66" x2="58" y2="50" stroke="#14171a" stroke-width="2" stroke-linecap="round" transform="rotate(60 58 66)"/>
-        <circle cx="58" cy="66" r="2" fill="#DA291C"/>
-      </g>
-      <!-- the agent -->
-      <rect x="143" y="136" width="14" height="26" rx="4" fill="#fff" stroke="#14171a" stroke-width="2.2"/>
-      <path d="M92 252V204Q92 160 130 156H170Q208 160 208 204V252Z" fill="#80276C" stroke="#14171a" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M133 157L150 194L167 157Z" fill="#fff" stroke="#14171a" stroke-width="2.2" stroke-linejoin="round"/>
-      <circle cx="150" cy="214" r="2.6" fill="#fff" stroke="#14171a" stroke-width="1.6"/>
-      <circle cx="150" cy="234" r="2.6" fill="#fff" stroke="#14171a" stroke-width="1.6"/>
-      <rect x="160" y="196" width="22" height="13" rx="2.5" fill="#fff" stroke="#14171a" stroke-width="1.8"/>
-      <path d="M164 201h14M164 205h8" stroke="#14171a" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M104 184Q88 208 96 228" fill="none" stroke="#14171a" stroke-width="27" stroke-linecap="round"/>
-      <path d="M104 184Q88 208 96 228" fill="none" stroke="#80276C" stroke-width="21" stroke-linecap="round"/>
-      <path d="M196 184Q216 196 213 214" fill="none" stroke="#14171a" stroke-width="27" stroke-linecap="round"/>
-      <path d="M196 184Q216 196 213 214" fill="none" stroke="#80276C" stroke-width="21" stroke-linecap="round"/>
-      <g class="hd">
-        <circle cx="150" cy="68" r="13" fill="#14171a"/>
-        <circle cx="150" cy="108" r="32" fill="#fff" stroke="#14171a" stroke-width="3"/>
-        <path d="M119 106A32 32 0 0 1 181 106C178 92 160 84 146 86C134 88 124 96 119 106Z" fill="#14171a"/>
-        <ellipse cx="150" cy="79" rx="10" ry="4" fill="#80276C"/>
-        <circle cx="131" cy="125" r="4" fill="#DA291C" opacity=".18"/>
-        <circle cx="169" cy="125" r="4" fill="#DA291C" opacity=".18"/>
-        <path d="M129 101Q137 96 145 100M155 100Q163 96 171 101" fill="none" stroke="#14171a" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="138" cy="112" r="8.5" fill="#fff" fill-opacity=".5" stroke="#14171a" stroke-width="2.2"/>
-        <circle cx="162" cy="112" r="8.5" fill="#fff" fill-opacity=".5" stroke="#14171a" stroke-width="2.2"/>
-        <path d="M146.5 112h7M129.5 111L121 108M170.5 111L179 108" stroke="#14171a" stroke-width="2.2" stroke-linecap="round"/>
-        <ellipse class="eye" cx="138" cy="112" rx="2.3" ry="2.6" fill="#14171a"/>
-        <ellipse class="eye" cx="162" cy="112" rx="2.3" ry="2.6" fill="#14171a"/>
-        <path d="M140 126Q150 134 160 126" fill="none" stroke="#14171a" stroke-width="2.4" stroke-linecap="round"/>
-      </g>
-      <!-- counter top -->
+      <defs><pattern id="ot5" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#14171a" stroke-opacity=".09"/></pattern></defs>
+      <rect x="14" y="14" width="372" height="236" fill="#fff"/><rect x="14" y="14" width="372" height="236" fill="url(#ot5)"/>
+      <path d="M14 56V22Q14 14 22 14H378Q386 14 386 22V56Z" fill="#14171a"/>
+      <text x="30" y="43" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" font-size="23" letter-spacing="-.5" fill="#fff">Tickets</text>
+      <g stroke="#fff" stroke-width="2"><circle cx="126" cy="35" r="9" fill="#ED8B00"/><circle cx="147" cy="35" r="9" fill="#DA291C"/><circle cx="168" cy="35" r="9" fill="#003DA5"/><circle cx="189" cy="35" r="9" fill="#00843D"/></g>
+      <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" font-size="11" text-anchor="middle" fill="#fff"><text x="126" y="39" fill="#000">O</text><text x="147" y="39">R</text><text x="168" y="39">B</text><text x="189" y="39">G</text></g>
+      <g class="pk"><g transform="translate(-46 10.7) scale(.17)" stroke="#14171a" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"><path d="M1185 415C1140 418 1112 462 1114 515C1116 565 1128 590 1128 622C1126 650 1108 680 1092 702L645 1122L505 1178C482 1188 484 1215 505 1225L548 1280L1076 1284L1088 1316L1102 1316L1106 1262C1150 1220 1240 1160 1268 1080C1294 1010 1294 900 1284 800C1276 740 1262 690 1252 640C1248 612 1256 590 1260 566C1262 540 1264 500 1254 480C1240 440 1215 415 1185 415Z" fill="#9b9b9b"/><path d="M1092 702L645 1122C640 1150 642 1180 655 1198C700 1222 820 1212 910 1195C1040 1168 1135 1100 1172 1020C1202 950 1190 880 1140 830C1118 800 1100 760 1092 702Z" fill="#fff"/><path d="M1038 782C1052 840 1046 900 1020 972C990 1040 905 1085 790 1102C760 1106 735 1106 722 1100Z" fill="#9b9b9b"/><path d="M1106 684C1150 726 1225 738 1262 700L1280 826C1235 866 1165 856 1138 828C1118 796 1100 755 1092 702Z" fill="#9ccbcc"/><path d="M1126 622C1160 668 1220 675 1252 640L1262 700C1225 738 1150 726 1106 684L1118 650Z" fill="#f4999a"/><path d="M520 1224L592 1220" fill="none"/><path d="M1260 482L1326 524L1260 576Z" fill="#fff"/><circle cx="1205" cy="486" r="28" fill="#fff"/><circle class="eye" cx="1211" cy="486" r="11" fill="#14171a" stroke="none"/><path d="M1040 1318L1100 1312L1104 1360C1125 1366 1145 1372 1150 1384C1152 1394 1142 1396 1130 1394L1022 1396C1008 1394 1006 1382 1014 1376C1026 1368 1040 1364 1046 1362Z" fill="#f4999a" stroke-width="11"/><circle cx="1022" cy="1383" r="6" fill="#fff" stroke-width="9"/><circle cx="1136" cy="1382" r="6" fill="#fff" stroke-width="9"/><path d="M1112 430C1108 370 1150 338 1196 340C1242 344 1268 378 1262 430Z" fill="#80276C"/><path d="M1108 426H1266V448H1108Z" fill="#14171a"/><path d="M1252 436Q1306 432 1322 456L1252 456Z" fill="#14171a"/><circle cx="1187" cy="437" r="8" fill="#ffb347" stroke-width="10"/></g></g>
+      <rect x="14" y="14" width="372" height="236" rx="8" fill="none" stroke="#14171a" stroke-width="6"/>
       <rect x="0" y="248" width="400" height="14" fill="#14171a"/>
-      <rect x="196" y="241" width="34" height="8" rx="2" fill="#80276C" stroke="#14171a" stroke-width="1.8"/>
-      <g transform="rotate(-8 78 240)"><rect x="56" y="233" width="44" height="15" rx="2" fill="#d4bae5" stroke="#14171a" stroke-width="1.8"/><path d="M62 240h20M62 244h12" stroke="#4a2a59" stroke-width="1.6" stroke-linecap="round"/></g>
-      <circle cx="96" cy="234" r="9" fill="#fff" stroke="#14171a" stroke-width="2.4"/>
-      <g class="stamp">
-        <rect x="200" y="226" width="26" height="8" rx="2" fill="#14171a"/>
-        <rect x="210" y="208" width="6" height="19" fill="#14171a"/>
-        <circle cx="213" cy="206" r="10" fill="#fff" stroke="#14171a" stroke-width="2.4"/>
-      </g>
+      <g stroke="#14171a" stroke-width="1.8"><rect x="226" y="238" width="52" height="10" fill="#d4bae5"/><rect x="230" y="228" width="52" height="10" fill="#e6d6f0"/><rect x="224" y="218" width="52" height="10" fill="#d4bae5"/></g>
       <rect x="318" y="249" width="44" height="5" rx="2.5" fill="#14171a"/>
-      <g class="bell">
-        <path d="M322 250a18 17 0 0 1 36 0Z" fill="#ffb347" stroke="#14171a" stroke-width="2.5" stroke-linejoin="round"/>
-        <rect x="337" y="226" width="6" height="9" rx="2" fill="#14171a"/>
-        <circle cx="340" cy="225" r="4.5" fill="#DA291C" stroke="#14171a" stroke-width="1.8"/>
-      </g>
-      <!-- glass -->
-      <g clip-path="url(#owin)"><path d="M300 14H338L262 250H224Z" fill="#fff" opacity=".22"/><path d="M350 14H362L296 250H286Z" fill="#fff" opacity=".22"/></g>
-      <g transform="translate(336 196)"><circle r="15" fill="#fff" stroke="#14171a" stroke-width="2.2"/><g fill="#14171a"><circle r="1.7"/><circle cy="-7" r="1.7"/><circle cy="7" r="1.7"/><circle cx="-6" cy="-3.5" r="1.7"/><circle cx="6" cy="-3.5" r="1.7"/><circle cx="-6" cy="3.5" r="1.7"/><circle cx="6" cy="3.5" r="1.7"/></g></g>
-      <path d="M14 250V40Q14 14 40 14H360Q386 14 386 40V250" fill="none" stroke="#14171a" stroke-width="4"/>
-      <!-- counter front -->
+      <g class="bell"><path d="M322 250a18 17 0 0 1 36 0Z" fill="#ffb347" stroke="#14171a" stroke-width="2.5" stroke-linejoin="round"/><rect x="337" y="226" width="6" height="9" rx="2" fill="#14171a"/><circle cx="340" cy="225" r="4.5" fill="#DA291C" stroke="#14171a" stroke-width="1.8"/></g>
       <rect x="6" y="262" width="388" height="64" fill="#fff" stroke="#14171a" stroke-width="3"/>
-      <rect x="7.5" y="263.5" width="385" height="8" fill="#80276C"/>
-      <rect x="130" y="284" width="140" height="12" rx="6" fill="#14171a"/>
-      <rect x="124" y="296" width="152" height="5" rx="2.5" fill="#7C878E" stroke="#14171a" stroke-width="1.5"/>
-      <text class="ct" x="200" y="319" text-anchor="middle">TICKETS</text>
+      <rect x="30" y="274" width="340" height="40" rx="8" fill="#000" stroke="#14171a" stroke-width="3"/>
+      <text x="200" y="301" text-anchor="middle" font-family="DotGothic16,Courier New,monospace" font-size="18" letter-spacing="4" fill="#ffb347">NEXT STOP  ALL ABOARD</text>
     </svg>
-    <div class="say" id="say">Where to today?</div>
+    <div class="say" id="say">Coo. Where to?</div>
   </div>
 </div>
 <ul class="mlist">
-<li style="--c:#14171a;--i:0;--r:-.4deg"><a class="tk" href="./" data-k="ink" data-n="Home" data-no="0000" data-say="You're already home. Hang on to this one." aria-current="page"><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul k cyc" aria-hidden="true"></span><span class="nm">Home</span></span><span class="ds">You are here</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>0</b><span class="no">0000</span><i class="bar"></i></span></span></a></li>
-<li style="--c:#ED8B00;--i:1;--r:.5deg"><a class="tk" href="resume.html" data-k="orange" data-n="Resume" data-no="0101" data-say="Resume, track 1. All aboard." ><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul o">O</span><span class="nm">Resume</span></span><span class="ds">Experience and skills</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>1</b><span class="no">0101</span><i class="bar"></i></span></span></a></li>
-<li style="--c:#DA291C;--i:2;--r:-.3deg"><a class="tk" href="art.html" data-k="red" data-n="Art" data-no="0202" data-say="Art, track 2. Boarding now."><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul r">R</span><span class="nm">Art</span></span><span class="ds">Illustration and prints</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>2</b><span class="no">0202</span><i class="bar"></i></span></span></a></li>
-<li style="--c:#003DA5;--i:3;--r:.45deg"><a class="tk" href="music.html" data-k="blue" data-n="Music" data-no="0303" data-say="Music, track 3. Provisions Hip Hop, on time."><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul b">B</span><span class="nm">Music</span></span><span class="ds">Provisions Hip Hop</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>3</b><span class="no">0303</span><i class="bar"></i></span></span></a></li>
-<li style="--c:#00843D;--i:4;--r:-.5deg"><a class="tk" href="practice.html" data-k="green" data-n="Practice" data-no="0404" data-say="Practice, track 4. Take your time."><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul g">G</span><span class="nm">Practice</span></span><span class="ds">Dogen, the Sh&#333;b&#333;genz&#333; and Brad Warner</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>4</b><span class="no">0404</span><i class="bar"></i></span></span></a></li>
+<li style="--c:#14171a;--i:0;--r:-.4deg"><a class="tk" href="./" data-k="ink" data-n="Home" data-no="0000" data-say="Coo. You're home already." aria-current="page"><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul k cyc" aria-hidden="true"></span><span class="nm">Home</span></span><span class="ds">You are here</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>0</b><span class="no">0000</span><i class="bar"></i></span></span></a></li>
+<li style="--c:#ED8B00;--i:1;--r:.5deg"><a class="tk" href="resume.html" data-k="orange" data-n="Resume" data-no="0101" data-say="Coo. Resume, track 1." ><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul o">O</span><span class="nm">Resume</span></span><span class="ds">Experience and skills</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>1</b><span class="no">0101</span><i class="bar"></i></span></span></a></li>
+<li style="--c:#DA291C;--i:2;--r:-.3deg"><a class="tk" href="art.html" data-k="red" data-n="Art" data-no="0202" data-say="Coo. Art, track 2."><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul r">R</span><span class="nm">Art</span></span><span class="ds">Illustration and prints</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>2</b><span class="no">0202</span><i class="bar"></i></span></span></a></li>
+<li style="--c:#003DA5;--i:3;--r:.45deg"><a class="tk" href="music.html" data-k="blue" data-n="Music" data-no="0303" data-say="Coo. Music, track 3."><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul b">B</span><span class="nm">Music</span></span><span class="ds">Provisions Hip Hop</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>3</b><span class="no">0303</span><i class="bar"></i></span></span></a></li>
+<li style="--c:#00843D;--i:4;--r:-.5deg"><a class="tk" href="practice.html" data-k="green" data-n="Practice" data-no="0404" data-say="Coo. Practice, track 4."><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul g">G</span><span class="nm">Practice</span></span><span class="ds">Dogen, the Sh&#333;b&#333;genz&#333; and Brad Warner</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>4</b><span class="no">0404</span><i class="bar"></i></span></span></a></li>
 </ul>
 </div>
 <div class="mfoot"><span class="mnote">Keep your ticket until you reach your destination</span><a href="mailto:garrettheaney@gmail.com">garrettheaney@gmail.com</a></div>
