@@ -821,6 +821,16 @@ dialog.sheet{border-top-width:.35rem}
 
 
 </style>
+<style id="still">
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.js .rv,.js .train,.js .train.in{opacity:1;transform:none}
+.js .hero-bg path,.js .enso{stroke-dasharray:none;stroke-dashoffset:0}
+.btick span{padding-left:1.3rem}
+.eq i{transform:none}
+.js .b:not(.in) .ask i{transform:none}
+.snd,.lcd{display:none!important}
+.btn:hover svg,.nav a:hover::before,.fl a:hover .bul,.cell:hover,.card:hover,.card:focus-visible,.ix-grid a:hover,.ix-grid a:focus-visible,.cell:hover .frame img,.cell:hover .cover img,.nextstop a.big:hover .arr,.card:hover .cm::after,.card:focus-visible .cm::after,.b:hover,.go:hover,.car:hover,.pill:hover{transform:none!important}
+</style>
 </head>
 <body class="p-practice gal" data-name="Practice" data-line-name="Green Line" data-next="Home">
 <a class="skip" href="#content">Skip to content</a>
@@ -834,9 +844,7 @@ dialog.sheet{border-top-width:.35rem}
     <a href="practice.html" data-k="green" data-n="Practice" style="--c:#00843D" aria-current="page">Practice</a>
   </nav>
   <span class="grow"></span>
-  <div class="lcd" aria-hidden="true"><i class="lb"></i><span class="lt"></span></div>
-  <button class="snd" type="button" aria-pressed="true" aria-label="Sound on. Turn sound off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="wv" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
-</header>
+    </header>
 <main class="route" id="content"><header class="hero stop-hero">
   <p class="eyebrow"><span class="bul g">G</span>Green Line &middot; Practice</p>
   <h1>Practice</h1>
@@ -1839,7 +1847,7 @@ dialog.sheet{border-top-width:.35rem}
 <script>
 (function(){
 var html=document.documentElement, body=document.body;
-var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var reduce=true;
 var P=body.dataset;
 var PAGE=(P.name||'HOME').toUpperCase(), LINE=(P.lineName||'').toUpperCase();
 var NEXT=(P.next||'').toUpperCase();
@@ -1850,7 +1858,7 @@ var HZ={orange:587.33,red:523.25,blue:659.25,green:783.99,ink:440};
 var AC=null, on=true;
 try{on=localStorage.getItem('gh-sound')!=='off'}catch(e){}
 function ctx(){
-  if(!on)return null;
+  return null;
   try{
     if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}
     if(AC.state==='suspended')AC.resume();

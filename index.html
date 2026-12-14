@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet"></noscript>
-<script>(function(){try{var d=document.documentElement;d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('d-open')}catch(e){}})();</script>
+<script>(function(){try{var d=document.documentElement;d.classList.add('js');}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Garrett Heaney","jobTitle":"Editor, author and designer","email":"mailto:garrettheaney@gmail.com","telephone":"+1-802-557-7974","address":{"@type":"PostalAddress","addressRegion":"VT","addressCountry":"US"}}</script>
 <style>
 :root{
@@ -60,129 +60,6 @@ a{color:inherit;text-underline-offset:3px}
 .snd[aria-pressed="false"] .wv{display:none}
 .mbtn,.mclose{padding:0 1.1rem;font-weight:700;display:inline-flex;align-items:center;gap:.55rem}
 .mclose:hover,.snd:hover{background:var(--ink);color:#fff}
-.mbtn{position:relative;overflow:hidden;background:#000;color:#ffb347;border:0;border-radius:.5rem;padding:0 1rem 0 .8rem;gap:.7rem;font-family:var(--dots);font-weight:400;font-size:1.02rem;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 0 8px rgba(255,170,60,.6);box-shadow:0 0 0 2px #000;transition:color .2s,text-shadow .2s,transform .15s}
-.mbtn::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.55) 38%,transparent 40%);background-size:3px 3px;mix-blend-mode:multiply}
-.mbtn i{flex:none;display:flex;align-items:center;justify-content:space-between;width:3.4rem;height:.7rem;background:linear-gradient(#ffb347,#ffb347) center/100% 2px no-repeat}
-.mbtn i b{display:block;width:.55rem;height:.55rem;border-radius:50%;box-shadow:0 0 0 2px #000;transition:box-shadow .2s,transform .2s}
-.mbtn i b:nth-child(1){background:#ED8B00}.mbtn i b:nth-child(2){background:#DA291C}.mbtn i b:nth-child(3){background:#2f6bff}.mbtn i b:nth-child(4){background:#00a352}
-.mbtn:hover,.mbtn:focus-visible{color:#fff4dc;text-shadow:0 0 12px rgba(255,190,100,.95);box-shadow:0 0 0 2px #000,0 0 18px rgba(255,170,60,.55)}
-.mbtn:hover i b{animation:stn .9s ease-in-out infinite}
-.mbtn:hover i b:nth-child(2){animation-delay:.12s}.mbtn:hover i b:nth-child(3){animation-delay:.24s}.mbtn:hover i b:nth-child(4){animation-delay:.36s}
-.mbtn:active{transform:translateY(1px)}
-.mbtn:focus-visible{outline:3px solid #ffb347;outline-offset:3px}
-@keyframes stn{0%,100%{transform:scale(1)}40%{transform:scale(1.2);box-shadow:0 0 0 2px #000,0 0 10px 2px currentColor}}
-@media(prefers-reduced-motion:reduce){.mbtn:hover i b{animation:none}}
-/* doors */
-#doors{position:fixed;inset:0;z-index:1000;pointer-events:none;overflow:hidden;--dl:var(--door-line,var(--line))}
-.door{position:absolute;top:0;bottom:0;width:50.3%;will-change:transform;
-  background:linear-gradient(to bottom,transparent 0 76%,var(--dl) 76% 82%,transparent 82%),linear-gradient(90deg,#fff,#fff)}
-.door.l{left:0;transform:translateX(-102%)}.door.r{right:0;transform:translateX(102%)}
-.door::before{content:"";position:absolute;top:13%;height:46%;left:20%;right:20%;border-radius:.5rem;border:.2rem solid #000;background:#fff}
-.door::after{content:"";position:absolute;top:0;bottom:0;width:.4rem;background:#000}
-.door.l::after{right:0}.door.r::after{left:0}
-.dlcd{position:absolute;left:50%;top:4%;transform:translateX(-50%);z-index:2;background:#000;border-radius:.6rem;padding:.55rem 1.2rem;box-shadow:0 0 0 3px #000;opacity:0;overflow:hidden;white-space:nowrap}
-.dlcd .t{font-family:var(--dots);font-size:clamp(1rem,3.4vw,1.6rem);letter-spacing:.08em;color:#ffb347;text-shadow:0 0 8px rgba(255,170,60,.6);text-transform:uppercase}
-@keyframes dcl{from{transform:translateX(-102%)}to{transform:translateX(0)}}
-@keyframes dcr{from{transform:translateX(102%)}to{transform:translateX(0)}}
-@keyframes dol{from{transform:translateX(0)}to{transform:translateX(-102%)}}
-@keyframes dor{from{transform:translateX(0)}to{transform:translateX(102%)}}
-@keyframes fin{from{opacity:0}to{opacity:1}}
-@keyframes fout{from{opacity:1}to{opacity:0}}
-html.d-close .door.l{animation:dcl .5s cubic-bezier(.7,0,.3,1) both}
-html.d-close .door.r{animation:dcr .5s cubic-bezier(.7,0,.3,1) both}
-html.d-close .dlcd{animation:fin .25s .3s both}
-html.d-open .door.l{animation:dol .65s cubic-bezier(.65,0,.25,1) .1s both}
-html.d-open .door.r{animation:dor .65s cubic-bezier(.65,0,.25,1) .1s both}
-html.d-open .dlcd{animation:fin .01s both,fout .35s .3s forwards}
-@media(prefers-reduced-motion:reduce){#doors{display:none}}
-/* menu: the ticket office */
-#menu{--cr:#80276C;--cr-d:#2a0f33;--cr-m:#4a2a59;--cr-p:#d4bae5;--cr-p2:#e6d6f0;--fx:-3rem;--fy:0rem;
-  position:fixed;inset:0;z-index:900;overflow:auto;display:flex;flex-direction:column;background-color:#fff;
-  background-image:repeating-linear-gradient(90deg,rgba(20,23,26,.06) 0 1px,transparent 1px 1.7rem),repeating-linear-gradient(0deg,rgba(20,23,26,.06) 0 1px,transparent 1px 1.7rem)}
-#menu[hidden]{display:none}
-.mhead{display:flex;align-items:center;gap:1rem;padding:.75rem var(--pad);background:#fff;border-bottom:.35rem solid var(--cr)}
-.mhead .grow{flex:1}
-.mbody{flex:1;width:100%;max-width:76rem;margin-inline:auto;display:grid;grid-template-columns:minmax(17rem,26rem) minmax(0,1fr);gap:clamp(1.4rem,4.5vw,4rem);align-items:start;padding:clamp(1.2rem,3vw,2.4rem) var(--pad) 2.4rem}
-
-/* the window */
-.office{position:sticky;top:1.2rem;display:flex;flex-direction:column;gap:.7rem;min-width:0}
-.osign{position:relative;display:flex;align-items:center;gap:.6rem;height:2.6rem;padding:.35rem .8rem;background:#0b0c0d;border-radius:.5rem;overflow:hidden;box-shadow:inset 0 0 0 2px #2a2e31}
-.osign::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.55) 38%,transparent 40%);background-size:3px 3px;mix-blend-mode:multiply}
-.osign .ob{flex:none;width:.95rem;height:.95rem;border-radius:50%;background:var(--cr);box-shadow:0 0 8px var(--cr)}
-.osign .ot{font-family:var(--dots);font-size:1.02rem;letter-spacing:.06em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);white-space:nowrap;text-transform:uppercase;overflow:hidden}
-.stage{position:relative}
-.stage svg{display:block;width:100%;height:auto;overflow:visible}
-.office .ct{font:400 13px "DotGothic16","Courier New",monospace;letter-spacing:.38em;fill:#80276C}
-.office .eye{transform-box:fill-box;transform-origin:center;animation:lblink 5.5s infinite}
-@keyframes lblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-.office .hd{animation:nod 6s ease-in-out infinite}
-@keyframes nod{50%{transform:translateY(-2px)}}
-.office.thud .stamp{animation:thud .42s ease-out}
-@keyframes thud{0%,100%{transform:translateY(0)}35%,55%{transform:translateY(14px)}}
-.office .bell{transform-origin:340px 250px}
-.office.ring .bell{animation:ring .9s ease-out}
-@keyframes ring{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-6deg)}60%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
-.say{position:absolute;right:4%;top:7%;width:46%;background:#fff;border:2px solid var(--ink);border-radius:1rem;padding:.55rem .8rem;font-weight:700;font-size:clamp(.82rem,1.1vw,1rem);line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
-.say::after{content:"";position:absolute;left:-.5rem;top:1.1rem;width:.8rem;height:.8rem;background:#fff;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
-.say.pop{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{from{transform:scale(.9);opacity:.4}}
-
-/* the tickets */
-.mlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(.8rem,1.8vw,1.2rem);min-width:0}
-.mlist li{transform:rotate(var(--r,0deg));animation:tkin .75s cubic-bezier(.2,.8,.25,1) calc(.45s + var(--i,0) * .13s) both}
-@keyframes tkin{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(calc(var(--r,0deg) - 3deg))}}
-.tk{display:block;text-decoration:none;color:var(--cr-d);filter:drop-shadow(0 .3rem 0 rgba(42,15,51,.16));transition:transform .25s cubic-bezier(.3,1.4,.5,1),filter .25s}
-.tk:hover,.tk:focus-visible{transform:translateY(-.3rem) rotate(calc(var(--r,0deg) * -1));filter:drop-shadow(0 .6rem 0 rgba(42,15,51,.2)) brightness(1.04)}
-.tk-in{--stub:7.4rem;display:flex;min-height:clamp(6rem,11vw,7.6rem);border-radius:.35rem;
-  background:radial-gradient(rgba(74,42,89,.13) 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(170deg,var(--cr-p2),var(--cr-p));
-  -webkit-mask:radial-gradient(circle .62rem at calc(100% - var(--stub)) 0,#0000 96%,#000),radial-gradient(circle .62rem at calc(100% - var(--stub)) 100%,#0000 96%,#000);
-  -webkit-mask-composite:source-in;
-  mask:radial-gradient(circle .62rem at calc(100% - var(--stub)) 0,#0000 96%,#000),radial-gradient(circle .62rem at calc(100% - var(--stub)) 100%,#0000 96%,#000);
-  mask-composite:intersect}
-.tk-main{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.3rem;padding:.7rem 1rem .8rem 1.6rem}
-.tk-main::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.65rem;background:var(--c)}
-.mlist li:first-child .tk-main::before{animation:sqcycle 5s steps(1,end) infinite}
-.tk-hd{display:flex;justify-content:space-between;gap:1rem;font-family:var(--dots);font-size:.72rem;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--cr-m);padding-bottom:.4rem;border-bottom:1px dashed rgba(42,15,51,.35)}
-.tk-row{display:flex;align-items:center;gap:1rem}
-.tk .bul{width:2.9rem;height:2.9rem;font-size:1.05rem;border:.26rem solid var(--cr-p2);box-shadow:0 0 0 3px var(--cr-d)}
-.tk .nm{font-weight:700;font-size:clamp(2rem,5.4vw,3.9rem);line-height:1;letter-spacing:-.035em;transition:color .2s}
-.tk:hover .nm,.tk:focus-visible .nm{color:var(--cr)}
-.tk .ds{font-family:var(--dots);font-size:.8rem;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--cr-m);max-width:30rem}
-.tk-stub{flex:none;width:var(--stub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;padding:.6rem .7rem;border-left:2px dashed rgba(42,15,51,.5);font-family:var(--dots);text-transform:uppercase;color:var(--cr-d)}
-.tk-stub .lb{font-size:.72rem;letter-spacing:.16em;color:var(--cr-m)}
-.tk-stub b{font:700 clamp(2rem,4vw,2.8rem)/1 var(--sans);letter-spacing:-.04em}
-.tk-stub .no{font-size:.8rem;letter-spacing:.12em}
-.tk-stub .bar{display:block;align-self:stretch;height:1.5rem;margin-top:.3rem;background:repeating-linear-gradient(90deg,var(--cr-d) 0 2px,transparent 2px 4px,var(--cr-d) 4px 5px,transparent 5px 8px,var(--cr-d) 8px 11px,transparent 11px 13px)}
-.pn{position:absolute;right:1rem;top:2.2rem;width:1rem;height:1rem;border-radius:50%;background:#fff;box-shadow:inset 0 .12rem 0 rgba(42,15,51,.35);transform:scale(0);transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
-.tk:hover .pn,.tk:focus-visible .pn,.tk[aria-current="page"] .pn{transform:scale(1)}
-.tk[aria-current="page"] .tk-main::after{content:"Punched";position:absolute;right:1.2rem;bottom:.8rem;transform:rotate(-7deg);border:2px solid rgba(128,39,108,.75);border-radius:.3rem;padding:.1rem .5rem;font-family:var(--dots);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(128,39,108,.9);pointer-events:none}
-
-.mfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem 2rem;padding:1rem var(--pad) 1.4rem;background:#fff;border-top:.35rem solid var(--cr);font-weight:700}
-.mfoot .mnote{font-family:var(--dots);font-weight:400;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-
-@media(max-width:60rem){
-  .mbody{grid-template-columns:1fr;gap:1.4rem}
-  .office{position:static;width:100%;max-width:21rem;margin-inline:auto}
-  #menu{--fx:0rem;--fy:-1.2rem}
-}
-@media(max-width:40rem){
-  .office{max-width:18rem}
-  .say{font-size:.78rem;padding:.4rem .6rem}
-  .tk-in{--stub:4.6rem}
-  .tk-main{padding:.6rem .7rem .7rem 1.3rem}
-  .tk .ds,.tk-hd span:last-child{display:none}
-  .tk .bul{width:2.4rem;height:2.4rem;font-size:.95rem}
-  .tk .nm{font-size:clamp(1.8rem,9vw,2.6rem)}
-  .tk-stub{padding:.5rem .4rem}
-  .tk-stub .no{display:none}
-  .tk[aria-current="page"] .tk-main::after{display:none}
-}
-@media(prefers-reduced-motion:reduce){
-  .mlist li,.office .eye,.office .hd,.office.thud .stamp,.office.ring .bell,.say.pop{animation:none}
-  .tk,.pn{transition:none}
-}
-@keyframes blink{50%{opacity:.18}}
-@keyframes sqcycle{0%{background:var(--orange)}20%{background:var(--red)}40%{background:var(--blue)}60%{background:var(--green)}80%{background:var(--ink)}}
 @keyframes flap{from{transform:rotateX(-90deg)}}
 
 /* ================= v2 front ================= */
@@ -209,8 +86,8 @@ body.p-resume{--pagecol:var(--orange)}body.p-art{--pagecol:var(--red)}body.p-mus
 .nav a:hover::before{transform:scale(1.5)}
 .lcd{display:none}
 @media(min-width:94rem){.lcd{display:flex}}
-@media(max-width:66rem){.nav{display:none}}
-@media(max-width:34rem){.tag{white-space:normal;font-size:.72rem;max-width:8rem;padding-left:.7rem}.mbtn i{display:none}.mbtn{padding:0 .9rem}.top{gap:.6rem}}
+@media(max-width:66rem){.top{flex-wrap:wrap;height:auto;padding-block:.65rem 0;row-gap:.2rem}.nav{order:5;flex-basis:100%;margin:0 -.4rem;padding-bottom:.45rem;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:none}}
+@media(max-width:34rem){.nav a{padding:.5rem .62rem;gap:.4rem}.tag{white-space:normal;font-size:.72rem;max-width:8rem;padding-left:.7rem}.top{gap:.6rem}}
 
 
 /* shared bits */
@@ -404,9 +281,18 @@ h1 .sq{display:inline-block;width:.18em;height:.18em;margin-left:.06em;backgroun
 }
 @media print{.top,#menu,#doors,.platform,.hero-bg{display:none!important}.js .rv{opacity:1;transform:none}}
 </style>
+<style id="still">
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.js .rv,.js .train,.js .train.in{opacity:1;transform:none}
+.js .hero-bg path,.js .enso{stroke-dasharray:none;stroke-dashoffset:0}
+.btick span{padding-left:1.3rem}
+.eq i{transform:none}
+.js .b:not(.in) .ask i{transform:none}
+.snd,.lcd{display:none!important}
+.btn:hover svg,.nav a:hover::before,.fl a:hover .bul,.cell:hover,.card:hover,.card:focus-visible,.ix-grid a:hover,.ix-grid a:focus-visible,.cell:hover .frame img,.cell:hover .cover img,.nextstop a.big:hover .arr,.card:hover .cm::after,.card:focus-visible .cm::after,.b:hover,.go:hover,.car:hover,.pill:hover{transform:none!important}
+</style>
 </head>
 <body class="p-home" data-name="Home" data-line-name="" data-next="Resume">
-<div id="doors" aria-hidden="true"><div class="door l"></div><div class="door r"></div><div class="dlcd" id="dlcd"><span class="t"></span></div></div>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
   <a class="tlogo" href="./" data-k="ink" data-n="Home" aria-label="Home"><svg class="glogo" viewBox="0 0 40 40" aria-hidden="true"><circle class="gc" cx="20" cy="20" r="20" fill="#ED8B00"/><text class="gt" x="20" y="28.6" text-anchor="middle">G</text></svg></a>
@@ -418,98 +304,7 @@ h1 .sq{display:inline-block;width:.18em;height:.18em;margin-left:.06em;backgroun
     <a href="practice.html" data-k="green" data-n="Practice" style="--c:#00843D">Practice</a>
   </nav>
   <span class="grow"></span>
-  <div class="lcd" aria-hidden="true"><i class="lb"></i><span class="lt"></span></div>
-  <button class="snd" type="button" aria-pressed="true" aria-label="Sound on. Turn sound off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="wv" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
-  <button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Menu</span></button>
-</header>
-<div id="menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
-<div class="mhead"><span class="tlogo"><svg class="glogo" viewBox="0 0 40 40" aria-hidden="true"><circle class="gc" cx="20" cy="20" r="20" fill="#ED8B00"/><text class="gt" x="20" y="28.6" text-anchor="middle">G</text></svg></span><strong>Ticket office</strong><span class="grow"></span><button class="mclose" id="mclose" type="button">Close</button></div>
-<div class="mbody">
-<div class="office" id="office" aria-hidden="true">
-  <div class="osign"><i class="ob"></i><span class="ot" id="ot">Tickets &nbsp;Window 1</span></div>
-  <div class="stage">
-    <svg viewBox="0 0 400 330" focusable="false">
-      <defs>
-        <pattern id="otl" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#80276C" stroke-opacity=".13"/></pattern>
-        <clipPath id="owin"><path d="M14 250V40Q14 14 40 14H360Q386 14 386 40V250Z"/></clipPath>
-      </defs>
-      <!-- room behind the glass -->
-      <path d="M14 250V40Q14 14 40 14H360Q386 14 386 40V250Z" fill="#f1e8f6"/>
-      <path d="M14 250V40Q14 14 40 14H360Q386 14 386 40V250Z" fill="url(#otl)"/>
-      <g>
-        <circle cx="58" cy="66" r="22" fill="#fff" stroke="#14171a" stroke-width="3"/>
-        <path d="M58 47v4M58 81v4M39 66h4M73 66h4" stroke="#14171a" stroke-width="2" stroke-linecap="round"/>
-        <line id="ckh" x1="58" y1="66" x2="58" y2="55" stroke="#14171a" stroke-width="3" stroke-linecap="round" transform="rotate(300 58 66)"/>
-        <line id="ckm" x1="58" y1="66" x2="58" y2="50" stroke="#14171a" stroke-width="2" stroke-linecap="round" transform="rotate(60 58 66)"/>
-        <circle cx="58" cy="66" r="2" fill="#DA291C"/>
-      </g>
-      <!-- the agent -->
-      <rect x="143" y="136" width="14" height="26" rx="4" fill="#fff" stroke="#14171a" stroke-width="2.2"/>
-      <path d="M92 252V204Q92 160 130 156H170Q208 160 208 204V252Z" fill="#80276C" stroke="#14171a" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M133 157L150 194L167 157Z" fill="#fff" stroke="#14171a" stroke-width="2.2" stroke-linejoin="round"/>
-      <circle cx="150" cy="214" r="2.6" fill="#fff" stroke="#14171a" stroke-width="1.6"/>
-      <circle cx="150" cy="234" r="2.6" fill="#fff" stroke="#14171a" stroke-width="1.6"/>
-      <rect x="160" y="196" width="22" height="13" rx="2.5" fill="#fff" stroke="#14171a" stroke-width="1.8"/>
-      <path d="M164 201h14M164 205h8" stroke="#14171a" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M104 184Q88 208 96 228" fill="none" stroke="#14171a" stroke-width="27" stroke-linecap="round"/>
-      <path d="M104 184Q88 208 96 228" fill="none" stroke="#80276C" stroke-width="21" stroke-linecap="round"/>
-      <path d="M196 184Q216 196 213 214" fill="none" stroke="#14171a" stroke-width="27" stroke-linecap="round"/>
-      <path d="M196 184Q216 196 213 214" fill="none" stroke="#80276C" stroke-width="21" stroke-linecap="round"/>
-      <g class="hd">
-        <circle cx="150" cy="68" r="13" fill="#14171a"/>
-        <circle cx="150" cy="108" r="32" fill="#fff" stroke="#14171a" stroke-width="3"/>
-        <path d="M119 106A32 32 0 0 1 181 106C178 92 160 84 146 86C134 88 124 96 119 106Z" fill="#14171a"/>
-        <ellipse cx="150" cy="79" rx="10" ry="4" fill="#80276C"/>
-        <circle cx="131" cy="125" r="4" fill="#DA291C" opacity=".18"/>
-        <circle cx="169" cy="125" r="4" fill="#DA291C" opacity=".18"/>
-        <path d="M129 101Q137 96 145 100M155 100Q163 96 171 101" fill="none" stroke="#14171a" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="138" cy="112" r="8.5" fill="#fff" fill-opacity=".5" stroke="#14171a" stroke-width="2.2"/>
-        <circle cx="162" cy="112" r="8.5" fill="#fff" fill-opacity=".5" stroke="#14171a" stroke-width="2.2"/>
-        <path d="M146.5 112h7M129.5 111L121 108M170.5 111L179 108" stroke="#14171a" stroke-width="2.2" stroke-linecap="round"/>
-        <ellipse class="eye" cx="138" cy="112" rx="2.3" ry="2.6" fill="#14171a"/>
-        <ellipse class="eye" cx="162" cy="112" rx="2.3" ry="2.6" fill="#14171a"/>
-        <path d="M140 126Q150 134 160 126" fill="none" stroke="#14171a" stroke-width="2.4" stroke-linecap="round"/>
-      </g>
-      <!-- counter top -->
-      <rect x="0" y="248" width="400" height="14" fill="#14171a"/>
-      <rect x="196" y="241" width="34" height="8" rx="2" fill="#80276C" stroke="#14171a" stroke-width="1.8"/>
-      <g transform="rotate(-8 78 240)"><rect x="56" y="233" width="44" height="15" rx="2" fill="#d4bae5" stroke="#14171a" stroke-width="1.8"/><path d="M62 240h20M62 244h12" stroke="#4a2a59" stroke-width="1.6" stroke-linecap="round"/></g>
-      <circle cx="96" cy="234" r="9" fill="#fff" stroke="#14171a" stroke-width="2.4"/>
-      <g class="stamp">
-        <rect x="200" y="226" width="26" height="8" rx="2" fill="#14171a"/>
-        <rect x="210" y="208" width="6" height="19" fill="#14171a"/>
-        <circle cx="213" cy="206" r="10" fill="#fff" stroke="#14171a" stroke-width="2.4"/>
-      </g>
-      <rect x="318" y="249" width="44" height="5" rx="2.5" fill="#14171a"/>
-      <g class="bell">
-        <path d="M322 250a18 17 0 0 1 36 0Z" fill="#ffb347" stroke="#14171a" stroke-width="2.5" stroke-linejoin="round"/>
-        <rect x="337" y="226" width="6" height="9" rx="2" fill="#14171a"/>
-        <circle cx="340" cy="225" r="4.5" fill="#DA291C" stroke="#14171a" stroke-width="1.8"/>
-      </g>
-      <!-- glass -->
-      <g clip-path="url(#owin)"><path d="M300 14H338L262 250H224Z" fill="#fff" opacity=".22"/><path d="M350 14H362L296 250H286Z" fill="#fff" opacity=".22"/></g>
-      <g transform="translate(336 196)"><circle r="15" fill="#fff" stroke="#14171a" stroke-width="2.2"/><g fill="#14171a"><circle r="1.7"/><circle cy="-7" r="1.7"/><circle cy="7" r="1.7"/><circle cx="-6" cy="-3.5" r="1.7"/><circle cx="6" cy="-3.5" r="1.7"/><circle cx="-6" cy="3.5" r="1.7"/><circle cx="6" cy="3.5" r="1.7"/></g></g>
-      <path d="M14 250V40Q14 14 40 14H360Q386 14 386 40V250" fill="none" stroke="#14171a" stroke-width="4"/>
-      <!-- counter front -->
-      <rect x="6" y="262" width="388" height="64" fill="#fff" stroke="#14171a" stroke-width="3"/>
-      <rect x="7.5" y="263.5" width="385" height="8" fill="#80276C"/>
-      <rect x="130" y="284" width="140" height="12" rx="6" fill="#14171a"/>
-      <rect x="124" y="296" width="152" height="5" rx="2.5" fill="#7C878E" stroke="#14171a" stroke-width="1.5"/>
-      <text class="ct" x="200" y="319" text-anchor="middle">TICKETS</text>
-    </svg>
-    <div class="say" id="say">Where to today?</div>
-  </div>
-</div>
-<ul class="mlist">
-<li style="--c:#14171a;--i:0;--r:-.4deg"><a class="tk" href="./" data-k="ink" data-n="Home" data-no="0000" data-say="You're already home. Hang on to this one." aria-current="page"><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul k cyc" aria-hidden="true"></span><span class="nm">Home</span></span><span class="ds">You are here</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>0</b><span class="no">0000</span><i class="bar"></i></span></span></a></li>
-<li style="--c:#ED8B00;--i:1;--r:.5deg"><a class="tk" href="resume.html" data-k="orange" data-n="Resume" data-no="0101" data-say="Resume, track 1. All aboard." ><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul o">O</span><span class="nm">Resume</span></span><span class="ds">Experience and skills</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>1</b><span class="no">0101</span><i class="bar"></i></span></span></a></li>
-<li style="--c:#DA291C;--i:2;--r:-.3deg"><a class="tk" href="art.html" data-k="red" data-n="Art" data-no="0202" data-say="Art, track 2. Boarding now."><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul r">R</span><span class="nm">Art</span></span><span class="ds">Illustration and prints</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>2</b><span class="no">0202</span><i class="bar"></i></span></span></a></li>
-<li style="--c:#003DA5;--i:3;--r:.45deg"><a class="tk" href="music.html" data-k="blue" data-n="Music" data-no="0303" data-say="Music, track 3. Provisions Hip Hop, on time."><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul b">B</span><span class="nm">Music</span></span><span class="ds">Provisions Hip Hop</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>3</b><span class="no">0303</span><i class="bar"></i></span></span></a></li>
-<li style="--c:#00843D;--i:4;--r:-.5deg"><a class="tk" href="practice.html" data-k="green" data-n="Practice" data-no="0404" data-say="Practice, track 4. Take your time."><span class="tk-in"><span class="tk-main"><span class="tk-hd" aria-hidden="true"><span>Commuter Rail</span><span>One way</span></span><span class="tk-row"><span class="bul g">G</span><span class="nm">Practice</span></span><span class="ds">Dogen, the Sh&#333;b&#333;genz&#333; and Brad Warner</span><i class="pn" aria-hidden="true"></i></span><span class="tk-stub" aria-hidden="true"><span class="lb">Trk</span><b>4</b><span class="no">0404</span><i class="bar"></i></span></span></a></li>
-</ul>
-</div>
-<div class="mfoot"><span class="mnote">Keep your ticket until you reach your destination</span><a href="mailto:garrettheaney@gmail.com">garrettheaney@gmail.com</a></div>
-</div>
+    </header>
 <main id="content">
 <section class="hero">
   <div class="hero-bg" aria-hidden="true"><svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice"><path pathLength="1" stroke="#ED8B00" d="M-20 500 H380 L580 300 H900 L1000 200 H1460"/><path pathLength="1" stroke="#DA291C" d="M-20 524 H390 L590 324 H910 L1010 224 H1460"/><path pathLength="1" stroke="#003DA5" d="M-20 548 H400 L600 348 H920 L1020 248 H1460"/><path pathLength="1" stroke="#00843D" d="M-20 572 H410 L610 372 H930 L1030 272 H1460"/><rect x="1168" y="188" width="24" height="96" rx="12" fill="#fff" stroke="#14171a" stroke-width="4"/></svg></div>
@@ -613,7 +408,7 @@ h1 .sq{display:inline-block;width:.18em;height:.18em;margin-left:.06em;backgroun
 <script>
 (function(){
 var html=document.documentElement, body=document.body;
-var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var reduce=true;
 var P=body.dataset;
 var PAGE=(P.name||'HOME').toUpperCase(), LINE=(P.lineName||'').toUpperCase();
 var NEXT=(P.next||'').toUpperCase();
@@ -624,7 +419,7 @@ var HZ={orange:587.33,red:523.25,blue:659.25,green:783.99,ink:440};
 var AC=null, on=true;
 try{on=localStorage.getItem('gh-sound')!=='off'}catch(e){}
 function ctx(){
-  if(!on)return null;
+  return null;
   try{
     if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}
     if(AC.state==='suspended')AC.resume();
@@ -683,93 +478,6 @@ document.addEventListener('mouseout',function(e){var el=e.target.closest&&e.targ
 document.addEventListener('focusin',function(e){var el=e.target.closest&&e.target.closest('[data-k]');if(el)hover(el)});
 document.addEventListener('focusout',function(e){var el=e.target.closest&&e.target.closest('[data-k]');if(el)unhover()});
 
-/* ---------- doors ---------- */
-var dl=document.querySelector('#dlcd .t');
-function dtext(t){if(dl)dl.textContent=t}
-var arrive=PAGE==='HOME'?'NOW ARRIVING  HOME':'NOW ARRIVING  '+PAGE;
-dtext(arrive);
-if(!reduce)setTimeout(function(){snd.open()},350);
-function closeDoors(color,label,cb,quiet){
-  if(reduce){cb();return}
-  html.style.setProperty('--door-line',color||COL.ink);
-  dtext(label);
-  html.classList.remove('d-open');html.classList.add('d-close');
-  if(!quiet)snd.close();
-  setTimeout(cb,600);
-}
-function openDoors(){
-  html.classList.remove('d-close');html.classList.add('d-open');
-  snd.open();
-}
-window.addEventListener('pageshow',function(e){
-  if(e.persisted){html.classList.remove('d-close');html.classList.remove('d-open');if(menu)menu.hidden=true;html.style.overflow='';mb&&mb.setAttribute('aria-expanded','false')}
-});
-
-/* ---------- navigation through the doors ---------- */
-document.addEventListener('click',function(e){
-  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  var a=e.target.closest&&e.target.closest('a[href]');
-  if(!a||a.target==='_blank'||a.hasAttribute('download'))return;
-  if(a.origin!==location.origin)return;
-  var same=a.pathname.replace(/index\.html$/,'')===location.pathname.replace(/index\.html$/,'');
-  if(same)return;
-  if(reduce)return;
-  e.preventDefault();
-  closeDoors(COL[a.dataset.k]||COL.ink,'DOORS CLOSING',function(){location.href=a.href});
-});
-
-/* ---------- menu ---------- */
-var menu=document.getElementById('menu'),mb=document.getElementById('mbtn'),mc=document.getElementById('mclose');
-function focusables(){return[].slice.call(menu.querySelectorAll('a[href],button'))}
-var office=document.getElementById('office'),say=document.getElementById('say'),ot=document.getElementById('ot');
-var SAY0=say?say.textContent:'',OT0=ot?ot.innerHTML:'',mute=false;
-function pop(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
-function serve(a){
-  if(!say||mute)return;
-  say.textContent=a?a.dataset.say:SAY0;
-  ot.innerHTML=a?'Now serving &nbsp;'+a.dataset.no:OT0;
-  pop(say,'pop');
-  if(a){pop(office,'thud');snd.thunk()}
-}
-function clock(){
-  var d=new Date(),m=d.getMinutes(),h=d.getHours()%12;
-  var hh=document.getElementById('ckh'),mm=document.getElementById('ckm');
-  if(hh)hh.setAttribute('transform','rotate('+(h*30+m*.5)+' 58 66)');
-  if(mm)mm.setAttribute('transform','rotate('+(m*6)+' 58 66)');
-}
-function openMenu(){
-  closeDoors(COL.ink,'TICKET OFFICE',function(){
-    menu.hidden=false;html.style.overflow='hidden';mb.setAttribute('aria-expanded','true');
-    menu.scrollTop=0;serve(null);clock();
-    if(office){office.classList.remove('thud','ring')}
-    var f=focusables();mute=true;f[1]&&f[1].focus();mute=false;
-    if(!reduce)setTimeout(openDoors,60);
-    setTimeout(function(){if(menu.hidden)return;snd.bell();pop(office,'ring')},700);
-  });
-}
-function closeMenu(){
-  closeDoors(COL.ink,'DOORS CLOSING',function(){
-    menu.hidden=true;html.style.overflow='';mb.setAttribute('aria-expanded','false');mb.focus();
-    if(!reduce)setTimeout(openDoors,60);
-  });
-}
-if(menu&&mb){
-  menu.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('a.tk');if(a&&!a.contains(e.relatedTarget))serve(a)});
-  menu.addEventListener('mouseout',function(e){var a=e.target.closest&&e.target.closest('a.tk');if(a&&!a.contains(e.relatedTarget))serve(null)});
-  menu.addEventListener('focusin',function(e){var a=e.target.closest&&e.target.closest('a.tk');if(a)serve(a)});
-  menu.addEventListener('focusout',function(e){var a=e.target.closest&&e.target.closest('a.tk');if(a)serve(null)});
-  mb.addEventListener('click',openMenu);
-  mc.addEventListener('click',closeMenu);
-  document.addEventListener('keydown',function(e){
-    if(menu.hidden)return;
-    if(e.key==='Escape'){e.preventDefault();closeMenu()}
-    if(e.key==='Tab'){
-      var f=focusables(),first=f[0],last=f[f.length-1];
-      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
-    }
-  });
-}
 
 /* departures board: live clock, staggered times, dot-matrix settle, track posting */
 (function(){
@@ -823,19 +531,6 @@ if(menu&&mb){
   els.forEach(function(e){io.observe(e)});
 })();
 
-/* the train: click a car and the whole train pulls out before the doors close */
-var train=document.querySelector('.train'),dep=false;
-if(train){
-  train.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a.car');
-    if(!a||reduce||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();e.stopPropagation();
-    if(dep)return;dep=true;
-    train.classList.add('leave');snd.close();
-    setTimeout(function(){closeDoors(COL[a.dataset.k]||COL.ink,'NOW DEPARTING  '+(a.dataset.n||'').toUpperCase(),function(){location.href=a.href},true)},800);
-  },true);
-  window.addEventListener('pageshow',function(e){if(e.persisted){dep=false;train.classList.remove('leave')}});
-}
 var yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 })();
 </script>
