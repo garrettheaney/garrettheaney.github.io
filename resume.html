@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-<script>(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('d-open')}catch(e){}})();</script>
+<script>(function(){try{document.documentElement.classList.add('js')}catch(e){}})();</script>
 <style>
 :root{
   --red:#DA291C; --orange:#00843D; --blue:#003DA5; --green:#14171a; --silver:#7C878E;
@@ -362,34 +362,120 @@ details.f[open] .body{animation:openb .5s cubic-bezier(.2,.6,.3,1) both}
 @media print{.top,#menu,#doors,.strip,.nextstop,.rail{display:none!important}}
 
 </style>
-<link rel="stylesheet" href="brutal.css">
 <style>:root{--ac:#00843D;--acf:#fff}</style>
-<style>#doors{display:none!important}</style>
+<style id="shell">
+/* ===== shell: matches the home page ===== */
+:root{--red:#DA291C;--orange:#ED8B00;--blue:#003DA5;--green:#00843D;--hdr:4.3rem;--pad:clamp(1.1rem,4vw,2.5rem);--w:80rem;--ease:cubic-bezier(.2,.7,.2,1);--r:1.6rem}
+body{--pagecol:#ffb347;--sig:color-mix(in srgb,var(--hover,var(--pagecol)) 72%,#fff)}
+body.p-resume{--pagecol:var(--orange)}body.p-art{--pagecol:var(--red)}body.p-music{--pagecol:var(--blue)}body.p-practice{--pagecol:var(--green)}
+body{font-size:1.0625rem;line-height:1.55;text-rendering:optimizeLegibility;overflow-x:clip}
+html{scroll-padding-top:calc(var(--hdr) + 1.5rem)}
+.bul.o{--oc:#000}
+#doors,#menu,.mbtn,.stripe,.rail,.hero::before,.stop::before,.job::before,.nextstop::before,.stop.sub::before{display:none!important}
+.tlogo{display:block;width:2.5rem;height:2.5rem;flex:none}
+.tlogo svg{width:100%;height:100%;display:block}
+.glogo .gt{font:800 25px "Helvetica Neue",Helvetica,"Nimbus Sans","Liberation Sans",Arial,sans-serif;fill:#fff}
+.lcd{position:relative;display:flex;align-items:center;gap:.55rem;background:#0b0c0d;border-radius:.5rem;padding:.35rem .7rem;min-width:min(17rem,46vw);height:2.4rem;overflow:hidden;box-shadow:inset 0 0 0 2px #2a2e31}
+.lcd .lb{flex:none;width:.95rem;height:.95rem;border-radius:50%;background:var(--hover,var(--line));transition:background .45s}
+.lcd .lt{font-family:var(--dots);font-size:1.02rem;letter-spacing:.06em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);white-space:nowrap;text-transform:uppercase;overflow:hidden;text-overflow:clip}
+.lcd::after,.dlcd::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.55) 38%,transparent 40%);background-size:3px 3px;mix-blend-mode:multiply}
+.snd,.mbtn,.mclose{appearance:none;font:inherit;cursor:pointer;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:2rem;height:2.4rem;transition:background .25s,color .25s}
+.snd{width:2.4rem;display:grid;place-items:center;padding:0}
+.snd svg{width:1.15rem;height:1.15rem}
+.snd[aria-pressed="false"] .wv{display:none}
+:root{--hdr:4.3rem;--pad:clamp(1.1rem,4vw,2.5rem);--w:80rem;--ease:cubic-bezier(.2,.7,.2,1);--r:1.6rem}
+body{font-size:1.0625rem;line-height:1.55;text-rendering:optimizeLegibility;overflow-x:clip}
+.wrap{max-width:var(--w);margin:0 auto;padding-inline:var(--pad)}
+.bul.o{--oc:#000}
+.glogo .gc{animation:none;fill:var(--hover,var(--line));transition:fill .4s}
+.bul.cyc,.mlist li:first-child .tk-main::before{animation:none}
+body{--pagecol:#ffb347;--sig:color-mix(in srgb,var(--hover,var(--pagecol)) 72%,#fff)}
+body.p-resume{--pagecol:var(--orange)}body.p-art{--pagecol:var(--red)}body.p-music{--pagecol:var(--blue)}body.p-practice{--pagecol:var(--green)}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;height:var(--hdr);display:flex;align-items:center;gap:.8rem;padding-inline:max(var(--pad),calc((100% - var(--w))/2 + var(--pad)));background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid var(--rule)}
+.tlogo{display:block;width:2.5rem;height:2.5rem;flex:none}
+.tlogo svg{width:100%;height:100%;display:block}
+.wordmark{font-weight:700;font-size:1.08rem;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.top .grow{flex:1}
+.tag{margin:0 0 0 .2rem;padding-left:.9rem;border-left:1px solid var(--rule);font-weight:700;font-size:.9rem;line-height:1.2;letter-spacing:-.005em;white-space:nowrap}
+.nav{display:flex;gap:.1rem;margin-left:.8rem}
+.nav a{--c:var(--ink);display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .95rem;border-radius:2rem;font-weight:600;font-size:.95rem;text-decoration:none;transition:background .25s}
+.nav a::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--c);transition:transform .25s var(--ease)}
+.nav a:hover,.nav a:focus-visible{background:color-mix(in srgb,var(--c) 13%,#fff)}
+.nav a:hover::before{transform:scale(1.5)}
+.lcd{display:none}
+@media(min-width:94rem){.lcd{display:flex}}
+@media(max-width:66rem){.top{flex-wrap:wrap;height:auto;padding-block:.65rem 0;row-gap:.2rem}.nav{order:5;flex-basis:100%;margin:0 -.4rem;padding-bottom:.45rem;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:none}}
+@media(max-width:34rem){.nav a{padding:.5rem .62rem;gap:.4rem}.tag{white-space:normal;font-size:.72rem;max-width:8rem;padding-left:.7rem}.top{gap:.6rem}}
+.ft{background:#0b0c0d;color:#dfe3e6}
+.ft-in{max-width:var(--w);margin:0 auto;padding:clamp(2.4rem,6vw,4.2rem) var(--pad) 2.2rem;display:grid;grid-template-columns:1.3fr 1fr 1.25fr;gap:clamp(1.8rem,4vw,3.5rem)}
+.ft-brand .tlogo{margin-bottom:1rem}
+.ft-brand strong{display:block;font-size:1.5rem;letter-spacing:-.03em;color:#fff}
+.ft-brand p{margin:.4rem 0 0;color:#9aa3a9;max-width:22rem}
+.ft h2{margin:0 0 1rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#7f8990}
+.fl{list-style:none;margin:0;padding:0;display:grid;gap:.2rem}
+.fl a{display:flex;align-items:center;gap:.75rem;padding:.4rem 0;color:#fff;font-weight:700;font-size:1.1rem;letter-spacing:-.015em;text-decoration:none}
+.fl a .bul{width:1.55rem;height:1.55rem;font-size:.72rem;transition:transform .25s var(--ease)}
+.fl a:hover .bul,.fl a:focus-visible .bul{transform:scale(1.18)}
+.fl a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.ft a:focus-visible{outline-color:#ffb347}
+.sg{align-self:start;position:relative;display:flex;flex-direction:column;background:#000;border-radius:.7rem;box-shadow:0 0 0 3px #23282b;overflow:hidden;font-family:var(--dots);text-transform:uppercase;letter-spacing:.08em;color:#ffb347;font-size:clamp(.85rem,1.1vw,1rem)}
+.sg::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.55) 38%,transparent 40%);background-size:3px 3px;mix-blend-mode:multiply}
+.sg h2{margin:0;padding:.55em 1em;font:inherit;font-weight:400;color:#c98a2e;text-shadow:0 0 6px rgba(201,138,46,.45)}
+.sg a{--c:color-mix(in srgb,var(--blue) 70%,#fff);display:flex;align-items:baseline;gap:.9em;padding:.6em 1em;border-top:2px solid #23282b;color:#ffb347;text-decoration:none;text-shadow:0 0 8px rgba(255,170,60,.6);white-space:nowrap;transition:color .2s,background .2s}
+.sg a.p{--c:color-mix(in srgb,var(--green) 55%,#fff)}
+.sg a::before{content:"";flex:none;align-self:center;width:.62em;height:.62em;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.sg small{font-size:.7em;color:#c98a2e;text-shadow:none}
+.sg span{text-transform:none;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis}
+.sg a:hover,.sg a:focus-visible{color:#fff2d6;background:rgba(255,170,60,.08)}
+.lg{max-width:var(--w);margin:0 auto;padding:1.1rem var(--pad) 1.8rem;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.6rem;font-size:.9rem;color:#8d979e}
+.lg a{color:#fff;font-weight:700;text-decoration-thickness:2px}
+
+/* responsive */
+.nav a[aria-current="page"]{background:color-mix(in srgb,var(--c) 13%,#fff)}
+.nav a[aria-current="page"]::before{transform:scale(1.5)}
+.glogo .gc{animation:none;fill:var(--hover,var(--line));transition:fill .4s}
+/* page frame */
+main.route{position:relative;max-width:var(--w);margin:0 auto;padding:0 0 0 var(--pad)}
+.hero{padding:clamp(2.2rem,5vw,4rem) var(--pad) clamp(1.4rem,3vw,2.4rem) 0}
+.eyebrow{background:#fff;color:var(--ink);border:1px solid var(--rule);padding:.28rem 1rem .28rem .3rem;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
+h1{font-size:clamp(3rem,9vw,6.4rem);line-height:.95;letter-spacing:-.045em}
+.band{height:.4rem;margin:clamp(1.1rem,2.6vw,1.8rem) 0 1.1rem}
+.lede{color:var(--mute)}
+h2.sign{background:none;color:var(--ink);border-radius:0;padding:0;font-size:clamp(1.7rem,3.6vw,2.7rem);letter-spacing:-.035em}
+.pill,.links a{border-radius:3rem;padding:.6rem 1.3rem}
+.nextstop{margin:clamp(2rem,5vw,4rem) var(--pad) 0 0;background:#fff;border:1px solid var(--rule);border-top:.4rem solid var(--line);border-radius:var(--r)}
+.nextstop a.big{font-size:clamp(2rem,6vw,4.2rem)}
+.strip{margin-left:calc(var(--pad)*-1);padding-left:var(--pad)}
+.note{max-width:none}
+.cell,.card{border-radius:1.1rem}
+/* footer */
+.ft{margin-top:clamp(3rem,7vw,5.5rem)}
+.ft-brand .tlogo{margin-bottom:1rem}
+@media(max-width:62rem){.ft-in{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media(max-width:40rem){.ft-in{grid-template-columns:1fr}.lg{flex-direction:column}}
+@media print{.top,.ft{display:none!important}}
+
+
+</style>
 </head>
 <body class="p-resume" data-name="Resume" data-line-name="Orange Line" data-next="Art">
-<div id="doors" aria-hidden="true"><div class="door l"></div><div class="door r"></div><div class="dlcd" id="dlcd"><span class="t"></span></div></div>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
-  <a class="tlogo" href="./" data-k="ink" data-n="Home" aria-label="Home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#14171a"/><path d="M9 11h22v5.2h-8.4V30h-5.2V16.2H9z" fill="#fff"/></svg></a>
-  <a class="wordmark" href="./" data-k="ink" data-n="Home">Garrett Heaney</a>
+  <a class="tlogo" href="./" data-k="ink" data-n="Home" aria-label="Home"><svg class="glogo" viewBox="0 0 40 40" aria-hidden="true"><circle class="gc" cx="20" cy="20" r="20" fill="#ED8B00"/><text class="gt" x="20" y="28.6" text-anchor="middle">G</text></svg></a>
+  <p class="tag">Editor &middot; Author &middot; Designer &middot; Prepress</p>
+  <nav class="nav" aria-label="Primary">
+    <a href="resume.html" data-k="orange" data-n="Resume" style="--c:#ED8B00" aria-current="page">Resume</a>
+    <a href="art.html" data-k="red" data-n="Art" style="--c:#DA291C">Art</a>
+    <a href="music.html" data-k="blue" data-n="Music" style="--c:#003DA5">Music</a>
+    <a href="practice.html" data-k="green" data-n="Practice" style="--c:#00843D">Practice</a>
+  </nav>
   <span class="grow"></span>
   <div class="lcd" aria-hidden="true"><i class="lb"></i><span class="lt"></span></div>
   <button class="snd" type="button" aria-pressed="true" aria-label="Sound on. Turn sound off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="wv" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
-  <button class="mbtn" id="mbtn" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><i aria-hidden="true"></i>Menu</button>
-  <span class="stripe"></span>
 </header>
-<div id="menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
-<div class="mhead"><span class="tlogo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#14171a"/><path d="M9 11h22v5.2h-8.4V30h-5.2V16.2H9z" fill="#fff"/></svg></span><strong>All lines</strong><span class="grow"></span><button class="mclose" id="mclose" type="button">Close</button></div>
-<ul class="mlist">
-<li style="--c:#14171a"><a href="./" data-k="ink" data-n="Home"><span class="bul k">T</span><span class="nm">Home</span><span class="ds">You are here</span></a></li>
-<li style="--c:#00843D"><a href="resume.html" data-k="orange" data-n="Resume" aria-current="page"><span class="bul o">O</span><span class="nm">Resume</span><span class="ds">You are here</span></a></li>
-<li style="--c:#DA291C"><a href="art.html" data-k="red" data-n="Art"><span class="bul r">R</span><span class="nm">Art</span><span class="ds">Illustration and prints</span></a></li>
-<li style="--c:#003DA5"><a href="music.html" data-k="blue" data-n="Music"><span class="bul b">B</span><span class="nm">Music</span><span class="ds">Provisions Hip Hop</span></a></li>
-<li style="--c:#14171a"><a href="practice.html" data-k="green" data-n="Practice"><span class="bul g">G</span><span class="nm">Practice</span><span class="ds">Dogen, discernment and Brad Warner</span></a></li>
-</ul>
-<div class="mfoot"><a href="mailto:garrettheaney@gmail.com">garrettheaney@gmail.com</a></div>
-</div>
-<main class="route" id="content"><div class="rail" aria-hidden="true"><div class="rail-fill"></div></div><header class="hero stop-hero">
+<main class="route" id="content"><header class="hero stop-hero">
   <p class="eyebrow"><span class="bul o">O</span>Orange Line &middot; Resume</p>
   <h1>Resume</h1>
   <div class="band"></div>
@@ -547,7 +633,30 @@ details.f[open] .body{animation:openb .5s cubic-bezier(.2,.6,.3,1) both}
   <p class="note">* References available upon request</p><aside class="nextstop" aria-label="Next stop"><small>Next stop</small>
 <a class="big" href="art.html" data-k="red" data-n="Art"><span class="bul r">R</span>Art<span class="arr" aria-hidden="true">&rarr;</span></a>
 <div class="others"><a href="./" data-k="ink" data-n="Home" style="--c:var(--ink)"><span class="bul k">T</span>Home</a><a href="music.html" data-k="blue" data-n="Music" style="--c:var(--blue)"><span class="bul b">B</span>Music</a><a href="practice.html" data-k="green" data-n="Practice" style="--c:var(--green)"><span class="bul g">G</span>Practice</a></div></aside></main>
-<footer class="f"><span>Garrett Heaney &middot; Vermont</span><a href="mailto:garrettheaney@gmail.com">garrettheaney@gmail.com</a></footer>
+<footer class="ft">
+  <div class="ft-in">
+    <div class="ft-brand">
+      <span class="tlogo"><svg class="glogo" viewBox="0 0 40 40" aria-hidden="true"><circle class="gc" cx="20" cy="20" r="20" fill="#ED8B00"/><text class="gt" x="20" y="28.6" text-anchor="middle">G</text></svg></span>
+      <strong>Garrett Heaney</strong>
+      <p>Editor, author, designer and prepress specialist in Vermont.</p>
+    </div>
+    <nav aria-labelledby="ft-l">
+      <h2 id="ft-l">Lines</h2>
+      <ul class="fl">
+        <li><a href="./" data-k="ink" data-n="Home"><i class="bul k">T</i>Home</a></li>
+        <li><a href="resume.html" data-k="orange" data-n="Resume"><i class="bul o">O</i>Resume</a></li>
+        <li><a href="art.html" data-k="red" data-n="Art"><i class="bul r">R</i>Art</a></li>
+        <li><a href="music.html" data-k="blue" data-n="Music"><i class="bul b">B</i>Music</a></li>
+        <li><a href="practice.html" data-k="green" data-n="Practice"><i class="bul g">G</i>Practice</a></li>
+      </ul>
+    </nav>
+    <div class="sg" role="group" aria-labelledby="hello-h"><h2 id="hello-h">Say hello</h2>
+      <a class="m" href="mailto:garrettheaney@gmail.com" data-k="blue" data-n="Email"><small>Email</small><span>garrettheaney@gmail.com</span></a>
+      <a class="p" href="tel:+18025577974" data-k="green" data-n="Phone"><small>Phone</small><span>802.557.7974</span></a></div>
+  </div>
+  <div class="lg"><span>&copy; <span id="yr">2026</span> Garrett Heaney, Vermont</span><span>Set in Helvetica Neue and DotGothic16</span><a href="#content">Back to top</a></div>
+</footer>
+<script>try{document.getElementById('yr').textContent=new Date().getFullYear()}catch(e){}</script>
 <script>
 (function(){
 var html=document.documentElement, body=document.body;
@@ -555,7 +664,7 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 var P=body.dataset;
 var PAGE=(P.name||'HOME').toUpperCase(), LINE=(P.lineName||'').toUpperCase();
 var NEXT=(P.next||'').toUpperCase();
-var COL={orange:'#00843D',red:'#DA291C',blue:'#003DA5',green:'#14171a',ink:'#14171a'};
+var COL={orange:'#ED8B00',red:'#DA291C',blue:'#003DA5',green:'#00843D',ink:'#14171a'};
 var HZ={orange:587.33,red:523.25,blue:659.25,green:783.99,ink:440};
 
 /* ---------- sound ---------- */
@@ -599,7 +708,7 @@ function type(el,txt,cb){
   var i=0;el.textContent='';
   typer=setInterval(function(){i++;el.textContent=txt.slice(0,i);if(i>=txt.length){clearInterval(typer);cb&&cb()}},32);
 }
-var msgs=[PAGE+(LINE?'  '+LINE:''),NEXT?'NEXT STOP  '+NEXT:'ALL LINES  MENU'];
+var msgs=[PAGE+(LINE?'  '+LINE:''),NEXT?'NEXT STOP  '+NEXT:'ALL LINES'];
 function cycle(){
   if(hold||!lt)return;
   type(lt,msgs[idx%msgs.length]);idx++;
@@ -619,48 +728,8 @@ document.addEventListener('mouseout',function(e){var el=e.target.closest&&e.targ
 document.addEventListener('focusin',function(e){var el=e.target.closest&&e.target.closest('[data-k]');if(el)hover(el)});
 document.addEventListener('focusout',function(e){var el=e.target.closest&&e.target.closest('[data-k]');if(el)unhover()});
 
-/* ---------- doors ---------- */
-var dl=document.querySelector('#dlcd .t');
-function dtext(t){if(dl)dl.textContent=t}
-var arrive=PAGE==='HOME'?'NOW ARRIVING  HOME':'NOW ARRIVING  '+PAGE;
-dtext(arrive);
-
-function closeDoors(color,label,cb){cb()}
+function closeDoors(c,l,cb){cb&&cb()}
 function openDoors(){}
-window.addEventListener('pageshow',function(e){
-  if(e.persisted){html.classList.remove('d-close');html.classList.remove('d-open');if(menu)menu.hidden=true;html.style.overflow='';mb&&mb.setAttribute('aria-expanded','false')}
-});
-
-
-/* ---------- menu ---------- */
-var menu=document.getElementById('menu'),mb=document.getElementById('mbtn'),mc=document.getElementById('mclose');
-function focusables(){return[].slice.call(menu.querySelectorAll('a[href],button'))}
-function openMenu(){
-  closeDoors(COL.ink,'ALL LINES',function(){
-    menu.hidden=false;html.style.overflow='hidden';mb.setAttribute('aria-expanded','true');
-    var f=focusables();f[1]&&f[1].focus();
-    if(!reduce)setTimeout(openDoors,60);
-  });
-}
-function closeMenu(){
-  closeDoors(COL.ink,'DOORS CLOSING',function(){
-    menu.hidden=true;html.style.overflow='';mb.setAttribute('aria-expanded','false');mb.focus();
-    if(!reduce)setTimeout(openDoors,60);
-  });
-}
-if(menu&&mb){
-  mb.addEventListener('click',openMenu);
-  mc.addEventListener('click',closeMenu);
-  document.addEventListener('keydown',function(e){
-    if(menu.hidden)return;
-    if(e.key==='Escape'){e.preventDefault();closeMenu()}
-    if(e.key==='Tab'){
-      var f=focusables(),first=f[0],last=f[f.length-1];
-      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
-    }
-  });
-}
 
 /* ---------- route rail + stations ---------- */
 var main=document.querySelector('main.route'),fill=document.querySelector('.rail-fill');
@@ -682,9 +751,6 @@ function upd(){
 function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
 window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);upd();
 
-/* map draw-in */
-var map=document.querySelector('.map');
-if(map&&!reduce){[].forEach.call(map.querySelectorAll('path.route'),function(p){p.setAttribute('pathLength','1')});map.classList.add('go')}
 
 /* section strip highlight (practice) */
 var links=[].slice.call(document.querySelectorAll('.strip a')),m={};
