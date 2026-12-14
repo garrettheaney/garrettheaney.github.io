@@ -21,7 +21,7 @@ nav{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .t:focus-visible{background:var(--c);color:var(--f);outline:2px solid #000;outline-offset:3px}
 @media(hover:hover){.t:hover{background:var(--c);border-color:var(--c);color:var(--f)}}
 .t.spin{background:var(--c);border-color:var(--c);color:var(--f);animation:spin .55s cubic-bezier(.5,0,.2,1)}
-@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spin{from{transform:perspective(700px) rotateY(0)}to{transform:perspective(700px) rotateY(360deg)}}
 footer{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:28px;font-size:.9rem}
 footer a:hover{text-decoration:underline}
 @media(min-width:640px){nav{grid-template-columns:repeat(3,1fr);gap:18px}}
