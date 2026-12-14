@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Garrett a question</title>
+<meta name="description" content="Ask a pre-interview question, see the relevant work and request an interview with Garrett Heaney.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#14171a;font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 20px 56px}
+a{color:inherit}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1;letter-spacing:-.03em;margin:24px 0}
+h1:focus{outline:none}
+.track{height:8px;border-radius:4px;background:#d9dde0;margin-top:20px}
+.track i{display:block;height:100%;width:33%;border-radius:4px;background:var(--c,#14171a);transition:width .4s}
+.list{display:grid;gap:10px}
+.list button,.list a{font:inherit;font-weight:700;text-align:left;text-decoration:none;background:#fff;color:inherit;border:2px solid #14171a;border-left:10px solid var(--t,#14171a);border-radius:8px;padding:14px 16px;cursor:pointer}
+label{display:block;font-weight:700;margin:24px 0 6px}
+textarea{width:100%;font:inherit;padding:10px;border:2px solid #14171a;border-radius:8px;color:inherit;background:#fff}
+.go{font:inherit;font-weight:700;background:#14171a;color:#fff;border:0;border-radius:8px;padding:12px 18px;margin-top:8px;cursor:pointer}
+.ans{font-size:1.2rem}
+h2{font-size:1.3rem;margin:36px 0 12px}
+.back{font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:inherit;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html">Garrett Heaney</a>
+<div class="track" aria-hidden="true"><i></i></div>
+<div id="w"></div>
+<noscript><p>Email <a href="mailto:garrettheaney@gmail.com">garrettheaney@gmail.com</a> or call 802.557.7974.</p></noscript>
+</main>
+<script>
+(function(){
+var Q=[
+ {q:'Can you look after our guests?',c:'#00843D',a:'I directed guest services at Karmê Chöling, a residential meditation center, handling registration, accommodations, guest communication and financial aid.',p:'hospitality.html',l:'See my hospitality experience'},
+ {q:'Can you manage client accounts?',c:'#003DA5',a:'At Lane Press I managed 100+ accounts, worked with estimating on pricing and walked clients through production problems.',p:'accounts.html',l:'See my account experience'},
+ {q:'Can you edit and write?',c:'#ED8B00',a:'I was an associate editor at Brew Your Own and WineMaker, and a proofreader, designer and feature writer at The Bridge.',p:'editorial.html',l:'Read my work'},
+ {q:'How well do you know prepress?',c:'#DA291C',a:'Five years at Lane Press: preflight, InDesign to PDF, imposition and plates for web presses.',p:'resume.html',l:'See my resume'}
+];
+var w=document.getElementById('w'),bar=document.querySelector('.track i'),asked='';
+function el(t,txt,cls){var e=document.createElement(t);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
+function add(){for(var i=0;i<arguments.length;i++)w.appendChild(arguments[i])}
+function screen(title,step,color){
+  w.textContent='';bar.style.width=step*33.4+'%';
+  if(color)document.body.style.setProperty('--c',color);
+  var h=el('h1',title);h.tabIndex=-1;add(h);return h;
+}
+function button(txt,fn,color){var b=el('button',txt);b.type='button';if(color)b.style.setProperty('--t',color);b.onclick=fn;return b}
+function link(txt,href,color){var a=el('a',txt);a.href=href;if(color)a.style.setProperty('--t',color);return a}
+function start(first){
+  asked='';document.body.style.removeProperty('--c');
+  var h=screen('What would you like to ask me?',1);
+  var list=el('div',null,'list');
+  Q.forEach(function(x){list.appendChild(button(x.q,function(){answer(x)},x.c))});
+  var lab=el('label','Or ask your own');lab.htmlFor='own';
+  var t=el('textarea');t.id='own';t.rows=2;
+  add(list,lab,t,button('Continue',function(){
+    if(!t.value.trim()){t.focus();return}
+    asked=t.value.trim();meet('Good question. Let’s talk it over.');
+  }));
+  w.lastChild.className='go';
+  if(!first)h.focus();
+}
+function answer(x){
+  asked=x.q;
+  var h=screen(x.q,2,x.c),list=el('div',null,'list');
+  list.appendChild(link(x.l,x.p,x.c));
+  list.appendChild(button('Ask me in an interview',function(){meet('How should we meet?')},x.c));
+  add(el('p',x.a,'ans'),list,button('Ask another question',function(){start()}));
+  w.lastChild.className='back';h.focus();
+}
+function meet(title){
+  var h=screen(title,3),list=el('div',null,'list');
+  ['In person','Zoom','Google Meet','Phone'].forEach(function(m){
+    var body='Hi Garrett,\n\nI would like to set up an interview ('+m+').\n\nMy question: '+asked+'\n\nRole and company:\nDays and times that work:\n'+(m==='Phone'?'Best number to reach me:\n':'');
+    list.appendChild(link(m,'mailto:garrettheaney@gmail.com?subject='+encodeURIComponent('Interview request: '+m)+'&body='+encodeURIComponent(body)));
+  });
+  var p=el('p','Each option opens a ready-made email. Prefer to call now? ');
+  var tel=el('a','802.557.7974');tel.href='tel:+18025577974';p.appendChild(tel);
+  add(list,p,button('Start over',function(){start()}));
+  w.lastChild.className='back';h.focus();
+}
+start(true);
+})();
+</script>
+</body>
+</html>
