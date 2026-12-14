@@ -1,0 +1,14 @@
+/* shared brutalist layer, matches index.html */
+*,*::before,*::after{border-radius:0!important;box-shadow:none!important}
+body{color:#000}
+body h1{display:block;background:var(--ac)!important;color:var(--acf,#fff)!important;border:4px solid #000;padding:.9em .14em .1em!important;margin:16px 0!important;font-size:clamp(2.3rem,10vw,7rem)!important;font-weight:900!important;text-transform:uppercase;line-height:.9!important;letter-spacing:-.05em!important;overflow-wrap:anywhere}
+body h1 *{color:inherit!important}
+body h2{font-weight:900!important;text-transform:uppercase;letter-spacing:-.02em}
+body h3{text-transform:uppercase;font-weight:900}
+.when,footer,label{font-family:"Courier New",monospace;font-weight:700;text-transform:uppercase;color:#000!important}
+.pill,.btns a,.list a,.list button,.go,textarea,.hire .tab{border:3px solid #000!important}
+.pill:hover,.btns a:hover,.list a:hover,.list button:hover{background:#000!important;color:#fff!important}
+.line{display:none}
+.eyebrow,.band{display:none!important}
+body h1{font-size:clamp(2rem,9vw,7rem)!important}
+body h1>span{display:none}

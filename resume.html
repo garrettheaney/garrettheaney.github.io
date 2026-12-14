@@ -12,7 +12,7 @@
 <script>(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('d-open')}catch(e){}})();</script>
 <style>
 :root{
-  --red:#DA291C; --orange:#ED8B00; --blue:#003DA5; --green:#00843D; --silver:#7C878E;
+  --red:#DA291C; --orange:#00843D; --blue:#003DA5; --green:#14171a; --silver:#7C878E;
   --ink:#14171a; --paper:#fff; --mist:#f3f4f5; --rule:#d9dde0; --mute:#5b6469;
   --line:var(--ink); --on:#fff; --tint:rgba(20,23,26,.07);
   --sans:"Helvetica Neue",Helvetica,"Nimbus Sans","Liberation Sans",Arial,sans-serif;
@@ -59,7 +59,7 @@ a{color:inherit;text-underline-offset:3px}
 .mbtn i::before{left:-.15rem}.mbtn i::after{right:-.15rem}
 .mbtn:hover,.mclose:hover,.snd:hover{background:var(--ink);color:#fff}
 .mbtn:hover i{background:linear-gradient(#fff,#fff) center/100% 3px no-repeat}
-@media(max-width:34rem){.wordmark{display:none}.lcd{min-width:0;flex:1}.lcd .lt{font-size:.9rem}}
+@media(max-width:34rem){.wordmark{display:none}.lcd{display:none}.lcd+*{margin-left:auto}}
 
 /* doors */
 #doors{position:fixed;inset:0;z-index:1000;pointer-events:none;overflow:hidden;--dl:var(--door-line,var(--line))}
@@ -362,6 +362,8 @@ details.f[open] .body{animation:openb .5s cubic-bezier(.2,.6,.3,1) both}
 @media print{.top,#menu,#doors,.strip,.nextstop,.rail{display:none!important}}
 
 </style>
+<link rel="stylesheet" href="brutal.css">
+<style>:root{--ac:#00843D;--acf:#fff}</style>
 </head>
 <body class="p-resume" data-name="Resume" data-line-name="Orange Line" data-next="Art">
 <div id="doors" aria-hidden="true"><div class="door l"></div><div class="door r"></div><div class="dlcd" id="dlcd"><span class="t"></span></div></div>
@@ -379,10 +381,10 @@ details.f[open] .body{animation:openb .5s cubic-bezier(.2,.6,.3,1) both}
 <div class="mhead"><span class="tlogo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#14171a"/><path d="M9 11h22v5.2h-8.4V30h-5.2V16.2H9z" fill="#fff"/></svg></span><strong>All lines</strong><span class="grow"></span><button class="mclose" id="mclose" type="button">Close</button></div>
 <ul class="mlist">
 <li style="--c:#14171a"><a href="./" data-k="ink" data-n="Home"><span class="bul k">T</span><span class="nm">Home</span><span class="ds">You are here</span></a></li>
-<li style="--c:#ED8B00"><a href="resume.html" data-k="orange" data-n="Resume" aria-current="page"><span class="bul o">O</span><span class="nm">Resume</span><span class="ds">You are here</span></a></li>
+<li style="--c:#00843D"><a href="resume.html" data-k="orange" data-n="Resume" aria-current="page"><span class="bul o">O</span><span class="nm">Resume</span><span class="ds">You are here</span></a></li>
 <li style="--c:#DA291C"><a href="art.html" data-k="red" data-n="Art"><span class="bul r">R</span><span class="nm">Art</span><span class="ds">Illustration and prints</span></a></li>
 <li style="--c:#003DA5"><a href="music.html" data-k="blue" data-n="Music"><span class="bul b">B</span><span class="nm">Music</span><span class="ds">Provisions Hip Hop</span></a></li>
-<li style="--c:#00843D"><a href="practice.html" data-k="green" data-n="Practice"><span class="bul g">G</span><span class="nm">Practice</span><span class="ds">Dogen, discernment and Brad Warner</span></a></li>
+<li style="--c:#14171a"><a href="practice.html" data-k="green" data-n="Practice"><span class="bul g">G</span><span class="nm">Practice</span><span class="ds">Dogen, discernment and Brad Warner</span></a></li>
 </ul>
 <div class="mfoot"><a href="mailto:garrettheaney@gmail.com">garrettheaney@gmail.com</a></div>
 </div>
@@ -394,6 +396,40 @@ details.f[open] .body{animation:openb .5s cubic-bezier(.2,.6,.3,1) both}
   <ul class="pills"><li><a class="pill" href="mailto:garrettheaney@gmail.com">garrettheaney@gmail.com</a></li><li><a class="pill" href="tel:+18025577974">802.557.7974</a></li><li><a class="pill" href="Garrett_Heaney_Resume.pdf">Download PDF</a></li></ul>
 </header>
 
+  <style>
+  .hire{margin:2rem var(--pad) 2rem 0;background:#0b0c0d;color:#fff;border-radius:.8rem;padding:1.25rem 1rem;--c:#7C878E}
+  .hire h2{margin:0 0 1rem;font-size:1.4rem;color:#fff}
+  .hire-tabs{display:grid;gap:.4rem}
+  .hire .tab{font:inherit;font-weight:700;text-align:left;padding:.7rem .9rem;border:0;border-left:.5rem solid var(--t);border-radius:.25rem;background:#1c1f22;color:#fff;cursor:pointer}
+  .hire .tab[aria-pressed="true"]{background:var(--t);color:#000}
+  .hire .tab[data-k="e"][aria-pressed="true"]{color:#000}
+  .hire .tab[data-k="h"][aria-pressed="true"],.hire .tab[data-k="a"][aria-pressed="true"]{color:#fff}
+  .map{position:relative;display:flex;justify-content:space-between;margin:1.4rem 0 .4rem}
+  .map::before,.map::after{content:"";position:absolute;left:1rem;right:1rem;top:.85rem;height:.4rem;background:#33383c}
+  .map::after{background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .8s ease}
+  .hire.on .map::after{transform:scaleX(1)}
+  .map button{position:relative;z-index:1;background:none;border:0;padding:0;width:2rem;color:#aeb6bb;font:inherit;font-size:.8rem;cursor:pointer}
+  .map i{display:block;width:1.3rem;height:1.3rem;margin:.4rem auto .5rem;border-radius:50%;background:#0b0c0d;border:.25rem solid #7C878E;transition:background .3s,border-color .3s,transform .3s}
+  .map .lit{color:#fff;font-weight:700}
+  .map .lit i{background:#fff;border-color:var(--c);transform:scale(1.3)}
+  .hire-out{min-height:1.5rem}
+  .hire-out p{margin:.8rem 0;max-width:40rem}
+  .hire-out a{display:inline-block;background:#fff;color:#000;font-weight:700;text-decoration:none;padding:.6rem 1rem;border-radius:.3rem}
+  .job{transition:opacity .2s}
+  .job.dim{opacity:.4}
+  @media(prefers-reduced-motion:reduce){.map::after,.map i{transition:none;transition-delay:0s!important}}
+  @media print{.hire{display:none}.job.dim{opacity:1}}
+  </style>
+  <div class="hire">
+    <h2>What are you hiring for?</h2>
+    <div class="hire-tabs" role="group" aria-label="Type of role">
+      <button type="button" class="tab" style="--t:#DA291C" aria-pressed="false" data-k="h">Hospitality and guest services</button>
+      <button type="button" class="tab" style="--t:#ED8B00" aria-pressed="false" data-k="e">Editorial and production</button>
+      <button type="button" class="tab" style="--t:#003DA5" aria-pressed="false" data-k="a">Accounts and communications</button>
+    </div>
+    <div class="map"><button type="button" data-j="6" aria-label="Associate Editor, 2003"><i style="transition-delay:0ms"></i>’03</button><button type="button" data-j="5" aria-label="Director of Communications, 2009"><i style="transition-delay:90ms"></i>’09</button><button type="button" data-j="4" aria-label="Content Writer, 2011"><i style="transition-delay:180ms"></i>’11</button><button type="button" data-j="3" aria-label="Proofreader, 2015"><i style="transition-delay:270ms"></i>’15</button><button type="button" data-j="2" aria-label="Designer, 2017"><i style="transition-delay:360ms"></i>’17</button><button type="button" data-j="1" aria-label="Prepress Specialist and CSM, 2018"><i style="transition-delay:450ms"></i>’18</button><button type="button" data-j="0" aria-label="Guest Services Director, 2024"><i style="transition-delay:540ms"></i>’24</button></div>
+    <div class="hire-out" aria-live="polite"><p>Pick a line to see the stops that fit. Tap a stop to jump to that job.</p></div>
+  </div>
   <section class="stop">
     <div class="sh"><h2 class="sign"><span class="bul line">&bull;</span>Experience</h2></div>
 
@@ -518,7 +554,7 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 var P=body.dataset;
 var PAGE=(P.name||'HOME').toUpperCase(), LINE=(P.lineName||'').toUpperCase();
 var NEXT=(P.next||'').toUpperCase();
-var COL={orange:'#ED8B00',red:'#DA291C',blue:'#003DA5',green:'#00843D',ink:'#14171a'};
+var COL={orange:'#00843D',red:'#DA291C',blue:'#003DA5',green:'#14171a',ink:'#14171a'};
 var HZ={orange:587.33,red:523.25,blue:659.25,green:783.99,ink:440};
 
 /* ---------- sound ---------- */
@@ -685,5 +721,25 @@ if(links.length&&'IntersectionObserver' in window){
 
 </script>
 
+<script>
+(function(){
+  var T={
+    h:{jobs:[0,1],page:'hospitality.html',name:'hospitality',text:'Registration, accommodations, guest communication and financial aid, plus client service across 100+ accounts.'},
+    e:{jobs:[1,2,3,4,6],page:'editorial.html',name:'editorial',text:'Editing, proofreading, writing, layout and prepress across magazines, a newspaper and web content.'},
+    a:{jobs:[0,1,5],page:'accounts.html',name:'accounts',text:'Account management, estimating support, problem solving and client communications.'}
+  };
+  var btns=document.querySelectorAll('.hire .tab'),out=document.querySelector('.hire-out'),jobs=document.querySelectorAll('.job'),box=document.querySelector('.hire'),stops=document.querySelectorAll('.map button'),intro=out.innerHTML;
+  stops.forEach(function(s){s.addEventListener('click',function(){jobs[s.dataset.j].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true',t=T[b.dataset.k];
+    btns.forEach(function(x){x.setAttribute('aria-pressed',String(on&&x===b))});
+    jobs.forEach(function(j,i){j.classList.toggle('dim',on&&t.jobs.indexOf(i)<0)});
+    box.classList.toggle('on',on);
+    if(on)box.style.setProperty('--c',b.style.getPropertyValue('--t'));else box.style.removeProperty('--c');
+    stops.forEach(function(s){s.classList.toggle('lit',on&&t.jobs.indexOf(+s.dataset.j)>=0)});
+    out.innerHTML=on?'<p>'+t.text+' <strong>'+t.jobs.length+' of 7 roles</strong> on this line.</p><a href="'+t.page+'">Ride to the '+t.name+' page</a>':intro;
+  })});
+})();
+</script>
 </body>
 </html>

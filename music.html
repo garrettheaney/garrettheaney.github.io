@@ -12,7 +12,7 @@
 <script>(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('d-open')}catch(e){}})();</script>
 <style>
 :root{
-  --red:#DA291C; --orange:#ED8B00; --blue:#003DA5; --green:#00843D; --silver:#7C878E;
+  --red:#DA291C; --orange:#00843D; --blue:#003DA5; --green:#14171a; --silver:#7C878E;
   --ink:#14171a; --paper:#fff; --mist:#f3f4f5; --rule:#d9dde0; --mute:#5b6469;
   --line:var(--ink); --on:#fff; --tint:rgba(20,23,26,.07);
   --sans:"Helvetica Neue",Helvetica,"Nimbus Sans","Liberation Sans",Arial,sans-serif;
@@ -59,7 +59,7 @@ a{color:inherit;text-underline-offset:3px}
 .mbtn i::before{left:-.15rem}.mbtn i::after{right:-.15rem}
 .mbtn:hover,.mclose:hover,.snd:hover{background:var(--ink);color:#fff}
 .mbtn:hover i{background:linear-gradient(#fff,#fff) center/100% 3px no-repeat}
-@media(max-width:34rem){.wordmark{display:none}.lcd{min-width:0;flex:1}.lcd .lt{font-size:.9rem}}
+@media(max-width:34rem){.wordmark{display:none}.lcd{display:none}.lcd+*{margin-left:auto}}
 
 /* doors */
 #doors{position:fixed;inset:0;z-index:1000;pointer-events:none;overflow:hidden;--dl:var(--door-line,var(--line))}
@@ -368,6 +368,8 @@ details.f[open] .body{animation:openb .5s cubic-bezier(.2,.6,.3,1) both}
 @media print{.top,#menu,#doors,.strip,.nextstop,.rail{display:none!important}}
 
 </style>
+<link rel="stylesheet" href="brutal.css">
+<style>:root{--ac:#003DA5;--acf:#fff}</style>
 </head>
 <body class="p-music" data-name="Music" data-line-name="Blue Line" data-next="Practice">
 <div id="doors" aria-hidden="true"><div class="door l"></div><div class="door r"></div><div class="dlcd" id="dlcd"><span class="t"></span></div></div>
@@ -385,10 +387,10 @@ details.f[open] .body{animation:openb .5s cubic-bezier(.2,.6,.3,1) both}
 <div class="mhead"><span class="tlogo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#14171a"/><path d="M9 11h22v5.2h-8.4V30h-5.2V16.2H9z" fill="#fff"/></svg></span><strong>All lines</strong><span class="grow"></span><button class="mclose" id="mclose" type="button">Close</button></div>
 <ul class="mlist">
 <li style="--c:#14171a"><a href="./" data-k="ink" data-n="Home"><span class="bul k">T</span><span class="nm">Home</span><span class="ds">You are here</span></a></li>
-<li style="--c:#ED8B00"><a href="resume.html" data-k="orange" data-n="Resume"><span class="bul o">O</span><span class="nm">Resume</span><span class="ds">Experience and skills</span></a></li>
+<li style="--c:#00843D"><a href="resume.html" data-k="orange" data-n="Resume"><span class="bul o">O</span><span class="nm">Resume</span><span class="ds">Experience and skills</span></a></li>
 <li style="--c:#DA291C"><a href="art.html" data-k="red" data-n="Art"><span class="bul r">R</span><span class="nm">Art</span><span class="ds">Illustration and prints</span></a></li>
 <li style="--c:#003DA5"><a href="music.html" data-k="blue" data-n="Music" aria-current="page"><span class="bul b">B</span><span class="nm">Music</span><span class="ds">You are here</span></a></li>
-<li style="--c:#00843D"><a href="practice.html" data-k="green" data-n="Practice"><span class="bul g">G</span><span class="nm">Practice</span><span class="ds">Dogen, discernment and Brad Warner</span></a></li>
+<li style="--c:#14171a"><a href="practice.html" data-k="green" data-n="Practice"><span class="bul g">G</span><span class="nm">Practice</span><span class="ds">Dogen, discernment and Brad Warner</span></a></li>
 </ul>
 <div class="mfoot"><a href="mailto:garrettheaney@gmail.com">garrettheaney@gmail.com</a></div>
 </div>
@@ -432,7 +434,7 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 var P=body.dataset;
 var PAGE=(P.name||'HOME').toUpperCase(), LINE=(P.lineName||'').toUpperCase();
 var NEXT=(P.next||'').toUpperCase();
-var COL={orange:'#ED8B00',red:'#DA291C',blue:'#003DA5',green:'#00843D',ink:'#14171a'};
+var COL={orange:'#00843D',red:'#DA291C',blue:'#003DA5',green:'#14171a',ink:'#14171a'};
 var HZ={orange:587.33,red:523.25,blue:659.25,green:783.99,ink:440};
 
 /* ---------- sound ---------- */
