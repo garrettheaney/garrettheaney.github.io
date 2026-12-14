@@ -364,6 +364,7 @@ details.f[open] .body{animation:openb .5s cubic-bezier(.2,.6,.3,1) both}
 </style>
 <link rel="stylesheet" href="brutal.css">
 <style>:root{--ac:#00843D;--acf:#fff}</style>
+<style>#doors{display:none!important}</style>
 </head>
 <body class="p-resume" data-name="Resume" data-line-name="Orange Line" data-next="Art">
 <div id="doors" aria-hidden="true"><div class="door l"></div><div class="door r"></div><div class="dlcd" id="dlcd"><span class="t"></span></div></div>
@@ -623,35 +624,13 @@ var dl=document.querySelector('#dlcd .t');
 function dtext(t){if(dl)dl.textContent=t}
 var arrive=PAGE==='HOME'?'NOW ARRIVING  HOME':'NOW ARRIVING  '+PAGE;
 dtext(arrive);
-if(!reduce)setTimeout(function(){snd.open()},350);
-function closeDoors(color,label,cb){
-  if(reduce){cb();return}
-  html.style.setProperty('--door-line',color||COL.ink);
-  dtext(label);
-  html.classList.remove('d-open');html.classList.add('d-close');
-  snd.close();
-  setTimeout(cb,760);
-}
-function openDoors(){
-  html.classList.remove('d-close');html.classList.add('d-open');
-  snd.open();
-}
+
+function closeDoors(color,label,cb){cb()}
+function openDoors(){}
 window.addEventListener('pageshow',function(e){
   if(e.persisted){html.classList.remove('d-close');html.classList.remove('d-open');if(menu)menu.hidden=true;html.style.overflow='';mb&&mb.setAttribute('aria-expanded','false')}
 });
 
-/* ---------- navigation through the doors ---------- */
-document.addEventListener('click',function(e){
-  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  var a=e.target.closest&&e.target.closest('a[href]');
-  if(!a||a.target==='_blank'||a.hasAttribute('download'))return;
-  if(a.origin!==location.origin)return;
-  var same=a.pathname.replace(/index\.html$/,'')===location.pathname.replace(/index\.html$/,'');
-  if(same)return;
-  if(reduce)return;
-  e.preventDefault();
-  closeDoors(COL[a.dataset.k]||COL.ink,'DOORS CLOSING',function(){location.href=a.href});
-});
 
 /* ---------- menu ---------- */
 var menu=document.getElementById('menu'),mb=document.getElementById('mbtn'),mc=document.getElementById('mclose');
