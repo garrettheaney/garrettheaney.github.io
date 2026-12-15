@@ -30,7 +30,7 @@ body.p-art{--line:var(--red);--on:#fff;--tint:rgba(218,41,28,.08)}
 body.p-music{--line:var(--blue);--on:#fff;--tint:rgba(0,61,165,.08)}
 body.p-practice{--line:var(--green);--on:#fff;--tint:rgba(0,132,61,.09)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 4.5rem);background:var(--paper)}
+html{scroll-padding-top:calc(var(--hdr) + 4.5rem);background:var(--paper)}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:clamp(1rem,1.3vw,1.18rem);line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:3px}
 ::selection{background:var(--line);color:var(--on)}
@@ -156,30 +156,47 @@ h1 .sq{display:inline-block;width:.18em;height:.18em;margin-left:.06em;backgroun
 .sechd h2{margin:.8rem 0 .6rem;font-size:clamp(2.1rem,4.8vw,3.7rem);line-height:.98;letter-spacing:-.05em}
 .sechd .s{margin:0;color:var(--mute);font-size:1.1rem}
 
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(.8rem,1.6vw,1.2rem)}
-.b{display:flex;min-width:0}.b7{grid-column:span 7}.b5{grid-column:span 5}.b12{grid-column:1/-1}
-.card{--c:var(--ink);--on:#fff;position:relative;flex:1;display:flex;flex-direction:column;gap:1.1rem;padding:.7rem .7rem 1.4rem;border-radius:var(--r);background:#fff;border:1px solid var(--rule);color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
-.card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.35rem;background:var(--c);transform:scaleX(.16);transform-origin:left;transition:transform .55s var(--ease)}
-.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--c);box-shadow:0 26px 40px -26px color-mix(in srgb,var(--c) 60%,transparent)}
-.card:hover::after,.card:focus-visible::after{transform:none}
-.vis{position:relative;flex:1;min-height:12rem;border-radius:calc(var(--r) - .5rem);background:color-mix(in srgb,var(--c) 9%,#fff);display:grid;place-items:center;overflow:hidden}
-.vis svg{display:block;width:100%;height:100%;max-height:14rem;transition:transform .6s var(--ease)}
-.card:hover .vis svg{transform:scale(1.04)}
-.cb{position:relative;padding:0 .8rem;display:grid;gap:.5rem}
-.ct{display:flex;align-items:center;gap:.7rem;font-family:var(--dots);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.ct .bul{font-size:1.05rem}
-.card h3{margin:0;font-size:clamp(2.1rem,3.8vw,3.2rem);line-height:1;letter-spacing:-.05em}
-.card .d{margin:0;padding-right:3.8rem;color:var(--mute);max-width:28rem}
+/* lines: tickets */
+.b{display:flex;min-width:0}.b12{grid-column:1/-1}
 .go{position:absolute;right:.8rem;bottom:0;width:3rem;height:3rem;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;transition:background .25s,color .25s,border-color .25s,transform .4s var(--ease)}
 .go svg{width:1.1rem;height:1.1rem}
-.card:hover .go,.card:focus-visible .go{background:var(--c);border-color:var(--c);color:var(--on);transform:rotate(-45deg)}
-.eq{display:flex;align-items:flex-end;gap:.42rem;height:8rem}
-.eq i{display:block;width:.6rem;height:calc(var(--h)*1%);border-radius:.35rem;background:var(--c);transform-origin:bottom;animation:eq var(--t) ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.13s)}
-@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
-.enso{fill:none;stroke:var(--c);stroke-width:13;stroke-linecap:round}
-.js .enso{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s cubic-bezier(.3,.6,.2,1) .25s}
-.js .b.in .enso{stroke-dashoffset:0}
+.tix{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(.8rem,1.6vw,1.2rem)}
+.tix-ask{margin-top:clamp(.8rem,1.6vw,1.2rem)}
+.tkw{position:relative;display:flex;min-width:0}
+.tkw::before{content:"";position:absolute;inset:0;border-radius:1.1rem;box-shadow:0 1.3rem 1.4rem -.9rem color-mix(in srgb,var(--lc) 70%,transparent);opacity:0;transition:opacity .35s}
+.tkw:has(.tk:is(:hover,:focus-visible))::before{opacity:1}
+.tk{position:relative;flex:1;display:flex;flex-direction:column;min-height:21rem;border-radius:1.1rem;background:#fff;color:var(--ink);text-decoration:none;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .45s var(--ease)}
+.tk::before{content:"";position:absolute;inset:0;z-index:1;border:2px solid var(--ink);border-radius:inherit;pointer-events:none}
+.tk::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.55) 50%,transparent 64%);transform:translateX(-115%)}
+.tk-main{position:relative;isolation:isolate;flex:1;display:flex;flex-direction:column;gap:.9rem;padding:1.05rem 1.1rem 1.15rem;background:color-mix(in srgb,var(--lc) 9%,#fff)}
+.tk-main::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lc);transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s var(--ease)}
+.tk-top{display:flex;justify-content:space-between;gap:.5rem;font-family:var(--dots);font-size:.72rem;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.tk-top,.tk-desc{color:var(--mute)}
+.tk-top,.tk-name,.tk-desc{transition:color .3s}
+.tk .bul{font-size:clamp(2.2rem,3.4vw,3rem);font-style:normal;margin-top:.2rem;transition:transform .5s cubic-bezier(.3,1.6,.5,1),background-color .3s,color .3s}
+.tk-txt{margin-top:auto;display:grid;gap:.5rem}
+.tk-name{display:block;font-size:clamp(1.55rem,2.5vw,2.2rem);line-height:1;letter-spacing:-.045em}
+.tk-desc{display:block;font-size:.92rem;line-height:1.35}
+.tk-perf{position:relative;z-index:2;flex:none;height:0;border-top:2px dashed color-mix(in srgb,var(--ink) 40%,transparent)}
+.tk-perf::before,.tk-perf::after{content:"";position:absolute;top:calc(-.75rem - 1px);width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.tk-perf::before{left:-.75rem}.tk-perf::after{right:-.75rem}
+.tk-stub{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.1rem .85rem;background:var(--lc);color:var(--on);font-family:var(--dots);font-size:.8rem;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;transition:background-color .3s,color .3s}
+.tk-stub svg{width:1.05rem;height:1.05rem;transition:transform .35s var(--ease)}
+.tk-stub::after{content:"";position:absolute;left:50%;top:50%;width:.95rem;height:.95rem;margin:-.475rem 0 0 -.475rem;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--ink);transform:scale(0);transition:transform .16s cubic-bezier(.3,1.8,.5,1)}
+/* hover / keyboard focus */
+.tk:is(:hover,:focus-visible){transform:translateY(-8px)}
+.tk:is(:hover,:focus-visible)::after{transform:translateX(115%);transition:transform .8s var(--ease)}
+.tk:is(:hover,:focus-visible) .tk-main::before{transform:scaleY(1)}
+.tk:is(:hover,:focus-visible) :is(.tk-top,.tk-name,.tk-desc){color:var(--on)}
+.tk:is(:hover,:focus-visible) .bul{--c:var(--on);--oc:var(--lc);transform:rotate(-14deg) scale(1.12)}
+.tk:is(:hover,:focus-visible) .tk-stub{background:var(--ink);color:#fff}
+.tk:is(:hover,:focus-visible) .tk-stub svg{transform:translateX(.3rem)}
+/* click: press down, punch the stub */
+.tk:active{transform:translateY(-2px) scale(.975);transition-duration:.1s}
+.tk:active .bul{transform:rotate(-14deg) scale(.94)}
+.tk:active .tk-stub::after{transform:scale(1)}
+@media(max-width:62rem){.tix{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:40rem){.tk{min-height:18.5rem}.tk-main{padding:.85rem .85rem .95rem;gap:.7rem}.tk-top span:last-child{display:none}.tk-desc{font-size:.84rem}.tk-stub{padding:.7rem .85rem .75rem;font-size:.74rem}}
 
 /* ask band */
 .ask{position:relative;flex:1;display:flex;align-items:center;gap:clamp(1rem,3vw,2.4rem);flex-wrap:wrap;padding:clamp(1.2rem,2.6vw,1.8rem) clamp(1.2rem,3vw,2.2rem);background:#0b0c0d;border-radius:var(--r);color:#ffb347;text-decoration:none;font-family:var(--dots);text-transform:uppercase;overflow:hidden;box-shadow:0 0 0 3px #14171a;transition:transform .4s var(--ease),box-shadow .4s}
@@ -260,12 +277,9 @@ h1 .sq{display:inline-block;width:.18em;height:.18em;margin-left:.06em;backgroun
 /* responsive */
 @media(max-width:62rem){
   .hero-in{grid-template-columns:1fr}
-  .b7,.b5{grid-column:span 6}
   .ft-in{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}
 }
 @media(max-width:40rem){
-  .b7,.b5{grid-column:1/-1}
-  .vis{min-height:10rem}
   .ft-in{grid-template-columns:1fr}
   .cta .btn{flex:1 1 auto;justify-content:center}
 }
@@ -275,14 +289,18 @@ h1 .sq{display:inline-block;width:.18em;height:.18em;margin-left:.06em;backgroun
   .js .hero-bg path,.js .enso{stroke-dasharray:none;stroke-dashoffset:0;animation:none;transition:none}
   h1 .sq,.eq i,.ask em,.bclk i,.brow .bst.live,.btick span{animation:none}
   .btick span{padding-left:1.3rem}
-  .card,.card::after,.vis svg,.go,.ask,.cb{transition:none}
+  .go,.ask{transition:none}
+  .tix *,.tix *::before,.tix *::after,.tix .tk{transition:none!important}
+  .tk:is(:hover,:focus-visible),.tk:active{transform:none}
+  .tk::after{display:none}
   .js .b:not(.in) .ask i{transform:none}.b.in .ask i{animation:none}
   .cw .d::before,.cw .d::after{transition:none}
 }
 @media print{.top,#menu,#doors,.platform,.hero-bg{display:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 <style id="still">
-*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+/* everything is still except the Lines tickets */
+*:not(.tix):not(.tix *),*:not(.tix):not(.tix *)::before,*:not(.tix):not(.tix *)::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .js .rv,.js .train,.js .train.in{opacity:1;transform:none}
 .js .hero-bg path,.js .enso{stroke-dasharray:none;stroke-dashoffset:0}
 .btick span{padding-left:1.3rem}
@@ -337,29 +355,50 @@ h1 .sq{display:inline-block;width:.18em;height:.18em;margin-left:.06em;backgroun
       <h2 id="lines-h">Four lines, one station.</h2>
       <p class="s">Pick a line to see the work. Each one has its own color and its own track.</p>
     </header>
-    <div class="bento">
-      <div class="b b7 rv"><a class="card" href="resume.html" data-k="orange" data-n="Resume" style="--c:#ED8B00;--on:#000">
-        <div class="vis" aria-hidden="true"><svg viewBox="0 0 360 170"><g transform="rotate(-7 150 90)"><rect x="104" y="22" width="112" height="132" rx="7" fill="#fff" stroke="#14171a" stroke-width="2.5" opacity=".55"/></g><rect x="124" y="16" width="112" height="136" rx="7" fill="#fff" stroke="#14171a" stroke-width="2.5"/><rect x="140" y="34" width="46" height="9" rx="2" fill="#ED8B00"/><g fill="#d9dde0"><rect x="140" y="54" width="80" height="5" rx="2.5"/><rect x="140" y="66" width="68" height="5" rx="2.5"/><rect x="140" y="78" width="78" height="5" rx="2.5"/><rect x="140" y="90" width="56" height="5" rx="2.5"/><rect x="140" y="108" width="80" height="5" rx="2.5"/><rect x="140" y="120" width="62" height="5" rx="2.5"/></g><g stroke="#14171a" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M108 12v10M103 17h10M254 12v10M249 17h10M108 156v-10M103 151h10M254 156v-10M249 151h10"/></g><g transform="translate(298 52)" stroke="#14171a" stroke-width="2" fill="none"><circle r="15" fill="#fff"/><circle r="7" stroke="#ED8B00" stroke-width="3"/><path d="M-22 0h44M0-22v44"/></g></svg></div>
-        <div class="cb"><div class="ct"><span class="bul o" aria-hidden="true">O</span>Track 1</div><h3>Resume</h3><p class="d">Editing, design and prepress experience.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      </a></div>
-      <div class="b b5 rv" style="--rd:.08s"><a class="card" href="art.html" data-k="red" data-n="Art" style="--c:#DA291C">
-        <div class="vis" aria-hidden="true"><svg viewBox="0 0 320 170"><circle cx="118" cy="82" r="44" fill="#DA291C"/><rect x="152" y="34" width="84" height="84" rx="4" transform="rotate(12 194 76)" fill="none" stroke="#14171a" stroke-width="3"/><path d="M40 138C84 84 128 160 182 104S262 52 290 96" fill="none" stroke="#14171a" stroke-width="3.4" stroke-linecap="round"/><g fill="#14171a"><circle cx="64" cy="40" r="4"/><circle cx="262" cy="136" r="4"/><circle cx="244" cy="30" r="3"/></g><path d="M204 128l30-8M208 138l34-9M214 148l28-7" stroke="#DA291C" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-        <div class="cb"><div class="ct"><span class="bul r" aria-hidden="true">R</span>Track 2</div><h3>Art</h3><p class="d">Illustration, drawings and prints.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      </a></div>
-      <div class="b b5 rv"><a class="card" href="music.html" data-k="blue" data-n="Music" style="--c:#003DA5">
-        <div class="vis" aria-hidden="true"><div class="eq"><i style="--i:0;--h:60;--t:0.88s"></i><i style="--i:1;--h:80;--t:0.99s"></i><i style="--i:2;--h:41;--t:0.74s"></i><i style="--i:3;--h:81;--t:1.03s"></i><i style="--i:4;--h:67;--t:1.18s"></i><i style="--i:5;--h:37;--t:0.83s"></i><i style="--i:6;--h:98;--t:0.92s"></i><i style="--i:7;--h:52;--t:1.20s"></i><i style="--i:8;--h:63;--t:0.83s"></i><i style="--i:9;--h:33;--t:1.20s"></i><i style="--i:10;--h:63;--t:1.18s"></i><i style="--i:11;--h:54;--t:0.80s"></i><i style="--i:12;--h:67;--t:1.08s"></i><i style="--i:13;--h:77;--t:0.75s"></i><i style="--i:14;--h:73;--t:1.10s"></i><i style="--i:15;--h:94;--t:0.85s"></i><i style="--i:16;--h:61;--t:0.98s"></i><i style="--i:17;--h:41;--t:1.27s"></i><i style="--i:18;--h:100;--t:1.20s"></i><i style="--i:19;--h:30;--t:1.25s"></i><i style="--i:20;--h:69;--t:1.21s"></i><i style="--i:21;--h:95;--t:0.82s"></i></div></div>
-        <div class="cb"><div class="ct"><span class="bul b" aria-hidden="true">B</span>Track 3</div><h3>Music</h3><p class="d">Provisions Hip Hop releases.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      </a></div>
-      <div class="b b7 rv" style="--rd:.08s"><a class="card" href="practice.html" data-k="green" data-n="Practice" style="--c:#00843D">
-        <div class="vis" aria-hidden="true"><svg viewBox="0 0 360 170"><circle cx="180" cy="85" r="66" fill="none" stroke="#00843D" stroke-opacity=".18" stroke-width="2"/><path class="enso" pathLength="1" d="M180 33A52 52 0 1 1 132 52"/><circle cx="180" cy="85" r="3.5" fill="#14171a"/></svg></div>
-        <div class="cb"><div class="ct"><span class="bul g" aria-hidden="true">G</span>Track 4</div><h3>Practice</h3><p class="d">D&#333;gen, the Sh&#333;b&#333;genz&#333; and how to tell truth from delusion.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      </a></div>
-      <div class="b b12 rv"><a class="ask" href="ask.html" aria-label="Ask me a question. Pre-interview now boarding">
-        <span class="flaps" aria-hidden="true"><i style="--d:0ms">A</i><i style="--d:90ms">S</i><i style="--d:180ms">K</i><i class="sp"></i><i style="--d:360ms">M</i><i style="--d:450ms">E</i></span>
-        <span class="tx" aria-hidden="true"><b>Ask me a question</b><span><em></em>Pre-interview now boarding</span></span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a></div>
-    </div>
+    <ul class="tix" role="list">
+      <li class="tkw" style="--lc:#ED8B00;--on:#000"><a class="tk" href="resume.html" data-k="orange" data-n="Resume">
+        <span class="tk-main">
+          <span class="tk-top" aria-hidden="true"><span>Track 1</span><span>Admit one</span></span>
+          <span class="bul o" aria-hidden="true">O</span>
+          <span class="tk-txt"><b class="tk-name">Resume</b><span class="tk-desc">Editing, design and prepress experience.</span></span>
+        </span>
+        <span class="tk-perf" aria-hidden="true"></span>
+        <span class="tk-stub" aria-hidden="true">Board<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a></li>
+      <li class="tkw" style="--lc:#DA291C;--on:#fff"><a class="tk" href="art.html" data-k="red" data-n="Art">
+        <span class="tk-main">
+          <span class="tk-top" aria-hidden="true"><span>Track 2</span><span>Admit one</span></span>
+          <span class="bul r" aria-hidden="true">R</span>
+          <span class="tk-txt"><b class="tk-name">Art</b><span class="tk-desc">Illustration, drawings and prints.</span></span>
+        </span>
+        <span class="tk-perf" aria-hidden="true"></span>
+        <span class="tk-stub" aria-hidden="true">Board<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a></li>
+      <li class="tkw" style="--lc:#003DA5;--on:#fff"><a class="tk" href="music.html" data-k="blue" data-n="Music">
+        <span class="tk-main">
+          <span class="tk-top" aria-hidden="true"><span>Track 3</span><span>Admit one</span></span>
+          <span class="bul b" aria-hidden="true">B</span>
+          <span class="tk-txt"><b class="tk-name">Music</b><span class="tk-desc">Provisions Hip Hop releases.</span></span>
+        </span>
+        <span class="tk-perf" aria-hidden="true"></span>
+        <span class="tk-stub" aria-hidden="true">Board<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a></li>
+      <li class="tkw" style="--lc:#00843D;--on:#fff"><a class="tk" href="practice.html" data-k="green" data-n="Practice">
+        <span class="tk-main">
+          <span class="tk-top" aria-hidden="true"><span>Track 4</span><span>Admit one</span></span>
+          <span class="bul g" aria-hidden="true">G</span>
+          <span class="tk-txt"><b class="tk-name">Practice</b><span class="tk-desc">D&#333;gen, the Sh&#333;b&#333;genz&#333; and how to tell truth from delusion.</span></span>
+        </span>
+        <span class="tk-perf" aria-hidden="true"></span>
+        <span class="tk-stub" aria-hidden="true">Board<svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a></li>
+    </ul>
+    <div class="b b12 rv tix-ask"><a class="ask" href="ask.html" aria-label="Ask me a question. Pre-interview now boarding">
+      <span class="flaps" aria-hidden="true"><i style="--d:0ms">A</i><i style="--d:90ms">S</i><i style="--d:180ms">K</i><i class="sp"></i><i style="--d:360ms">M</i><i style="--d:450ms">E</i></span>
+      <span class="tx" aria-hidden="true"><b>Ask me a question</b><span><em></em>Pre-interview now boarding</span></span>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a></div>
+
   </div>
 </section>
 
