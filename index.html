@@ -10,10 +10,7 @@
 <meta property="og:title" content="Garrett Heaney – Editor, Author, Designer">
 <meta property="og:description" content="Editor, author, designer and prepress specialist in Vermont. Resume, art, music, and practice.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23ED8B00'/%3E%3Ctext x='20' y='28.6' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='800' font-size='25' fill='white'%3EG%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet"></noscript>
+<noscript></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Garrett Heaney","jobTitle":"Editor, author and designer","email":"mailto:garrettheaney@gmail.com","telephone":"+1-802-557-7974","address":{"@type":"PostalAddress","addressRegion":"VT","addressCountry":"US"}}</script>
 <style>
 :root{
@@ -21,7 +18,6 @@
   --ink:#14171a; --paper:#fff; --rule:#d9dde0;
   --line:var(--ink); --on:#fff;
   --sans:"Helvetica Neue",Helvetica,"Nimbus Sans","Liberation Sans",Arial,sans-serif;
-  --dots:"DotGothic16","Courier New",monospace;
   --hdr:4.3rem; --pad:clamp(1.1rem,4vw,2.5rem); --w:80rem;
 }
 *{box-sizing:border-box}
@@ -59,15 +55,14 @@ h1 .sq{display:inline-block;width:.18em;height:.18em;margin-left:.06em;backgroun
 .ft-in{max-width:var(--w);margin:0 auto;padding:clamp(2.2rem,5vw,3.4rem) var(--pad) 2.2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.6rem 2.4rem}
 .ft h2{margin:0 0 1rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#7f8990}
 .ft a:focus-visible{outline-color:#ffb347}
-.sg{align-self:start;position:relative;display:flex;flex-direction:column;background:#000;border-radius:.7rem;box-shadow:0 0 0 3px #23282b;overflow:hidden;font-family:var(--dots);text-transform:uppercase;letter-spacing:.08em;color:#ffb347;font-size:clamp(.85rem,1.1vw,1rem)}
-.sg::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.55) 38%,transparent 40%);background-size:3px 3px;mix-blend-mode:multiply}
-.sg h2{margin:0;padding:.55em 1em;font:inherit;font-weight:400;color:#c98a2e;text-shadow:0 0 6px rgba(201,138,46,.45)}
-.sg a{--c:color-mix(in srgb,var(--blue) 70%,#fff);display:flex;align-items:baseline;gap:.9em;padding:.6em 1em;border-top:2px solid #23282b;color:#ffb347;text-decoration:none;text-shadow:0 0 8px rgba(255,170,60,.6);white-space:nowrap}
+.sg{align-self:start;display:flex;flex-direction:column;background:#000;border-radius:.7rem;box-shadow:0 0 0 3px #23282b;overflow:hidden;font-family:var(--sans);color:#fff}
+.sg h2{margin:0;padding:.7rem 1.1rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9aa3a9}
+.sg a{--c:color-mix(in srgb,var(--blue) 70%,#fff);display:flex;align-items:center;gap:.9rem;padding:.8rem 1.1rem;border-top:2px solid #23282b;color:#fff;text-decoration:none;white-space:nowrap;font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
 .sg a.p{--c:color-mix(in srgb,var(--green) 55%,#fff)}
-.sg a::before{content:"";flex:none;align-self:center;width:.62em;height:.62em;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
-.sg small{font-size:.7em;color:#c98a2e;text-shadow:none}
-.sg span{text-transform:none;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis}
-.sg a:hover,.sg a:focus-visible{color:#fff2d6;background:rgba(255,170,60,.08)}
+.sg a::before{content:"";flex:none;width:.7rem;height:.7rem;border-radius:50%;background:var(--c)}
+.sg small{min-width:3.4rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9aa3a9}
+.sg span{overflow:hidden;text-overflow:ellipsis}
+.sg a:hover,.sg a:focus-visible{background:#1c1f22}
 .lg{max-width:var(--w);margin:0 auto;padding:1.1rem var(--pad) 1.8rem;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.6rem;font-size:.9rem;color:#8d979e}
 .ft-ask{display:inline-flex;align-items:center;border:2px solid #fff;border-radius:2rem;padding:.75rem 1.6rem;color:#fff;font-weight:700;font-size:1.1rem;letter-spacing:-.015em;line-height:1.2;text-decoration:none}
 .ft-ask:hover,.ft-ask:focus-visible{background:#fff;color:var(--ink)}
