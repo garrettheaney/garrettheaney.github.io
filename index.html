@@ -34,10 +34,6 @@ a{color:inherit;text-underline-offset:3px}
 .skip:focus{left:.5rem}
 .wrap{max-width:var(--w);margin:0 auto;padding-inline:var(--pad)}
 
-/* line bullets (footer) */
-.bul{display:inline-grid;place-items:center;flex:none;width:1.9em;height:1.9em;border-radius:50%;font-weight:700;font-size:.8em;line-height:1;background:var(--c,var(--ink));color:var(--oc,#fff)}
-.bul.o{--c:var(--orange);--oc:#000}.bul.r{--c:var(--red)}.bul.b{--c:var(--blue)}.bul.g{--c:var(--green)}
-
 /* G logo: circle follows the hovered page color */
 .tlogo{display:block;width:2.5rem;height:2.5rem;flex:none}
 .tlogo svg{width:100%;height:100%;display:block}
@@ -60,15 +56,8 @@ h1 .sq{display:inline-block;width:.18em;height:.18em;margin-left:.06em;backgroun
 
 /* footer */
 .ft{background:#0b0c0d;color:#dfe3e6}
-.ft-in{max-width:var(--w);margin:0 auto;padding:clamp(2.4rem,6vw,4.2rem) var(--pad) 2.2rem;display:grid;grid-template-columns:1.3fr 1fr 1.25fr;gap:clamp(1.8rem,4vw,3.5rem)}
-.ft-brand .tlogo{margin-bottom:1rem}
-.ft-brand strong{display:block;font-size:1.5rem;letter-spacing:-.03em;color:#fff}
-.ft-brand p{margin:.4rem 0 0;color:#9aa3a9;max-width:22rem}
+.ft-in{max-width:var(--w);margin:0 auto;padding:clamp(2.2rem,5vw,3.4rem) var(--pad) 2.2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.6rem 2.4rem}
 .ft h2{margin:0 0 1rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#7f8990}
-.fl{list-style:none;margin:0;padding:0;display:grid;gap:.2rem}
-.fl a{display:flex;align-items:center;gap:.75rem;padding:.4rem 0;color:#fff;font-weight:700;font-size:1.1rem;letter-spacing:-.015em;text-decoration:none}
-.fl a .bul{width:1.55rem;height:1.55rem;font-size:.72rem}
-.fl a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .ft a:focus-visible{outline-color:#ffb347}
 .sg{align-self:start;position:relative;display:flex;flex-direction:column;background:#000;border-radius:.7rem;box-shadow:0 0 0 3px #23282b;overflow:hidden;font-family:var(--dots);text-transform:uppercase;letter-spacing:.08em;color:#ffb347;font-size:clamp(.85rem,1.1vw,1rem)}
 .sg::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.55) 38%,transparent 40%);background-size:3px 3px;mix-blend-mode:multiply}
@@ -80,11 +69,11 @@ h1 .sq{display:inline-block;width:.18em;height:.18em;margin-left:.06em;backgroun
 .sg span{text-transform:none;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis}
 .sg a:hover,.sg a:focus-visible{color:#fff2d6;background:rgba(255,170,60,.08)}
 .lg{max-width:var(--w);margin:0 auto;padding:1.1rem var(--pad) 1.8rem;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.6rem;font-size:.9rem;color:#8d979e}
-.lg a{color:#fff;font-weight:700;text-decoration-thickness:2px}
+.ft-ask{display:inline-flex;align-items:center;border:2px solid #fff;border-radius:2rem;padding:.75rem 1.6rem;color:#fff;font-weight:700;font-size:1.1rem;letter-spacing:-.015em;line-height:1.2;text-decoration:none}
+.ft-ask:hover,.ft-ask:focus-visible{background:#fff;color:var(--ink)}
 
 /* responsive */
-@media(max-width:62rem){.ft-in{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
-@media(max-width:40rem){.ft-in{grid-template-columns:1fr}}
+@media(max-width:40rem){.ft-in{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -105,25 +94,12 @@ h1 .sq{display:inline-block;width:.18em;height:.18em;margin-left:.06em;backgroun
 
 <footer class="ft">
   <div class="ft-in">
-    <div class="ft-brand">
-      <span class="tlogo"><svg class="glogo" viewBox="0 0 40 40" aria-hidden="true"><circle class="gc" cx="20" cy="20" r="20" fill="#ED8B00"/><text class="gt" x="20" y="28.6" text-anchor="middle">G</text></svg></span>
-      <strong>Garrett Heaney</strong>
-      <p>Editor, author, designer and prepress specialist in Vermont.</p>
-    </div>
-    <nav aria-labelledby="ft-l">
-      <h2 id="ft-l">Lines</h2>
-      <ul class="fl">
-        <li><a href="resume.html" data-k="orange"><i class="bul o">O</i>Resume</a></li>
-        <li><a href="art.html" data-k="red"><i class="bul r">R</i>Art</a></li>
-        <li><a href="music.html" data-k="blue"><i class="bul b">B</i>Music</a></li>
-        <li><a href="practice.html" data-k="green"><i class="bul g">G</i>Practice</a></li>
-      </ul>
-    </nav>
     <div class="sg" role="group" aria-labelledby="hello-h"><h2 id="hello-h">Say hello</h2>
       <a href="mailto:garrettheaney@gmail.com" data-k="blue"><small>Email</small><span>garrettheaney@gmail.com</span></a>
       <a class="p" href="tel:+18025577974" data-k="green"><small>Phone</small><span>802.557.7974</span></a></div>
+    <a class="ft-ask" href="resume.html#ask" data-k="orange">Ask me a question</a>
   </div>
-  <div class="lg"><span>&copy; <span id="yr">2026</span> Garrett Heaney, Vermont</span><span>Set in Helvetica Neue and DotGothic16</span><a href="#">Back to top</a></div>
+  <div class="lg"><span>&copy; <span id="yr">2026</span> Garrett Heaney, Vermont</span></div>
 </footer>
 <script>
 (function(){
