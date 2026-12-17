@@ -33,9 +33,6 @@ h2.sign .bul{width:1.6em;height:1.6em;font-size:.6em;--c:var(--line);--oc:var(--
 .block{margin:0 var(--pad) 1.2rem 0;padding:1rem 1.3rem;background:var(--mist);border-radius:1rem;max-width:50rem}
 .block .d{font-weight:700;background:var(--line);color:var(--on);border-radius:.4rem;padding:.05rem .5rem;margin-right:.3rem}
 @media(max-width:40rem){.job{grid-template-columns:1fr}}
-.map{display:block;width:100%;height:auto;margin:clamp(1rem,3vw,2.4rem) auto 0;max-width:80rem;overflow:visible}
-.map a{outline:none}
-.map a:focus-visible rect{stroke:var(--c);stroke-width:6}
 @media(max-width:46rem){.map{display:none}}
 .stops{list-style:none;margin:clamp(1rem,3vw,2rem) 0 0;padding:0 var(--pad);max-width:92rem;margin-inline:auto}
 .stops li{position:relative;padding-left:calc(3.4rem + 1.2rem)}
@@ -67,8 +64,31 @@ main.route{position:relative;max-width:var(--w);margin:0 auto;padding:0 0 0 var(
 .hero{padding:clamp(2.2rem,5vw,4rem) var(--pad) clamp(1.4rem,3vw,2.4rem) 0}
 .lede{color:var(--mute)}
 h2.sign{background:none;color:var(--ink);border-radius:0;padding:0;font-size:clamp(1.7rem,3.6vw,2.7rem);letter-spacing:-.035em}
-.pill{border-radius:3rem;padding:.6rem 1.3rem}
+.pill{border-radius:.25rem;padding:.6rem 1.3rem}
 .note{max-width:none}
+/* contact block: letterhead-style */
+.cv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.2rem 2rem;max-width:58rem;margin:1.8rem 0 0;border-top:.35rem solid var(--line);border-bottom:1px solid var(--rule)}
+.cv-items{display:flex;margin:0;padding:0}
+.cv-item{padding:.95rem 1.8rem .95rem 0;margin-right:1.8rem;border-right:1px solid var(--rule)}
+.cv-item:last-child{margin-right:0;padding-right:0;border-right:0}
+.cv-item dt{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.cv-item dd{margin:.2rem 0 0;font-size:1.15rem;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.cv-item a{text-decoration:none}
+.cv-item a:hover,.cv-ask:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.cv-act{display:flex;align-items:center;gap:1.6rem;padding:.8rem 0}
+.cv-ask{font-weight:700;text-decoration:none;white-space:nowrap}
+.cv-pdf{display:inline-flex;align-items:center;gap:.7rem;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;padding:.7rem 1.1rem;border-radius:.25rem}
+.cv-pdf small{font-size:.66rem;font-weight:700;letter-spacing:.14em;line-height:1;padding:.2rem .35rem;border:1px solid rgba(255,255,255,.6);border-radius:.15rem}
+.cv-pdf svg{width:1rem;height:1rem}
+.cv-pdf:hover{background:var(--line);color:var(--on)}
+.cv-pdf:hover small{border-color:currentColor}
+@media(max-width:40rem){.cv{display:block}.cv-items{flex-direction:column}.cv-item{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:0;padding:.75rem 0;border-right:0;border-bottom:1px solid var(--rule)}.cv-item:last-child{padding-right:0}.cv-item dd{margin:0}.cv-act{flex-direction:column;align-items:stretch;gap:.9rem;padding:1rem 0}.cv-pdf{order:-1;justify-content:center}.cv-ask{text-align:center}}
+.help{margin:2rem var(--pad) 2rem 0}
+.help-btn{display:inline-flex;align-items:center;gap:.8rem;font:inherit;font-weight:700;font-size:clamp(1.15rem,2.2vw,1.4rem);letter-spacing:-.02em;line-height:1.2;padding:.7rem 1.3rem;border:2px solid var(--ink);border-radius:.25rem;background:#fff;color:var(--ink);cursor:pointer}
+.help-btn:hover,.help-btn[aria-expanded="true"]{background:var(--ink);color:#fff}
+.help-ic{flex:none;width:.55em;height:.55em;border-right:.17em solid currentColor;border-bottom:.17em solid currentColor;transform:translateY(-.15em) rotate(45deg)}
+.help-btn[aria-expanded="true"] .help-ic{transform:translateY(.12em) rotate(-135deg)}
+.help .hire{margin:1rem 0 0}
 .hire{margin:2rem var(--pad) 2rem 0;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:.8rem;padding:1.25rem 1rem;--c:#7C878E}
 .hire h2{margin:0 0 1rem;font-size:1.4rem;color:var(--ink)}
 .hire-tabs{display:grid;gap:.4rem}
@@ -111,7 +131,7 @@ h2.sign{background:none;color:var(--ink);border-radius:0;padding:0;font-size:cla
 .abtn{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:2rem;padding:.6rem 1.3rem;margin-top:.6rem;cursor:pointer}
 .aans{font-size:1.15rem;margin:0 0 1.2rem;max-width:40rem}
 .aback{font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:inherit;margin-top:1.2rem}
-</style><noscript><style>.role[hidden]{display:block}</style></noscript>
+</style><noscript><style>.role[hidden]{display:block}.help{display:none}</style></noscript>
 </head>
 <body class="p-resume">
 <a class="skip" href="#content">Skip to content</a>
@@ -128,11 +148,22 @@ h2.sign{background:none;color:var(--ink);border-radius:0;padding:0;font-size:cla
 <main class="route" id="content"><header class="hero stop-hero">
   <h1>Resume<span class="sq" aria-hidden="true"></span></h1>
   <p class="lede"><b>Garrett Heaney</b>. Editing, design and prepress.</p>
-  <ul class="pills"><li><a class="pill" href="mailto:garrettheaney@gmail.com">garrettheaney@gmail.com</a></li><li><a class="pill" href="tel:+18025577974">802.557.7974</a></li><li><a class="pill" href="Garrett_Heaney_Resume.pdf">Download PDF</a></li><li><a class="pill" href="#ask">Ask me a question</a></li></ul>
+  <div class="cv">
+    <dl class="cv-items">
+      <div class="cv-item"><dt>Email</dt><dd><a href="mailto:garrettheaney@gmail.com">garrettheaney@gmail.com</a></dd></div>
+      <div class="cv-item"><dt>Phone</dt><dd><a href="tel:+18025577974">802.557.7974</a></dd></div>
+    </dl>
+    <div class="cv-act">
+      <a class="cv-ask" href="#ask">Ask me a question</a>
+      <a class="cv-pdf" href="Garrett_Heaney_Resume.pdf"><small>PDF</small>Download resume<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
 </header>
 
-  <div class="hire">
-    <h2>What are you hiring for?</h2>
+  <div class="help">
+    <button type="button" class="help-btn" id="help-btn" aria-expanded="false" aria-controls="hire">Looking for help?<span class="help-ic" aria-hidden="true"></span></button>
+    <div class="hire" id="hire" hidden>
+    <h2>Help with what?</h2>
     <div class="hire-tabs" role="group" aria-label="Type of role">
       <button type="button" class="tab" style="--t:#DA291C" aria-pressed="false" data-role="h">Hospitality and guest services</button>
       <button type="button" class="tab" style="--t:#ED8B00" aria-pressed="false" data-role="e">Editorial and production</button>
@@ -140,6 +171,7 @@ h2.sign{background:none;color:var(--ink);border-radius:0;padding:0;font-size:cla
     </div>
     <div class="map"><button type="button" data-j="6" aria-label="Associate Editor, 2003"><i></i>’03</button><button type="button" data-j="5" aria-label="Director of Communications, 2009"><i></i>’09</button><button type="button" data-j="4" aria-label="Content Writer, 2011"><i></i>’11</button><button type="button" data-j="3" aria-label="Proofreader, 2015"><i></i>’15</button><button type="button" data-j="2" aria-label="Designer, 2017"><i></i>’17</button><button type="button" data-j="1" aria-label="Prepress Specialist and CSM, 2018"><i></i>’18</button><button type="button" data-j="0" aria-label="Guest Services Director, 2024"><i></i>’24</button></div>
     <div class="hire-out" aria-live="polite"><p>Pick a line to see the stops that fit. Tap a stop to jump to that job.</p></div>
+    </div>
   </div>
   <section class="role" id="hospitality" style="--rc:#DA291C;--ro:#fff" aria-label="Guest services and hospitality" hidden>
     <div class="sh"><h2 class="sign"><span class="bul line">&bull;</span>Guest services</h2></div>
@@ -370,9 +402,12 @@ var T={
   a:{jobs:[0,1,5],name:'accounts',text:'Account management, estimating support, problem solving and client communications.'}
 };
 var btns=[].slice.call(document.querySelectorAll('.hire .tab')),out=document.querySelector('.hire-out'),jobs=document.querySelectorAll('.job'),box=document.querySelector('.hire'),stops=document.querySelectorAll('.map button'),intro=out.innerHTML;
+var help=document.getElementById('help-btn');
+function openHelp(on){help.setAttribute('aria-expanded',String(on));box.hidden=!on}
 var panels={};Object.keys(T).forEach(function(k){panels[k]=document.getElementById(T[k].name)});
 stops.forEach(function(s){s.addEventListener('click',function(){jobs[s.dataset.j].scrollIntoView({block:'center',behavior:'auto'})})});
 function select(k){
+  if(k)openHelp(true);
   var t=k?T[k]:null,tab=btns.filter(function(b){return b.dataset.role===k})[0];
   btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.role===k))});
   jobs.forEach(function(j,i){j.classList.toggle('dim',!!t&&t.jobs.indexOf(i)<0)});
@@ -387,6 +422,11 @@ btns.forEach(function(b){b.addEventListener('click',function(){
   select(on?b.dataset.role:null);
   try{history.replaceState(null,'',on?'#'+T[b.dataset.role].name:location.pathname+location.search)}catch(e){}
 })});
+help.addEventListener('click',function(){
+  var on=help.getAttribute('aria-expanded')!=='true';
+  if(!on){select(null);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  openHelp(on);
+});
 function fromHash(){
   var h=location.hash.slice(1);
   Object.keys(T).forEach(function(k){if(T[k].name===h){select(k);panels[k].scrollIntoView({block:'start'})}});
