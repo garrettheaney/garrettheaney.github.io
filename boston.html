@@ -72,7 +72,8 @@ dialog div p{flex:1;max-width:34rem;margin:0 auto;text-align:center;line-height:
 <style>.st{font-weight:800!important;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.04em!important}
 dialog[open]{grid-template-rows:auto minmax(0,1fr) auto auto}
 dialog>img{object-position:center bottom}
-dialog>p{justify-self:center;text-align:right;margin:0}</style>
+dialog>p{justify-self:center;text-align:right;margin:0}
+@media(max-width:34rem){dialog>img{object-position:center top}}</style>
 </head><body><header class="top">
   <a class="tlogo" href="./" data-k="ink" aria-label="Home"><svg class="glogo" viewBox="0 0 40 40" aria-hidden="true"><circle class="gc" cx="20" cy="20" r="20" fill="#ED8B00"></circle><text class="gt" x="20" y="28.6" text-anchor="middle">G</text></svg></a>
   <p class="tag">Editor · Author · Designer · Prepress</p>
@@ -179,7 +180,10 @@ c.replaceChildren(el('ds',x[1]))}).observe(i,{attributes:true,attributeFilter:['
 </script>
 <script>
 (()=>{const d=document.querySelector('dialog'),i=d.querySelector(':scope>img'),c=d.querySelector('p');i.after(c);
-const fit=()=>{if(i.naturalWidth)c.style.width=Math.min(i.clientWidth,i.clientHeight*i.naturalWidth/i.naturalHeight)+'px'};
+const fit=()=>{if(!i.naturalWidth)return;c.style.width=Math.min(i.clientWidth,i.clientHeight*i.naturalWidth/i.naturalHeight)+'px';
+// on phones the photo sits at the top, so lift the caption to stay just under it
+const gap=Math.max(0,i.clientHeight-i.clientWidth*i.naturalHeight/i.naturalWidth);
+c.style.transform=matchMedia('(max-width:34rem)').matches?'translateY(-'+gap+'px)':''};
 i.addEventListener('load',fit);new ResizeObserver(fit).observe(i)})();
 </script>
 </body></html>
