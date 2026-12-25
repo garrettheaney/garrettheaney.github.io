@@ -93,6 +93,8 @@ const C={"Screenshot_20261224-084337_Video_Editor.jpg":[-5,1,0.1,0.2],"20261223_
 // rows holding these keep their original cuts
 const KEEP=['20261224_112018.jpg','20261224_111821.jpg','20261224_111818.jpg'];
 const file=p=>p[0].split('/')[1];
+// the shark truck: these always share one row
+const TRUCK=['20261224_110058.jpg','20261224_110141.jpg','20261224_110133.jpg','20261224_110036.jpg'];
 function lean(a,b){
  const x=C[file(a)],y=C[file(b)],l=x[1],r=y[0],wl=x[3]*(Math.abs(l)+2),wr=y[2]*(Math.abs(r)+2);
  if(l*r>=0||Math.abs(l-r)<8)return(l*wl+r*wr)/(wl+wr||1);
@@ -105,12 +107,9 @@ function layout(){
  const W=M.clientWidth,H=W<600?170:290,rows=[];let r=[],sum=0;
  P.forEach((p,i)=>{r.push(i);sum+=p[4];if(sum*H>=W){rows.push(r);r=[];sum=0}});
  if(r.length)r.length<3&&rows.length?rows[rows.length-1].push(...r):rows.push(r);
- let y=0,top=[0,0];
- rows.forEach((r,k)=>{
-  const w=r.map(i=>P[i][4]),tw=w.reduce((a,b)=>a+b),h=Math.max(H*.7,Math.min(H*1.35,W/tw));
-  const slope=k==rows.length-1?0:clamp(r.reduce((a,i)=>a+P[i][6],0)/r.length+(k%2?-2:2),3.5);
-  const dy=tan(slope)*W,bot=[y+h-dy/2,y+h+dy/2];
-  const at=(l,x)=>l[0]+(l[1]-l[0])*x/W;
+ const sumW=r=>r.reduce((a,i)=>a+P[i][4],0),rowH=r=>Math.max(H*.7,Math.min(H*1.35,W/sumW(r)));
+ function cutsFor(r,h){
+  const w=r.map(i=>P[i][4]),tw=sumW(r);
   // each cut: centre x and horizontal run per pixel of height
   const cuts=[[0,0]];let x=0;
   const keep=r.some(i=>KEEP.includes(file(P[i])));
@@ -118,6 +117,34 @@ function layout(){
   cuts.push([W,0]);
   // stop opposing angles from pinching a narrow photo to a sliver
   if(!keep)for(let n=0;n<4;n++)r.forEach((i,j)=>{const wide=w[j]/tw*W,d=(cuts[j+1][1]-cuts[j][1])*h/2,max=wide*.45;if(Math.abs(d)>max){const f=max/Math.abs(d);if(j)cuts[j][1]*=f;if(j<r.length-1)cuts[j+1][1]*=f}});
+  return cuts;
+ }
+ // remember each row's tilt and every cut angle before the truck is moved
+ const angle={},slopes=new Map();
+ rows.forEach((r,k)=>{
+  slopes.set(r,k==rows.length-1?0:clamp(r.reduce((a,i)=>a+P[i][6],0)/r.length+(k%2?-2:2),3.5));
+  cutsFor(r,rowH(r)).slice(1,-1).forEach((c,j)=>angle[r[j]+'-'+r[j+1]]=c[1]);
+ });
+ // if the truck straddles two rows, move the break to just before or just after it
+ const truck=i=>TRUCK.includes(file(P[i])),k=rows.findIndex(r=>r.some(truck));
+ const m=rows.reduce((m,r,j)=>r.some(truck)?j:m,-1);
+ if(m>k){
+  const A=rows[k],B=rows[m],all=rows.slice(k,m+1).flat(),from=all.findIndex(truck),to=from+all.filter(truck).length;
+  const miss=r=>r.length?Math.abs(Math.log(sumW(r)*H/W)):0;
+  const cut=miss(all.slice(0,from))+miss(all.slice(from))<miss(all.slice(0,to))+miss(all.slice(to))?from:to;
+  rows.slice(k+1,m).forEach(r=>r.length=0);
+  A.splice(0,A.length,...all.slice(0,cut));B.splice(0,B.length,...all.slice(cut));
+ }
+ let y=0,top=[0,0];
+ rows.filter(r=>r.length).forEach(r=>{
+  const w=r.map(i=>P[i][4]),tw=sumW(r);
+  // the truck row may run shorter than usual so that its photos aren't squeezed
+  const h=r.some(truck)?Math.min(rowH(r),W/tw):rowH(r);
+  const slope=slopes.get(r);
+  const dy=tan(slope)*W,bot=[y+h-dy/2,y+h+dy/2];
+  const at=(l,x)=>l[0]+(l[1]-l[0])*x/W;
+  const cuts=cutsFor(r,h);
+  cuts.slice(1,-1).forEach((c,j)=>c[1]=angle[r[j]+'-'+r[j+1]]??c[1]);
   const end=(c,l,g)=>{const mid=(at(top,c[0])+at(bot,c[0]))/2;let px=c[0]+g,py=at(l,px);px=c[0]+g-c[1]*(py-mid);return[px,at(l,px)]};
   r.forEach((i,j)=>{
    const L=cuts[j],R=cuts[j+1],gl=j?G/2:0,gr=j<r.length-1?-G/2:0;
