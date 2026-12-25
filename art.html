@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Art – Garrett Heaney</title>
 <meta name="description" content="Art by Garrett Heaney under the alias Auto Heaney: illustration and drawings.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#DA291C">
 <link rel="canonical" href="https://garrettheaney.github.io/art.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Garrett Heaney">
@@ -51,7 +51,7 @@ a{color:inherit;text-underline-offset:3px}
 
 /* line bullets */
 .bul{display:inline-grid;place-items:center;flex:none;width:1.9em;height:1.9em;border-radius:50%;font-weight:700;font-size:.8em;line-height:1;background:var(--c,var(--ink));color:var(--oc,#fff)}
-.bul.o{--c:var(--orange);--oc:#000}.bul.r{--c:var(--red)}.bul.b{--c:var(--blue)}.bul.g{--c:var(--green)}.bul.s{--c:var(--silver);--oc:#000}.bul.k{--c:var(--ink)}
+.bul.o{--c:var(--orange);--oc:#000}.bul.r{--c:var(--red)}.bul.b{--c:var(--blue)}.bul.g{--c:var(--green)}.bul.s{--c:#80276c;--oc:#fff}.bul.k{--c:var(--ink)}
 .bul.line{--c:var(--line);--oc:var(--on)}
 
 /* G logo: circle follows the hovered / current page color */
@@ -222,7 +222,35 @@ body.p-art main.route{max-width:var(--w);margin:0 auto;padding-left:var(--pad)}
 .btitle, #board.port .btitle{text-transform:none;font-size:clamp(1.8rem,5vw,4rem);line-height:.95;letter-spacing:-.045em}
 .btitle.long, #board.port .btitle.long{font-size:clamp(1.5rem,3.6vw,3rem)}
 .bcount{font-size:.95rem}
-</style></head>
+</style><style id="inverse">
+/* Inverse page: line color behind, white type */
+html{--bg:#DA291C;background:var(--bg)}
+body{--ink:#fff;--paper:var(--bg);--mute:rgba(255,255,255,.92);--rule:rgba(255,255,255,.4);--mist:rgba(0,0,0,.14);--line:#fff;--on:var(--bg);--tint:rgba(255,255,255,.12);background:var(--bg);color:#fff}
+.top{background:var(--bg);border-bottom-color:var(--rule)}
+.glogo .gc{fill:var(--hover,var(--bg));stroke:#fff;stroke-width:3}
+.nav a::before{box-shadow:0 0 0 2px #fff}
+::selection{background:#fff;color:var(--bg)}
+h1 .sq{background:#fff}
+.skip{color:var(--bg)}
+.ft{border-top:1px solid var(--rule)}
+.ft .bul.k{--c:#000}
+h2.sign{color:#fff}
+h2.sign .bul{--c:#fff;--oc:var(--bg)}
+.links a:hover,.vbtn:hover{background:#fff;border-color:#fff;color:var(--bg)}
+dialog,dialog#viewer,dialog#viewer::backdrop,dialog.sheet,dialog.sheet::backdrop{background:var(--bg);color:#fff}
+.vbtn{background:var(--bg)}
+
+.ahero .row .big,.ahero .row .big small,.ahero h1,.ahero .row p b{color:#fff}
+.ix-grid a,.ix-grid a:hover,.ix-grid a:focus-visible{background:var(--bg);color:#fff}
+.ix-grid .th,.ix-grid a:hover .th,.ix-grid a:focus-visible .th{background:#fff}
+.ix-grid .lb b,.ix-grid a:hover .lb b,.ix-grid a:focus-visible .lb b{color:#fff}
+.ix-grid a:hover,.ix-grid a:focus-visible{border-color:#fff;box-shadow:0 10px 26px -12px #000}
+#board,.btop{background:var(--bg)}
+.bbtn{background:var(--bg);color:#fff}
+.bbtn:hover,.bbtn:focus-visible{background:#fff;color:var(--bg)}
+.bnum{color:#fff}
+</style>
+</head>
 <body class="p-art">
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
@@ -233,7 +261,7 @@ body.p-art main.route{max-width:var(--w);margin:0 auto;padding-left:var(--pad)}
     <a href="art.html" data-k="red" style="--c:#DA291C" aria-current="page">Art</a>
     <a href="music.html" data-k="blue" style="--c:#003DA5">Music</a>
     <a href="practice.html" data-k="green" style="--c:#00843D">Practice</a>
-    <a href="boston.html" data-k="silver" style="--c:#7C878E">Boston</a>
+    <a href="boston.html" data-k="silver" style="--c:#80276c">Boston</a>
   </nav>
 </header>
 <main class="route" id="content">
@@ -486,7 +514,7 @@ body.p-art main.route{max-width:var(--w);margin:0 auto;padding-left:var(--pad)}
 <script>
 (function(){
 var html=document.documentElement;
-var COL={orange:'#ED8B00',red:'#DA291C',blue:'#003DA5',green:'#00843D',silver:'#7C878E',ink:'#14171a'};
+var COL={orange:'#ED8B00',red:'#DA291C',blue:'#003DA5',green:'#00843D',silver:'#80276c',ink:'#14171a'};
 function hover(el){html.style.setProperty('--hover',COL[el.dataset.k]||COL.ink)}
 function unhover(){html.style.removeProperty('--hover')}
 function key(e){return e.target.closest&&e.target.closest('[data-k]')}

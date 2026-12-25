@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Practice – Garrett Heaney</title>
 <meta name="description" content="Practice: a plain-spoken guide to Dōgen, the Four Noble Truths, the Eightfold Path, and Brad Warner, with the complete Shōbōgenzō to read online.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#00843D">
 <link rel="canonical" href="https://garrettheaney.github.io/practice.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Practice · Garrett Heaney">
@@ -44,7 +44,7 @@ a{color:inherit;text-underline-offset:3px}
 
 /* line bullets */
 .bul{display:inline-grid;place-items:center;flex:none;width:1.9em;height:1.9em;border-radius:50%;font-weight:700;font-size:.8em;line-height:1;background:var(--c,var(--ink));color:var(--oc,#fff)}
-.bul.o{--c:var(--orange);--oc:#000}.bul.r{--c:var(--red)}.bul.b{--c:var(--blue)}.bul.g{--c:var(--green)}.bul.s{--c:var(--silver);--oc:#000}.bul.k{--c:var(--ink)}
+.bul.o{--c:var(--orange);--oc:#000}.bul.r{--c:var(--red)}.bul.b{--c:var(--blue)}.bul.g{--c:var(--green)}.bul.s{--c:#80276c;--oc:#fff}.bul.k{--c:var(--ink)}
 .bul.line{--c:var(--line);--oc:var(--on)}
 
 /* G logo: circle follows the hovered / current page color */
@@ -541,6 +541,61 @@ dialog.sheet{border-top-width:.35rem}
 .szerr{margin:0 0 1rem;padding:.8rem 1rem;border:2px solid var(--red);border-radius:.25rem;font-weight:700}
 html.busy,html.busy *{cursor:progress!important}
 </style><noscript><style>dialog.sheet{display:block;position:static;width:auto;height:auto}.sbar,.gallery{display:none}</style></noscript>
+<style id="inverse">
+/* Inverse page: line color behind, white type */
+html{--bg:#00843D;background:var(--bg)}
+body{--ink:#fff;--paper:var(--bg);--mute:rgba(255,255,255,.92);--rule:rgba(255,255,255,.4);--mist:rgba(0,0,0,.14);--line:#fff;--on:var(--bg);--tint:rgba(255,255,255,.12);background:var(--bg);color:#fff}
+.top{background:var(--bg);border-bottom-color:var(--rule)}
+.glogo .gc{fill:var(--hover,var(--bg));stroke:#fff;stroke-width:3}
+.nav a::before{box-shadow:0 0 0 2px #fff}
+::selection{background:#fff;color:var(--bg)}
+h1 .sq{background:#fff}
+.skip{color:var(--bg)}
+.ft{border-top:1px solid var(--rule)}
+.ft .bul.k{--c:#000}
+h2.sign{color:#fff}
+h2.sign .bul{--c:#fff;--oc:var(--bg)}
+.links a:hover,.vbtn:hover{background:#fff;border-color:#fff;color:var(--bg)}
+dialog,dialog#viewer,dialog#viewer::backdrop,dialog.sheet,dialog.sheet::backdrop{background:var(--bg);color:#fff}
+.vbtn{background:var(--bg)}
+
+.p-practice .card,.p-practice .card:hover,.p-practice .card:focus-visible,.p-practice .cov,.p-practice .card:hover .cov,.p-practice .card:focus-visible .cov,.p-practice .box,.sz .resume a,.sz .stools .pill,.pill{background:var(--bg);color:#fff}
+.p-practice .card:hover,.p-practice .card:focus-visible{background:var(--tint)}
+.p-practice .card:hover .cn,.p-practice .card:focus-visible .cn,.p-practice .card:hover .cm,.p-practice .card:focus-visible .cm,.toc-head span:last-child{color:#fff}
+.p-practice .card:hover .ch,.p-practice .card:focus-visible .ch{text-decoration-color:#fff}
+.p-practice .card:hover .cov,.p-practice .card:focus-visible .cov{border-color:#fff}
+.p-practice .cov::after,.p-practice .card:hover .cov::after,.p-practice .card:focus-visible .cov::after{background:#fff;color:var(--bg)}
+.sbar{background:var(--bg)}
+.p-practice .box{border-left-color:#fff}
+.p-practice .box strong,.p-practice .id dt,.p-practice .id .yr,.p-practice ul.o>li>strong::before,.tile .num,.tile.on .num{color:#fff}
+.p-practice .id{border-top-color:#fff}
+.tile{background:var(--bg)}
+.tile:hover{background:var(--tint)}
+.tile.on,.tile.on:hover{background:#fff;color:var(--bg)}
+.tile.on .num{color:var(--bg)}
+ul.o ul li::before{background:var(--bg);border-color:#fff}
+.f .n{background:#fff;color:var(--bg)}
+.sz .toc a:hover .zn,.sz .toc a:focus-visible .zn,.sz .vn,.sz details.vol>summary:hover .vn,.sz details.vol[open]>summary .vn,.sz details.vol>summary:focus-visible .vn,.sz details.vol[open]>summary::after{color:#fff}
+.sz details.vol>summary:focus-visible{outline-color:#fff}
+.sz .resume a:hover,.sz .stools .pill:hover{background:#fff;color:var(--bg)}
+dialog.sheet{border-top-color:#fff}
+.sz .pct,.sz .pn,.sz .headnote .lab,.sz .fr{color:#fff}
+.sz .pn,.sz .fr{border-color:#fff;background:var(--bg)}
+.sz .headnote,.sz .verse{border-left-color:#fff}
+.sz .pn:hover,.sz .fr:hover,.sz .fr:focus-visible,.sz .nb,.sz .nb:hover,.sz .pager a:hover,.sz .pager a:focus-visible{background:#fff;color:var(--bg);border-color:#fff}
+dialog.sz h2.sign{background:none;color:#fff}
+dialog#szdrawer,#szdrawer .dh{background:var(--bg);color:#fff}
+dialog#szdrawer{border-left-color:#fff}
+#szdrawer .zn,#szdrawer .dbk{color:#fff}
+#szdrawer .dl a:hover,#szdrawer .dl a[aria-current]{border-left-color:#fff}
+.wheel .seg.g1{stroke:#8fb6ff}.wheel .seg.g2{stroke:#ffb347}.wheel .seg.g3{stroke:#fff}
+.wheel .seg.tr{stroke:#fff}
+.wheel .hub,.wheel .nd circle{fill:var(--bg)}
+.wheel .nd.g1.on circle,.wheel .nd.g1:hover circle,.wheel .nd.g2.on circle,.wheel .nd.g2:hover circle,.wheel .nd.g3.on circle,.wheel .nd.g3:hover circle{fill:#fff}
+.wheel .nd.on .n,.wheel .nd:hover .n,.wheel .nd.g2.on .n,.wheel .nd.g2:hover .n{fill:var(--bg)}
+.pp .tag .d,.pp .tag.g2 .d{background:#fff;color:var(--bg)}
+.legend li:nth-child(1) i{background:#8fb6ff!important}.legend li:nth-child(2) i{background:#ffb347!important}.legend li:nth-child(3) i{background:#fff!important}
+</style>
 </head>
 <body class="p-practice gal">
 <a class="skip" href="#content">Skip to content</a>
@@ -552,7 +607,7 @@ html.busy,html.busy *{cursor:progress!important}
     <a href="art.html" data-k="red" style="--c:#DA291C">Art</a>
     <a href="music.html" data-k="blue" style="--c:#003DA5">Music</a>
     <a href="practice.html" data-k="green" style="--c:#00843D" aria-current="page">Practice</a>
-    <a href="boston.html" data-k="silver" style="--c:#7C878E">Boston</a>
+    <a href="boston.html" data-k="silver" style="--c:#80276c">Boston</a>
   </nav>
 </header>
 <main class="route" id="content"><header class="hero stop-hero">
@@ -921,7 +976,7 @@ route();
 <script>
 (function(){
 var html=document.documentElement;
-var COL={orange:'#ED8B00',red:'#DA291C',blue:'#003DA5',green:'#00843D',silver:'#7C878E',ink:'#14171a'};
+var COL={orange:'#ED8B00',red:'#DA291C',blue:'#003DA5',green:'#00843D',silver:'#80276c',ink:'#14171a'};
 function hover(el){html.style.setProperty('--hover',COL[el.dataset.k]||COL.ink)}
 function unhover(){html.style.removeProperty('--hover')}
 function key(e){return e.target.closest&&e.target.closest('[data-k]')}
