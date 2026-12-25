@@ -61,6 +61,13 @@ dialog p{margin:0;text-align:center;font-size:.9rem}
 #x{width:52px!important;height:52px!important}
 dialog>img{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-drag:none;}
 </style>
+<style>dialog>div:first-child b{visibility:hidden}
+dialog div p{flex:1;max-width:34rem;margin:0 auto;text-align:center;line-height:1.3}
+.st{display:block;font-size:clamp(1.3rem,4vw,2rem);font-weight:800;letter-spacing:-.04em}
+.ds{display:block;font-size:.95rem;color:#444}
+.rt{display:flex;justify-content:space-between;align-items:center;max-width:15rem;height:14px;margin:8px auto 2px;background:linear-gradient(#000,#000) center/100% 3px no-repeat}
+.rt i{width:8px;height:8px;border-radius:50%;background:#000}.rt i.on{width:14px;height:14px}
+.no{font-size:.75rem;font-weight:700;letter-spacing:.14em;font-variant-numeric:tabular-nums}</style>
 </head><body><header class="top">
   <a class="tlogo" href="./" data-k="ink" aria-label="Home"><svg class="glogo" viewBox="0 0 40 40" aria-hidden="true"><circle class="gc" cx="20" cy="20" r="20" fill="#ED8B00"></circle><text class="gt" x="20" y="28.6" text-anchor="middle">G</text></svg></a>
   <p class="tag">Editor · Author · Designer · Prepress</p>
@@ -118,5 +125,11 @@ i.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;if(!e.isP
 i.addEventListener('pointercancel',()=>x=null);
 i.addEventListener('pointerup',e=>{if(x===null)return;const dx=e.clientX-x,dy=e.clientY-y;x=null;
 if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))d.querySelector(dx<0?'#nx':'#pv').click()});})();
+</script>
+<script>
+(()=>{const d=document.querySelector('dialog'),i=d.querySelector(':scope>img'),c=d.querySelector('p');
+new MutationObserver(()=>{const k=P.findIndex(x=>x[0]===i.getAttribute('src'));if(k<0)return;const x=P[k],el=(cl,t)=>{const e=document.createElement('span');e.className=cl;e.textContent=t||'';return e};
+const r=el('rt');r.setAttribute('aria-hidden','true');for(let n=0;n<8;n++){const o=document.createElement('i');if(n===x[2])o.className='on';r.append(o)}
+c.replaceChildren(el('st',x[3]),el('ds',x[1]),r,el('no',(k+1)+' / '+P.length))}).observe(i,{attributes:true,attributeFilter:['src']})})();
 </script>
 </body></html>
