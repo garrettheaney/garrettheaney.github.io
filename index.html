@@ -12,7 +12,23 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23ED8B00'/%3E%3Ctext x='20' y='28.6' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='800' font-size='25' fill='white'%3EG%3C/text%3E%3C/svg%3E">
 <noscript></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Garrett Heaney","jobTitle":"Editor, author and designer","email":"mailto:garrettheaney@gmail.com","telephone":"+1-802-557-7974","address":{"@type":"PostalAddress","addressRegion":"VT","addressCountry":"US"}}</script>
-<link rel="stylesheet" href="site.css?v=1">
+<link rel="stylesheet" href="site.css?v=2">
+<style>
+/* Home page only. Shared styles (colors, header, footer) are in site.css. */
+/* home */
+.wrap{max-width:var(--w);margin:0 auto;padding-inline:var(--pad)}
+.home{padding-block:clamp(3rem,11vw,9rem) clamp(3rem,9vw,7rem)}
+.dots{display:flex;flex-wrap:wrap;gap:1.1rem clamp(1.6rem,4.5vw,3.4rem);margin-top:clamp(2.2rem,6vw,4.5rem)}
+.dots a{display:inline-flex;align-items:center;gap:.7rem;font-weight:700;font-size:clamp(1.4rem,3.2vw,2.2rem);letter-spacing:-.035em;line-height:1;text-decoration:none}
+.dots a::before{content:"";flex:none;width:.85em;height:.85em;border-radius:50%;background:var(--c)}
+.dots a:hover::before,.dots a:focus-visible::before{transform:scale(1.35)}
+
+/* home page footer (short version) */
+.ft-min .ft-in{max-width:var(--w);margin:0 auto;padding:clamp(2.2rem,5vw,3.4rem) var(--pad) 2.2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.6rem 2.4rem}
+.ft-ask{display:inline-flex;align-items:center;border:2px solid #fff;border-radius:2rem;padding:.75rem 1.6rem;color:#fff;font-weight:700;font-size:1.1rem;letter-spacing:-.015em;line-height:1.2;text-decoration:none}
+.ft-ask:hover,.ft-ask:focus-visible{background:#fff;color:var(--ink)}
+@media(max-width:40rem){.ft-min .ft-in{flex-direction:column;align-items:flex-start}}
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -27,6 +43,7 @@
     <a href="art.html" data-k="red" style="--c:#DA291C">Art</a>
     <a href="music.html" data-k="blue" style="--c:#003DA5">Music</a>
     <a href="practice.html" data-k="green" style="--c:#00843D">Practice</a>
+    <a href="boston.html" data-k="silver" style="--c:#7C878E">Boston</a>
   </nav>
 </main>
 
@@ -42,7 +59,7 @@
 <script>
 (function(){
 var html=document.documentElement;
-var COL={orange:'#ED8B00',red:'#DA291C',blue:'#003DA5',green:'#00843D',ink:'#14171a'};
+var COL={orange:'#ED8B00',red:'#DA291C',blue:'#003DA5',green:'#00843D',silver:'#7C878E',ink:'#14171a'};
 function hover(el){html.style.setProperty('--hover',COL[el.dataset.k]||COL.ink)}
 function unhover(){html.style.removeProperty('--hover')}
 function key(e){return e.target.closest&&e.target.closest('[data-k]')}
