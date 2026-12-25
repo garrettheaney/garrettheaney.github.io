@@ -219,4 +219,26 @@ const gap=Math.max(0,i.clientHeight-i.clientWidth*i.naturalHeight/i.naturalWidth
 c.style.transform=matchMedia('(max-width:34rem)').matches?'translateY(-'+gap+'px)':''};
 i.addEventListener('load',fit);new ResizeObserver(fit).observe(i)})();
 </script>
+<style>
+.st button.go{width:44px;height:28px;background:none;color:var(--ink);font:800 1rem/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:normal;vertical-align:middle;padding:0}
+.jump{position:absolute;z-index:5;top:72px;left:12px;right:12px;max-width:24rem;max-height:calc(100% - 84px);overflow:auto;background:#fff;border:1px solid #d9dde0;border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:12px 12px 12px 18px}
+.jump[hidden]{display:none}.jump ol{margin:0 0 0 6px}.jump li a{display:block}.jump a[aria-current] b{text-decoration:underline 2px;text-underline-offset:4px}
+</style>
+<script>
+// full view: a dropdown beside the stop name that jumps to the first photo of any stop
+(()=>{const d=document.querySelector('dialog'),i=d.querySelector(':scope>img'),head=d.querySelector('b');
+const menu=document.createElement('nav');menu.className='jump';menu.hidden=true;menu.setAttribute('aria-label','Itinerary');
+menu.append(document.querySelector('main ol').cloneNode(true));d.append(menu);
+const arrow=document.createElement('button');arrow.className='go';arrow.setAttribute('aria-label','Jump to a stop');
+const toggle=open=>{menu.hidden=!open;arrow.textContent=open?'▴':'▾';arrow.setAttribute('aria-expanded',open)};toggle(false);
+arrow.onclick=()=>{toggle(menu.hidden);const k=P.findIndex(x=>x[0]===i.getAttribute('src'));
+ menu.querySelectorAll('a').forEach(a=>+a.dataset.s===P[k][2]?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+// the heading is rebuilt for every photo, so put the arrow back each time
+new MutationObserver(()=>{const t=head.querySelector('.st');if(t&&!t.contains(arrow))t.append(arrow)}).observe(head,{childList:true});
+menu.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();toggle(false);show(P.findIndex(x=>x[2]===+a.dataset.s))});
+new MutationObserver(()=>toggle(false)).observe(i,{attributes:true,attributeFilter:['src']});
+d.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==arrow)toggle(false)});
+d.addEventListener('cancel',e=>{if(!menu.hidden){e.preventDefault();toggle(false)}});
+d.addEventListener('close',()=>toggle(false))})();
+</script>
 </body></html>
