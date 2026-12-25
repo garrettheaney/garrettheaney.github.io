@@ -141,7 +141,7 @@ ul.o>li:hover{background:var(--tint)}
 ul.o strong{font-size:clamp(1.1rem,1.8vw,1.4rem);letter-spacing:-.02em;line-height:1.15}
 ul.o ul{list-style:none;margin:0;padding:0}
 ul.o ul li{padding:.15rem 0 .15rem 1.4rem;position:relative}
-ul.o ul li::before{content:"";position:absolute;left:0;top:.55em;width:.7rem;height:.7rem;border-radius:50%;background:#fff;border:.2rem solid var(--green);box-sizing:border-box}
+ul.o ul li::before{content:"";position:absolute;left:0;top:.55em;width:.7rem;height:.7rem;border-radius:50%;background:var(--green);box-sizing:border-box}
 ul.o a{font-weight:700}
 @media(max-width:46rem){ul.o>li{grid-template-columns:1fr}}
 details.f{border-top:1px solid var(--rule)}
@@ -227,8 +227,8 @@ body.p-art main.route{max-width:var(--w);margin:0 auto;padding-left:var(--pad)}
 html{--bg:#DA291C;background:var(--bg)}
 body{--ink:#fff;--paper:var(--bg);--mute:rgba(255,255,255,.92);--rule:rgba(255,255,255,.4);--mist:rgba(0,0,0,.14);--line:#fff;--on:var(--bg);--tint:rgba(255,255,255,.12);background:var(--bg);color:#fff}
 .top{background:var(--bg);border-bottom-color:var(--rule)}
-.glogo .gc{fill:var(--hover,var(--bg));stroke:#fff;stroke-width:3}
-.nav a::before{box-shadow:0 0 0 2px #fff}
+.glogo .gc{fill:var(--hover,var(--bg));stroke:none}
+.nav a::before{box-shadow:none}
 ::selection{background:#fff;color:var(--bg)}
 h1 .sq{background:#fff}
 .skip{color:var(--bg)}
@@ -253,18 +253,19 @@ dialog,dialog#viewer,dialog#viewer::backdrop,dialog.sheet,dialog.sheet::backdrop
 <style id="station-signs">
 /* station signs: black, squared, with a line-colored dot */
 html body .skip,html body .ft-ask,html body .abtn,html body .bbtn:not(.ic),html body .links a,html body .vbtn,html body .vlink,html body .pill,html body #fnpop button,html body .rpill,html body .sz .resume a,html body .back,html body .step button,html body dialog#v button,html body .eyebrow{background:#000!important;color:#fff!important;border:0!important;border-radius:3px!important;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 0 4px #000!important;font-weight:700}
-html body .skip::before,html body .ft-ask::before,html body .abtn::before,html body .bbtn:not(.ic)::before,html body .links a::before,html body .vbtn::before,html body .vlink::before,html body .pill::before,html body #fnpop button::before,html body .rpill::before,html body .sz .resume a::before,html body .back::before,html body .step button::before,html body dialog#v button::before,html body .eyebrow::before{content:"";display:inline-block;flex:none;width:.7em;height:.7em;margin-right:.55em;border-radius:50%;background:#DA291C;box-shadow:0 0 0 2px #fff}
+html body .skip::before,html body .ft-ask::before,html body .abtn::before,html body .bbtn:not(.ic)::before,html body .links a::before,html body .vbtn::before,html body .vlink::before,html body .pill::before,html body #fnpop button::before,html body .rpill::before,html body .sz .resume a::before,html body .back::before,html body .step button::before,html body dialog#v button::before,html body .eyebrow::before{content:"";display:inline-block;flex:none;width:.7em;height:.7em;margin-right:.55em;border-radius:50%;background:#DA291C}
 html body .skip:hover,html body .ft-ask:hover,html body .abtn:hover,html body .bbtn:not(.ic):hover,html body .links a:hover,html body .vbtn:hover,html body .vlink:hover,html body .pill:hover,html body #fnpop button:hover,html body .rpill:hover,html body .sz .resume a:hover,html body .back:hover,html body .step button:hover,html body dialog#v button:hover,html body .eyebrow:hover,html body .skip:focus-visible,html body .ft-ask:focus-visible,html body .abtn:focus-visible,html body .bbtn:not(.ic):focus-visible,html body .links a:focus-visible,html body .vbtn:focus-visible,html body .vlink:focus-visible,html body .pill:focus-visible,html body #fnpop button:focus-visible,html body .rpill:focus-visible,html body .sz .resume a:focus-visible,html body .back:focus-visible,html body .step button:focus-visible,html body dialog#v button:focus-visible,html body .eyebrow:focus-visible{background:#23282b!important}
 html body #szfsm::before,html body #szfsp::before{content:none}
 @media(max-width:52rem){html body #bclose::before{content:none}}
 .legend i{width:.8rem!important;height:.8rem!important;border-radius:50%!important}
 .track,.track i{border-radius:0!important}
 </style>
+<style>.top .glogo .gc{fill:#fff}.top .glogo .gt{fill:var(--bg)}.top .nav a[aria-current="page"]::before{background:#fff}</style>
 </head>
 <body class="p-art">
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
-  <a class="tlogo" href="./" data-k="ink" aria-label="Home"><svg class="glogo" viewBox="0 0 40 40" aria-hidden="true"><circle class="gc" cx="20" cy="20" r="18.5" fill="#ED8B00"/><text class="gt" x="20" y="28.6" text-anchor="middle">G</text></svg></a>
+  <a class="tlogo" href="./" data-k="ink" aria-label="Home"><svg class="glogo" viewBox="0 0 40 40" aria-hidden="true"><circle class="gc" cx="20" cy="20" r="20" fill="#ED8B00"/><text class="gt" x="20" y="28.6" text-anchor="middle">G</text></svg></a>
   <p class="tag">Editor &middot; Author &middot; Designer &middot; Prepress</p>
   <nav class="nav" aria-label="Primary">
     <a href="resume.html" data-k="orange" style="--c:#ED8B00">Resume</a>
@@ -290,7 +291,7 @@ html body #szfsm::before,html body #szfsp::before{content:none}
 <footer class="ft">
   <div class="ft-in">
     <div class="ft-brand">
-      <span class="tlogo"><svg class="glogo" viewBox="0 0 40 40" aria-hidden="true"><circle class="gc" cx="20" cy="20" r="18.5" fill="#ED8B00"/><text class="gt" x="20" y="28.6" text-anchor="middle">G</text></svg></span>
+      <span class="tlogo"><svg class="glogo" viewBox="0 0 40 40" aria-hidden="true"><circle class="gc" cx="20" cy="20" r="20" fill="#ED8B00"/><text class="gt" x="20" y="28.6" text-anchor="middle">G</text></svg></span>
       <strong>Garrett Heaney</strong>
       <p>Editor, author, designer and prepress specialist in Vermont.</p>
     </div>
