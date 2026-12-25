@@ -12,9 +12,87 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23ED8B00'/%3E%3Ctext x='20' y='28.6' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='800' font-size='25' fill='white'%3EG%3C/text%3E%3C/svg%3E">
 <noscript></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Garrett Heaney","jobTitle":"Editor, author and designer","email":"mailto:garrettheaney@gmail.com","telephone":"+1-802-557-7974","address":{"@type":"PostalAddress","addressRegion":"VT","addressCountry":"US"}}</script>
-<link rel="stylesheet" href="site.css?v=2">
 <style>
-/* Home page only. Shared styles (colors, header, footer) are in site.css. */
+/* Site styles, built into this page. To change the whole site, make the same edit in every page. */
+:root{
+  --red:#DA291C; --orange:#ED8B00; --blue:#003DA5; --green:#00843D; --silver:#7C878E;
+  --ink:#14171a; --paper:#fff; --mist:#f3f4f5; --rule:#d9dde0; --mute:#5b6469;
+  --line:var(--ink); --on:#fff; --tint:rgba(20,23,26,.07);
+  --sans:"Helvetica Neue",Helvetica,"Nimbus Sans","Liberation Sans",Arial,sans-serif;
+  --dots:"DotGothic16","Courier New",monospace;
+  --gutter:clamp(2.2rem,7vw,5rem); --hdr:4.3rem; --pad:clamp(1.1rem,4vw,2.5rem); --w:80rem; --r:1.6rem;
+}
+body.p-resume{--line:var(--orange);--on:#000;--tint:rgba(237,139,0,.11)}
+body.p-art{--line:var(--red);--on:#fff;--tint:rgba(218,41,28,.08)}
+body.p-music{--line:var(--blue);--on:#fff;--tint:rgba(0,61,165,.08)}
+body.p-practice{--line:var(--green);--on:#fff;--tint:rgba(0,132,61,.09)}
+*{box-sizing:border-box}
+html{background:var(--paper);scroll-padding-top:calc(var(--hdr) + 1.5rem)}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.55;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+::selection{background:var(--line);color:var(--on)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:.5rem;background:var(--ink);color:#fff;padding:.5rem 1rem;border-radius:2rem;z-index:2000}
+.skip:focus{left:.5rem}
+
+/* line bullets */
+.bul{display:inline-grid;place-items:center;flex:none;width:1.9em;height:1.9em;border-radius:50%;font-weight:700;font-size:.8em;line-height:1;background:var(--c,var(--ink));color:var(--oc,#fff)}
+.bul.o{--c:var(--orange);--oc:#000}.bul.r{--c:var(--red)}.bul.b{--c:var(--blue)}.bul.g{--c:var(--green)}.bul.s{--c:var(--silver);--oc:#000}.bul.k{--c:var(--ink)}
+.bul.line{--c:var(--line);--oc:var(--on)}
+
+/* G logo: circle follows the hovered / current page color */
+.tlogo{display:block;width:2.5rem;height:2.5rem;flex:none}
+.tlogo svg{width:100%;height:100%;display:block}
+.glogo .gc{fill:var(--hover,var(--line))}
+.glogo .gt{font:800 25px "Helvetica Neue",Helvetica,"Nimbus Sans","Liberation Sans",Arial,sans-serif;fill:#fff}
+
+/* header: G, tagline, four dots */
+.top{position:sticky;top:0;z-index:50;height:var(--hdr);display:flex;align-items:center;gap:.8rem;padding-inline:max(var(--pad),calc((100% - var(--w))/2 + var(--pad)));background:#fff;border-bottom:1px solid var(--rule)}
+.tag{margin:0 0 0 .2rem;padding-left:.9rem;border-left:1px solid var(--rule);font-weight:700;font-size:.9rem;line-height:1.2;letter-spacing:-.005em;white-space:nowrap}
+.nav{display:flex;gap:clamp(.9rem,2.4vw,1.9rem);margin-left:auto}
+.nav a{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:1rem;letter-spacing:-.025em;line-height:1;text-decoration:none;white-space:nowrap}
+.nav a::before{content:"";flex:none;width:.8em;height:.8em;border-radius:50%;background:var(--c)}
+.nav a:hover::before,.nav a:focus-visible::before{transform:scale(1.35)}
+.nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+@media(max-width:56rem){.top:has(.nav){flex-wrap:wrap;height:auto;padding-block:.65rem;row-gap:.55rem}.nav{flex-basis:100%;margin-left:0;justify-content:space-between}}
+@media(max-width:34rem){.tag{white-space:normal;font-size:.72rem;max-width:8rem;padding-left:.7rem}.top,.top:has(.nav){gap:.6rem}.nav a{font-size:.92rem;gap:.4rem}}
+
+/* footer */
+.ft{background:#0b0c0d;color:#dfe3e6}
+.ft-in{max-width:var(--w);margin:0 auto;padding:clamp(2.4rem,6vw,4.2rem) var(--pad) 2.2rem;display:grid;grid-template-columns:1.3fr 1fr 1.25fr;gap:clamp(1.8rem,4vw,3.5rem)}
+.ft-brand .tlogo{margin-bottom:1rem}
+.ft-brand strong{display:block;font-size:1.5rem;letter-spacing:-.03em;color:#fff}
+.ft-brand p{margin:.4rem 0 0;color:#9aa3a9;max-width:22rem}
+.ft h2{margin:0 0 1rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#7f8990}
+.fl{list-style:none;margin:0;padding:0;display:grid;gap:.2rem}
+.fl a{display:flex;align-items:center;gap:.75rem;padding:.4rem 0;color:#fff;font-weight:700;font-size:1.1rem;letter-spacing:-.015em;text-decoration:none}
+.fl a .bul{width:1.55rem;height:1.55rem;font-size:.72rem}
+.fl a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.ft a:focus-visible{outline-color:#ffb347}
+.sg{align-self:start;display:flex;flex-direction:column;background:#000;border-radius:.7rem;box-shadow:0 0 0 3px #23282b;overflow:hidden;font-family:var(--sans);color:#fff}
+.sg h2{margin:0;padding:.7rem 1.1rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9aa3a9}
+.sg a{--c:color-mix(in srgb,var(--blue) 70%,#fff);display:flex;align-items:center;gap:.9rem;padding:.8rem 1.1rem;border-top:2px solid #23282b;color:#fff;text-decoration:none;white-space:nowrap;font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
+.sg a.p{--c:color-mix(in srgb,var(--green) 55%,#fff)}
+.sg a::before{content:"";flex:none;width:.7rem;height:.7rem;border-radius:50%;background:var(--c)}
+.sg small{min-width:3.4rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9aa3a9}
+.sg span{overflow:hidden;text-overflow:ellipsis}
+.sg a:hover,.sg a:focus-visible{background:#1c1f22}
+.lg{max-width:var(--w);margin:0 auto;padding:1.1rem var(--pad) 1.8rem;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.6rem;font-size:.9rem;color:#8d979e}
+.lg a{color:#fff;font-weight:700;text-decoration-thickness:2px}
+
+/* responsive */
+@media(max-width:62rem){.ft-in{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media(max-width:40rem){.ft-in{grid-template-columns:1fr}}
+
+/* page title: same big type + square as the home page */
+main h1,main .ahero h1{margin:0;font-weight:700;font-size:clamp(3.6rem,14vw,12rem);line-height:.86;letter-spacing:-.06em;text-transform:none}
+main .hero h1{margin-bottom:clamp(1.1rem,2.6vw,2rem)}
+h1 .sq{display:inline-block;width:.18em;height:.18em;margin-left:.06em;background:var(--hover,var(--line));vertical-align:baseline}
+@media print{.top,.ft{display:none!important}}
+</style>
+<style>
+/* Home page only. Shared styles are in the block above. */
 /* home */
 .wrap{max-width:var(--w);margin:0 auto;padding-inline:var(--pad)}
 .home{padding-block:clamp(3rem,11vw,9rem) clamp(3rem,9vw,7rem)}
@@ -28,6 +106,8 @@
 .ft-ask{display:inline-flex;align-items:center;border:2px solid #fff;border-radius:2rem;padding:.75rem 1.6rem;color:#fff;font-weight:700;font-size:1.1rem;letter-spacing:-.015em;line-height:1.2;text-decoration:none}
 .ft-ask:hover,.ft-ask:focus-visible{background:#fff;color:var(--ink)}
 @media(max-width:40rem){.ft-min .ft-in{flex-direction:column;align-items:flex-start}}
+/* G rests in silver, and still takes the hover color */
+.tlogo .gc{fill:var(--hover,var(--silver))}
 </style>
 </head>
 <body>
