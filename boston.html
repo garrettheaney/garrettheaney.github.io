@@ -85,7 +85,28 @@ dialog.zoomed>p{transform:none!important}</style>
     <a href="practice.html" data-k="green" style="--c:#00843D">Practice</a>
     <a href="boston.html" aria-current="page" data-k="silver" style="--c:#80276c">Boston</a>
   </nav>
-</header><main><details><summary>Itinerary</summary><ol><li style="--c:#00843D"><a href="#" data-s="0"><b>Brighton</b><span>Green Line B · Shim Gum Do</span></a></li><li style="--c:#00843D"><a href="#" data-s="1"><b>Longwood and Fenway</b><span>Green Line D</span></a></li><li style="--c:#DA291C"><a href="#" data-s="2"><b>Downtown Crossing</b><span>Orange and Red Lines</span></a></li><li style="--c:#DA291C"><a href="#" data-s="3"><b>South Station</b><span>Red Line · Headhouse clock, South Station Tower</span></a></li><li style="--c:#7C878E"><a href="#" data-s="4"><b>Fort Point</b><span>Silver Line, Courthouse · Boston Tea Party Ships, Harborwalk</span></a></li><li style="--c:#7C878E"><a href="#" data-s="5"><b>Seaport and the ICA</b><span>Silver Line, Courthouse · Institute of Contemporary Art</span></a></li><li style="--c:#003DA5"><a href="#" data-s="6"><b>Rowes Wharf</b><span>Blue Line, Aquarium · Rowes Wharf Arch, International Place</span></a></li><li style="--c:#003DA5"><a href="#" data-s="7"><b>Faneuil Hall</b><span>Blue and Orange Lines, State · Quincy Market, Custom House Tower</span></a></li></ol></details><div id="m"></div></main>
+</header><main><details><summary>Itinerary</summary><ol><li style="--c:#00843D"><a href="#" data-s="0"><b>Brighton</b><span>Green Line B · Shim Gum Do</span></a></li><li style="--c:#00843D"><a href="#" data-s="1"><b>Longwood and Fenway</b><span>Green Line D</span></a></li><li style="--c:#DA291C"><a href="#" data-s="2"><b>Downtown Crossing</b><span>Orange and Red Lines</span></a></li><li style="--c:#DA291C"><a href="#" data-s="3"><b>South Station</b><span>Red Line · Headhouse clock, South Station Tower</span></a></li><li style="--c:#7C878E"><a href="#" data-s="4"><b>Fort Point</b><span>Silver Line, Courthouse · Boston Tea Party Ships, Harborwalk</span></a></li><li style="--c:#7C878E"><a href="#" data-s="5"><b>Seaport and the ICA</b><span>Silver Line, Courthouse · Institute of Contemporary Art</span></a></li><li style="--c:#003DA5"><a href="#" data-s="6"><b>Rowes Wharf</b><span>Blue Line, Aquarium · Rowes Wharf Arch, International Place</span></a></li><li style="--c:#003DA5"><a href="#" data-s="7"><b>Faneuil Hall</b><span>Blue and Orange Lines, State · Quincy Market, Custom House Tower</span></a></li></ol></details><style>
+#ride{margin:0 0 14px}
+#rs{position:relative;height:clamp(230px,36vw,420px);overflow:hidden;background:#000}
+#rs button{position:absolute;top:0;bottom:0;border:0;padding:0;background:#000;overflow:hidden;cursor:zoom-in;clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);animation:rin .42s cubic-bezier(.2,.8,.2,1) both}
+#rs button:nth-child(even){animation-name:rup}
+#rs img{width:100%;height:100%;object-fit:cover;display:block;animation:rz 1.9s linear both}
+#rs button::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,.65) .9px,transparent 1.4px) 0 0/6px 6px,radial-gradient(circle,rgba(0,0,0,.65) .9px,transparent 1.4px) 3px 3px/6px 6px}
+@keyframes rin{from{transform:translateY(-101%)}}
+@keyframes rup{from{transform:translateY(101%)}}
+@keyframes rz{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+#ride.off #rs *{animation-play-state:paused}
+#rl{position:relative;height:30px;margin:0 9px}
+#rl::before{content:'';position:absolute;left:0;right:0;top:13px;height:4px;background:#000}
+#rl i{position:absolute;top:15px;width:10px;height:10px;margin:-5px;border-radius:50%;background:#000}
+#rl b{position:absolute;top:15px;width:18px;height:18px;margin:-9px;border-radius:50%;background:#fff;border:4px solid #000;transition:left .5s ease-in-out}
+#rf{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#rn{font-weight:800;font-size:clamp(1.4rem,4vw,2.4rem);letter-spacing:-.04em;line-height:1.1}
+#rp{border:0;background:#f3f4f5;border-radius:3px;width:44px;height:44px;flex:none;cursor:pointer;font-weight:800}
+@media(prefers-reduced-motion:reduce){#rs *{animation:none!important}#rl b{transition:none}}
+</style>
+<section id="ride" aria-label="The ride: photos stop by stop"><div id="rs"></div><div id="rl"><b></b></div><div id="rf"><span id="rn"></span><button id="rp"></button></div></section>
+<div id="m"></div></main>
 <dialog aria-label="Photo viewer"><div><b></b><button id="x" aria-label="Close">✕</button></div><img alt=""><div><button id="pv" aria-label="Previous photo">←</button><p aria-live="polite"></p><button id="nx" aria-label="Next photo">→</button></div></dialog>
 <script>
 // [file, description, stop, stop name, width/height, lean°, tilt°] – angles measured from each photo
@@ -240,5 +261,38 @@ new MutationObserver(()=>toggle(false)).observe(i,{attributes:true,attributeFilt
 d.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==arrow)toggle(false)});
 d.addEventListener('cancel',e=>{if(!menu.hidden){e.preventDefault();toggle(false)}});
 d.addEventListener('close',()=>toggle(false))})();
+</script>
+<script>
+// the ride: a looping strip that runs through the stops
+(()=>{const R=document.querySelector('#ride'),S=R.querySelector('#rs'),L=R.querySelector('#rl'),car=L.querySelector('b'),btn=R.querySelector('#rp');
+// photo numbers (as counted in P, from 1) for each stop: swap freely
+const PICK=[[97,3,4,1,8],[10,9],[12,14,15,17,11],[19,20,22,21],[23,24,28,33,26],[46,35,50,40,57],[70,76,81,75,74],[82,89,87,85,90]];
+const HOLD=1600;
+const dots=PICK.map((_,k)=>{const e=document.createElement('i');e.style.left=k/7*100+'%';L.append(e);return e});
+let s=0,left=HOLD,then=0,timer=0,seen=true,user=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(){
+ const W=S.clientWidth,n=Math.min(PICK[s].length,W<600?2:W<950?4:5),skew=Math.min(36,W/14),w=(W+(n-1)*(skew-5))/n;
+ S.replaceChildren(...PICK[s].slice(0,n).map((num,j)=>{const i=num-1,b=document.createElement('button'),m=new Image();
+  b.setAttribute('aria-label',P[i][1]);m.alt='';m.src=P[i][0];b.append(m);
+  // outer edges stay square, inner edges lean
+  const a=j?0:skew,z=j<n-1?0:skew;
+  b.style.cssText='left:'+(j*(w-skew+5)-a)+'px;width:'+(w+a+z)+'px;--s:'+skew+'px;animation-delay:'+j*70+'ms';
+  b.onclick=()=>{show(i);d.showModal();sync()};return b}));
+ car.style.left=s/7*100+'%';R.querySelector('#rn').textContent=P[PICK[s][0]-1][3];
+ // fetch the next stop early
+ PICK[(s+1)%8].forEach(num=>new Image().src=P[num-1][0]);
+}
+function sync(){
+ const run=user&&seen&&!d.open&&!document.hidden;
+ R.classList.toggle('off',!run);btn.textContent=user?'❚❚':'▶';btn.setAttribute('aria-label',user?'Pause':'Play');
+ if(timer){clearTimeout(timer);timer=0;left=Math.max(0,left-(Date.now()-then))}
+ if(run){then=Date.now();timer=setTimeout(()=>{timer=0;left=HOLD;s=(s+1)%8;draw();sync()},left)}
+}
+btn.onclick=()=>{user=!user;sync()};
+dots.forEach((e,k)=>{e.style.cursor='pointer';e.onclick=()=>{s=k;left=HOLD;draw();sync()}});
+d.addEventListener('close',sync);document.addEventListener('visibilitychange',sync);
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;sync()}).observe(S);
+let last=0;new ResizeObserver(()=>{if(S.clientWidth!=last){last=S.clientWidth;draw()}}).observe(S);
+})();
 </script>
 </body></html>
