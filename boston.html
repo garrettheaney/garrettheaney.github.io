@@ -85,22 +85,7 @@ dialog.zoomed>p{transform:none!important}</style>
     <a href="practice.html" data-k="green" style="--c:#00843D">Practice</a>
     <a href="boston.html" aria-current="page" data-k="silver" style="--c:#80276c">Boston</a>
   </nav>
-</header><main><details><summary>Itinerary</summary><ol><li style="--c:#00843D"><a href="#" data-s="0"><b>Brighton</b><span>Green Line B · Shim Gum Do</span></a></li><li style="--c:#00843D"><a href="#" data-s="1"><b>Longwood and Fenway</b><span>Green Line D</span></a></li><li style="--c:#DA291C"><a href="#" data-s="2"><b>Downtown Crossing</b><span>Orange and Red Lines</span></a></li><li style="--c:#DA291C"><a href="#" data-s="3"><b>South Station</b><span>Red Line · Headhouse clock, South Station Tower</span></a></li><li style="--c:#7C878E"><a href="#" data-s="4"><b>Fort Point</b><span>Silver Line, Courthouse · Boston Tea Party Ships, Harborwalk</span></a></li><li style="--c:#7C878E"><a href="#" data-s="5"><b>Seaport and the ICA</b><span>Silver Line, Courthouse · Institute of Contemporary Art</span></a></li><li style="--c:#003DA5"><a href="#" data-s="6"><b>Rowes Wharf</b><span>Blue Line, Aquarium · Rowes Wharf Arch, International Place</span></a></li><li style="--c:#003DA5"><a href="#" data-s="7"><b>Faneuil Hall</b><span>Blue and Orange Lines, State · Quincy Market, Custom House Tower</span></a></li></ol></details><style>
-#ride{margin:0 0 14px}
-#rs{position:relative;height:clamp(260px,44vw,520px);overflow:hidden;background:#000;cursor:zoom-in;display:block;width:100%;border:0;padding:0}
-#rs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#rs::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,.65) .9px,transparent 1.4px) 0 0/6px 6px,radial-gradient(circle,rgba(0,0,0,.65) .9px,transparent 1.4px) 3px 3px/6px 6px}
-#rl{position:relative;height:30px;margin:0 9px}
-#rl::before{content:'';position:absolute;left:0;right:0;top:13px;height:4px;background:#000}
-#rl i{position:absolute;top:15px;width:10px;height:10px;margin:-5px;border-radius:50%;background:#000}
-#rl b{position:absolute;top:15px;width:18px;height:18px;margin:-9px;border-radius:50%;background:#fff;border:4px solid #000;transition:left .5s ease-in-out}
-#rf{display:flex;justify-content:space-between;align-items:center;gap:12px}
-#rn{font-weight:800;font-size:clamp(1.4rem,4vw,2.4rem);letter-spacing:-.04em;line-height:1.1}
-#rp{border:0;background:#f3f4f5;border-radius:3px;width:44px;height:44px;flex:none;cursor:pointer;font-weight:800}
-@media(prefers-reduced-motion:reduce){#rl b{transition:none}}
-</style>
-<section id="ride" aria-label="The ride: photos stop by stop"><button id="rs"></button><div id="rl"><b></b></div><div id="rf"><span id="rn"></span><button id="rp"></button></div></section>
-<div id="m"></div></main>
+</header><main><details><summary>Itinerary</summary><ol><li style="--c:#00843D"><a href="#" data-s="0"><b>Brighton</b><span>Green Line B · Shim Gum Do</span></a></li><li style="--c:#00843D"><a href="#" data-s="1"><b>Longwood and Fenway</b><span>Green Line D</span></a></li><li style="--c:#DA291C"><a href="#" data-s="2"><b>Downtown Crossing</b><span>Orange and Red Lines</span></a></li><li style="--c:#DA291C"><a href="#" data-s="3"><b>South Station</b><span>Red Line · Headhouse clock, South Station Tower</span></a></li><li style="--c:#7C878E"><a href="#" data-s="4"><b>Fort Point</b><span>Silver Line, Courthouse · Boston Tea Party Ships, Harborwalk</span></a></li><li style="--c:#7C878E"><a href="#" data-s="5"><b>Seaport and the ICA</b><span>Silver Line, Courthouse · Institute of Contemporary Art</span></a></li><li style="--c:#003DA5"><a href="#" data-s="6"><b>Rowes Wharf</b><span>Blue Line, Aquarium · Rowes Wharf Arch, International Place</span></a></li><li style="--c:#003DA5"><a href="#" data-s="7"><b>Faneuil Hall</b><span>Blue and Orange Lines, State · Quincy Market, Custom House Tower</span></a></li></ol></details><div id="m"></div></main>
 <dialog aria-label="Photo viewer"><div><b></b><button id="x" aria-label="Close">✕</button></div><img alt=""><div><button id="pv" aria-label="Previous photo">←</button><p aria-live="polite"></p><button id="nx" aria-label="Next photo">→</button></div></dialog>
 <script>
 // [file, description, stop, stop name, width/height, lean°, tilt°] – angles measured from each photo
@@ -256,40 +241,55 @@ d.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==arrow)tog
 d.addEventListener('cancel',e=>{if(!menu.hidden){e.preventDefault();toggle(false)}});
 d.addEventListener('close',()=>toggle(false))})();
 </script>
+<style>
+#tn{background:#000;padding:0;overflow:hidden;cursor:pointer}
+#tn[open]{display:block}
+#tn canvas{display:block;width:100%;height:100%}
+#fl{position:fixed;inset:0;z-index:20;background:#fff;pointer-events:none;opacity:0}
+</style>
+<dialog id="tn" aria-label="Riding into the photos. Tap to skip."><canvas></canvas></dialog>
 <script>
-// the ride: a looping strip that runs through the stops
-(()=>{const R=document.querySelector('#ride'),S=R.querySelector('#rs'),L=R.querySelector('#rl'),car=L.querySelector('b'),btn=R.querySelector('#rp');
-// each shot: photo number (as counted in P, from 1), then where the pan starts and ends (0 = top, 100 = bottom)
-const SHOTS=[[97,35,60],[3,65,40],[10,35,60],[12,20,70],[14,75,45],[19,20,60],[20,65,30],[23,30,60],[26,65,40],[46,40,60],[35,30,60],[70,25,65],[75,70,30],[82,20,55],[89,60,45],[87,25,55]];
-const HOLD=3200,stopOf=k=>P[SHOTS[k][0]-1][2];
-const dots=[...Array(8)].map((_,k)=>{const e=document.createElement('i');e.style.left=k/7*100+'%';L.append(e);return e});
-let s=0,left=HOLD,then=0,timer=0,seen=true,user=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-function draw(){
- const [num,from,to]=SHOTS[s],p=P[num-1],m=new Image();
- m.alt='';m.src=p[0];m.style.objectPosition='50% '+from+'%';S.append(m);
- // dissolve in, with one steady push in or pull out
- if(S.children.length>1)m.animate([{opacity:0},{opacity:1}],{duration:700});
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const z=s%2?[1.14,1.02]:[1.02,1.14];
-  m.animate([{transform:'scale('+z[0]+')',objectPosition:'50% '+from+'%'},{transform:'scale('+z[1]+')',objectPosition:'50% '+to+'%'}],{duration:HOLD+900,fill:'both',easing:'linear'});
+// the first photo opened on each visit arrives by train
+(()=>{const tn=document.querySelector('#tn'),cv=tn.querySelector('canvas'),x=cv.getContext('2d'),photo=d.querySelector(':scope>img');
+const RUN=2600; // length of the ride in ms
+const small=[];let next=0,ridden=false;
+// keep a small copy of every photo ready, a few at a time
+function load(){const k=next++;if(k>=P.length)return;const m=new Image();
+ m.onload=()=>{const f=Math.min(1,640/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=m.naturalWidth*f;c.height=m.naturalHeight*f;c.getContext('2d').drawImage(m,0,0,c.width,c.height);small[k]=c;load()};
+ m.onerror=load;m.src=P[k][0]}
+addEventListener('load',()=>{for(let n=0;n<4;n++)load()});
+const fl=document.createElement('div');fl.id='fl';d.append(fl);
+function arrive(i){
+ show(i);d.showModal();tn.close();
+ fl.animate([{opacity:1},{opacity:0}],{duration:650,easing:'ease-out'});
+ // drop into the seat: down, a small bounce, still
+ photo.animate([{transform:'translateY(-28px) scale(1.04)'},{transform:'translateY(10px) scale(1)',offset:.45},{transform:'translateY(-4px)',offset:.7},{transform:'translateY(1px)',offset:.87},{transform:'none'}],{duration:850,easing:'ease-out'});
+}
+function ride(i){
+ const list=small.filter(Boolean);
+ tn.showModal();
+ const q=Math.min(2,devicePixelRatio||1),W=cv.width=tn.clientWidth*q,H=cv.height=tn.clientHeight*q;
+ let t0,done=false,prev=-1;
+ const end=()=>{if(done)return;done=true;arrive(i)};
+ tn.onclick=end;tn.oncancel=e=>{e.preventDefault();end()};
+ function frame(t){
+  if(done)return;t0=t0||t;const u=Math.min(1,(t-t0)/RUN);
+  // pull away slowly, then keep gathering speed
+  const k=Math.floor((.25*u+.75*u*u)*(list.length-1));
+  if(k!==prev){prev=k;const c=list[k],f=Math.min(W/c.width,H/c.height),w=c.width*f,h=c.height*f;
+   // each frame leaves a trail, which reads as speed and softens the flicker
+   x.globalAlpha=.4;x.fillStyle='#000';x.fillRect(0,0,W,H);
+   x.globalAlpha=.65;x.drawImage(c,(W-w)/2+Math.sin(t/23)*3*q,(H-h)/2+Math.sin(t/31)*2*q,w,h)}
+  // light at the end of the tunnel
+  const g=Math.max(0,(u-.8)/.2);
+  if(g){const r=x.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.hypot(W,H)*g);r.addColorStop(0,'#fff');r.addColorStop(1,'rgba(255,255,255,0)');x.globalAlpha=g;x.fillStyle=r;x.fillRect(0,0,W,H)}
+  if(u<1)requestAnimationFrame(frame);else{x.globalAlpha=1;x.fillStyle='#fff';x.fillRect(0,0,W,H);end()}
  }
- while(S.children.length>2)S.firstChild.remove();
- S.setAttribute('aria-label',p[1]);
- car.style.left=p[2]/7*100+'%';R.querySelector('#rn').textContent=p[3];
- new Image().src=P[SHOTS[(s+1)%SHOTS.length][0]-1][0];
+ x.globalAlpha=1;x.clearRect(0,0,W,H);requestAnimationFrame(frame);
 }
-S.onclick=()=>{show(SHOTS[s][0]-1);d.showModal();sync()};
-function sync(){
- const run=user&&seen&&!d.open&&!document.hidden;
- S.getAnimations({subtree:true}).forEach(a=>{if(a.playState!='finished')run?a.play():a.pause()});btn.textContent=user?'❚❚':'▶';btn.setAttribute('aria-label',user?'Pause':'Play');
- if(timer){clearTimeout(timer);timer=0;left=Math.max(0,left-(Date.now()-then))}
- if(run){then=Date.now();timer=setTimeout(()=>{timer=0;left=HOLD;s=(s+1)%SHOTS.length;draw();sync()},left)}
-}
-btn.onclick=()=>{user=!user;sync()};
-dots.forEach((e,k)=>{e.style.cursor='pointer';e.onclick=()=>{s=SHOTS.findIndex((_,j)=>stopOf(j)==k);left=HOLD;draw();sync()}});
-d.addEventListener('close',sync);document.addEventListener('visibilitychange',sync);
-new IntersectionObserver(e=>{seen=e[0].isIntersecting;sync()}).observe(S);
-draw();sync();
+tiles.forEach((b,i)=>b.onclick=()=>{
+ if(ridden||matchMedia('(prefers-reduced-motion:reduce)').matches||small.filter(Boolean).length<12){show(i);d.showModal();return}
+ ridden=true;ride(i)});
 })();
 </script>
 </body></html>
