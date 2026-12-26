@@ -243,7 +243,7 @@ d.addEventListener('close',()=>toggle(false))})();
 </script>
 <style>
 #hop,#hoptop{display:block;margin:28px auto 0;border:0;border-radius:3px;background:#000;color:#fff;font:800 1.2rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;padding:18px 28px;cursor:pointer}
-#hop2{min-height:56px;border:0;border-radius:3px;background:#000;color:#fff;font:800 1rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:0 20px;width:auto!important;cursor:pointer}
+#hop2{width:44px!important;height:44px;min-height:0;flex:none;margin-right:auto;border:0;border-radius:50%!important;background:#000!important;color:#fff;font-size:.9rem;padding:0 0 0 3px;cursor:pointer}
 #hoptop{float:right;margin:0;padding:14px 20px;font-size:1.05rem}
 #hoptop::before{content:'▶';font-size:.8em;margin-right:.6em}
 #m{clear:both}
@@ -279,7 +279,7 @@ hop.onclick=()=>{show(0);play()};
 // and again at the top, where it's seen first
 const top1=hop.cloneNode(true);top1.id='hoptop';document.querySelector('main').prepend(top1);top1.onclick=hop.onclick;
 // the same button between the arrows in full view
-const hop2=hop.cloneNode(true);hop2.id='hop2';d.querySelector('#nx').before(hop2);hop2.onclick=play;
+const hop2=hop.cloneNode(true);hop2.id='hop2';d.querySelector('#pv').after(hop2);hop2.textContent='▶';hop2.setAttribute('aria-label','Hop on train');hop2.title='Hop on train';hop2.onclick=play;
 // changing photo cancels the ride
 const plain=show;show=i=>{stop();plain(i)};
 d.addEventListener('close',stop);
