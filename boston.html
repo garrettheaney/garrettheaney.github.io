@@ -261,9 +261,9 @@ addEventListener('load',()=>{for(let n=0;n<4;n++)load()});
 const fl=document.createElement('div');fl.id='fl';d.append(fl);
 function arrive(i){
  show(i);d.showModal();tn.close();
- fl.animate([{opacity:1},{opacity:1,offset:.22},{opacity:0}],{duration:1500,easing:'ease-in-out'});
+ fl.animate([{opacity:1},{opacity:0}],{duration:650,easing:'ease-out'});
  // drop into the seat: down, a small bounce, still
- photo.animate([{transform:'translateY(-28px) scale(1.04)'},{transform:'translateY(10px) scale(1)',offset:.45},{transform:'translateY(-4px)',offset:.7},{transform:'translateY(1px)',offset:.87},{transform:'none'}],{duration:1100,delay:350,easing:'ease-out',fill:'backwards'});
+ photo.animate([{transform:'translateY(-28px) scale(1.04)'},{transform:'translateY(10px) scale(1)',offset:.45},{transform:'translateY(-4px)',offset:.7},{transform:'translateY(1px)',offset:.87},{transform:'none'}],{duration:850,easing:'ease-out'});
 }
 function ride(i){
  const list=small.filter(Boolean);
@@ -280,11 +280,11 @@ function ride(i){
    // each frame leaves a trail, which reads as speed and softens the flicker
    x.globalAlpha=.4;x.fillStyle='#000';x.fillRect(0,0,W,H);
    x.globalAlpha=.65;x.drawImage(c,(W-w)/2+Math.sin(t/23)*3*q,(H-h)/2+Math.sin(t/31)*2*q,w,h)}
-  // light at the end of the tunnel: a hard white point that opens until it swallows the car
-  const g=Math.max(0,(u-.42)/.55);
-  if(g){const R=Math.hypot(W,H)/2,r=R*(.04+1.25*Math.pow(Math.min(1,g),2.8)),l=x.createRadialGradient(W/2,H/2,0,W/2,H/2,r*1.8);
-   l.addColorStop(0,'#fff');l.addColorStop(.5,'#fff');l.addColorStop(.68,'rgba(255,255,255,.55)');l.addColorStop(1,'rgba(255,255,255,0)');
-   x.globalAlpha=Math.min(1,g*4);x.fillStyle=l;x.fillRect(0,0,W,H)}
+  // the tunnel mouth: an arch of plain white light that comes toward you
+  const g=Math.max(0,(u-.42)/.57);
+  if(g){const a=Math.min(W,H)*.06,m=a+(Math.hypot(W,H)*.8-a)*Math.pow(Math.min(1,g),3),y=H/2-.2*m;
+   x.save();x.globalAlpha=Math.min(1,g*5);x.fillStyle=x.shadowColor='#fff';x.shadowBlur=24*q;
+   x.beginPath();x.moveTo(W/2-m,H/2+1.1*m);x.lineTo(W/2-m,y);x.arc(W/2,y,m,Math.PI,0);x.lineTo(W/2+m,H/2+1.1*m);x.closePath();x.fill();x.restore()}
   if(u<1)requestAnimationFrame(frame);else{x.globalAlpha=1;x.fillStyle='#fff';x.fillRect(0,0,W,H);end()}
  }
  x.globalAlpha=1;x.clearRect(0,0,W,H);requestAnimationFrame(frame);
