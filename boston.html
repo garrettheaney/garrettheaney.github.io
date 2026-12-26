@@ -243,7 +243,10 @@ d.addEventListener('close',()=>toggle(false))})();
 </script>
 <style>
 #hop,#hoptop{display:block;margin:28px auto 0;border:0;border-radius:3px;background:#000;color:#fff;font:800 1.2rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;padding:18px 28px;cursor:pointer}
-#hop2{width:44px!important;height:44px;min-height:0;flex:none;margin-right:auto;border:0;border-radius:50%!important;background:#000!important;color:#fff;font-size:.9rem;padding:0 0 0 3px;cursor:pointer}
+#hop2{position:absolute;z-index:4;width:64px!important;height:auto!important;padding:0;border:0;background:none!important;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translateY(-50%);cursor:pointer}
+#hop2 svg{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 3px #fff}
+#hop2 span{background:#000;color:#fff;border-radius:3px;padding:4px 3px;font:800 .75rem/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:center}
+.zoomed #hop2{display:none}
 #hoptop{float:right;margin:0;padding:14px 20px;font-size:1.05rem}
 #hoptop::before{content:'▶';font-size:.8em;margin-right:.6em}
 #m{clear:both}
@@ -279,7 +282,14 @@ hop.onclick=()=>{show(0);play()};
 // and again at the top, where it's seen first
 const top1=hop.cloneNode(true);top1.id='hoptop';document.querySelector('main').prepend(top1);top1.onclick=hop.onclick;
 // the same button between the arrows in full view
-const hop2=hop.cloneNode(true);hop2.id='hop2';d.querySelector('#pv').after(hop2);hop2.textContent='▶';hop2.setAttribute('aria-label','Hop on train');hop2.title='Hop on train';hop2.onclick=play;
+const hop2=hop.cloneNode(true);hop2.id='hop2';d.append(hop2);hop2.onclick=play;hop2.setAttribute('aria-label','Hop on train');
+hop2.innerHTML='<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28"/><rect x="17" y="12" width="22" height="27" rx="6" fill="#fff"/><rect x="21" y="17" width="14" height="9" rx="1"/><circle cx="23" cy="33" r="2.4"/><circle cx="33" cy="33" r="2.4"/><path d="M22 39l-5 7M34 39l5 7" stroke="#fff" stroke-width="3"/></svg><span>Hop on Train</span>';
+// sit beside the photo, halfway up; on narrow screens it rests on the photo's left edge
+const photo=d.querySelector(':scope>img'),place=()=>{if(!photo.naturalWidth)return;
+ const w=photo.clientWidth,h=photo.clientHeight,k=Math.min(w/photo.naturalWidth,h/photo.naturalHeight),cw=photo.naturalWidth*k,ch=photo.naturalHeight*k;
+ const low=getComputedStyle(photo).objectPosition.endsWith('100%');
+ hop2.style.left=Math.max(8,photo.offsetLeft+(w-cw)/2-76)+'px';hop2.style.top=photo.offsetTop+(low?h-ch:(h-ch)/2)+ch/2+'px'};
+photo.addEventListener('load',place);new ResizeObserver(place).observe(photo);
 // changing photo cancels the ride
 const plain=show;show=i=>{stop();plain(i)};
 d.addEventListener('close',stop);
