@@ -243,12 +243,13 @@ d.addEventListener('close',()=>toggle(false))})();
 </script>
 <style>
 #m button canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#m button.go::after{display:none}
 #fl{position:fixed;inset:0;z-index:20;background:#fff;pointer-events:none;opacity:0}
 </style>
 <script>
 // the first photo opened on each visit arrives by train
 (()=>{const photo=d.querySelector(':scope>img');
-const RUN=3600; // length of the ride in ms
+const RUN=1400; // length of the ride in ms
 const small=[];let next=0,ridden=false,stop=null;
 // keep a small copy of every photo ready, a few at a time
 function load(){const k=next++;if(k>=P.length)return;const m=new Image();
@@ -258,31 +259,23 @@ addEventListener('load',()=>{for(let n=0;n<4;n++)load()});
 const fl=document.createElement('div');fl.id='fl';d.append(fl);
 function arrive(i){
  show(i);d.showModal();
- d.animate([{opacity:0},{opacity:1}],{duration:280,easing:'ease-in'});
- fl.animate([{opacity:1},{opacity:0}],{duration:650,easing:'ease-out'});
- // drop into the seat: down, a small bounce, still
- photo.animate([{transform:'translateY(-28px) scale(1.04)'},{transform:'translateY(10px) scale(1)',offset:.45},{transform:'translateY(-4px)',offset:.7},{transform:'translateY(1px)',offset:.87},{transform:'none'}],{duration:850,easing:'ease-out'});
+ // one quick flash, then the photo
+ fl.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-out'});
 }
 function ride(i){
  const list=small.filter(Boolean),tile=tiles[i],cv=document.createElement('canvas'),x=cv.getContext('2d');
  // the ride plays inside the clicked tile, so the mosaic stays put around it
  const q=Math.min(2,devicePixelRatio||1),W=cv.width=tile.clientWidth*q,H=cv.height=tile.clientHeight*q;
- tile.append(cv);
- let t0,done=false,prev=-1;
- const end=()=>{if(done)return;done=true;stop=null;cv.remove();arrive(i)};
+ tile.append(cv);tile.classList.add('go');
+ let t0,done=false;
+ const end=()=>{if(done)return;done=true;stop=null;cv.remove();tile.classList.remove('go');arrive(i)};
  stop=end;
  function frame(t){
   if(done)return;t0=t0||t;const u=Math.min(1,(t-t0)/RUN);
-  // pull away, hit full speed, then brake into the station
-  const k=Math.floor((u*u*(3-2*u))*(list.length-1));
-  if(k!==prev){prev=k;const c=list[k],f=Math.max(W/c.width,H/c.height),w=c.width*f,h=c.height*f;
-   // each frame leaves a trail, which reads as speed and softens the flicker
-   x.globalAlpha=.4;x.fillStyle='#fff';x.fillRect(0,0,W,H);
-   x.globalAlpha=.65;x.drawImage(c,(W-w)/2+Math.sin(t/23)*3*q,(H-h)/2+Math.sin(t/31)*2*q,w,h)}
-  // white light floods in as the train pulls up
-  const g=Math.max(0,(u-.62)/.38);
-  if(g){x.globalAlpha=g*g;x.fillStyle='#fff';x.fillRect(0,0,W,H)}
-  if(u<1)requestAnimationFrame(frame);else{x.globalAlpha=1;x.fillStyle='#fff';x.fillRect(0,0,W,H);end()}
+  // straight cuts, full color, steady top speed
+  const c=list[Math.floor(u*(list.length-1))],f=Math.max(W/c.width,H/c.height);
+  x.drawImage(c,(W-c.width*f)/2,(H-c.height*f)/2,c.width*f,c.height*f);
+  if(u<1)requestAnimationFrame(frame);else end();
  }
  requestAnimationFrame(frame);
 }
