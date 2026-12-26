@@ -269,25 +269,20 @@ function ride(i){
  const list=small.filter(Boolean);
  tn.showModal();
  const q=Math.min(2,devicePixelRatio||1),W=cv.width=tn.clientWidth*q,H=cv.height=tn.clientHeight*q;
- let t0,done=false,prev=-1,since=0;
+ let t0,done=false,prev=-1;
  const end=()=>{if(done)return;done=true;arrive(i)};
  tn.onclick=end;tn.oncancel=e=>{e.preventDefault();end()};
  function frame(t){
   if(done)return;t0=t0||t;const u=Math.min(1,(t-t0)/RUN);
   // pull away, hit full speed, then brake into the station
   const k=Math.floor((u*u*(3-2*u))*(list.length-1));
-  // everything is seen through a train window; near the end the view rushes up to fill the screen
-  const g=Math.max(0,(u-.62)/.38),a=Math.min(W*.46,H*.55),b=a*.68,z=1+(Math.max(W/(2*a),H/(2*b))*1.4-1)*g*g*g;
-  const c=list[k],f=Math.max(2*a/c.width,2*b/c.height)*(1+g*g*(Math.max(W/(2*a),H/(2*b))-1)),w=c.width*f,h=c.height*f;
-  x.globalAlpha=1;x.fillStyle='#fff';x.fillRect(0,0,W,H);
-  x.save();x.beginPath();x.roundRect(W/2-a*z,H/2-b*z,2*a*z,2*b*z,.34*b*z);x.clip();
-  const dx=(W-w)/2+Math.sin(t/23)*3*q,dy=(H-h)/2+Math.sin(t/31)*2*q;
-  // the previous photo underneath softens each change
-  x.drawImage(c,dx,dy,w,h);
-  if(k&&t-since<60){const o=list[k-1],e=Math.max(w/o.width,h/o.height);x.globalAlpha=.4;x.drawImage(o,(W-o.width*e)/2,(H-o.height*e)/2,o.width*e,o.height*e)}
-  // light floods in
-  x.globalAlpha=g*g;x.fillStyle='#fff';x.fillRect(0,0,W,H);x.restore();
-  if(k!==prev){prev=k;since=t}
+  if(k!==prev){prev=k;const c=list[k],f=Math.min(W/c.width,H/c.height),w=c.width*f,h=c.height*f;
+   // each frame leaves a trail, which reads as speed and softens the flicker
+   x.globalAlpha=.4;x.fillStyle='#fff';x.fillRect(0,0,W,H);
+   x.globalAlpha=.65;x.drawImage(c,(W-w)/2+Math.sin(t/23)*3*q,(H-h)/2+Math.sin(t/31)*2*q,w,h)}
+  // white light floods in as the train pulls up
+  const g=Math.max(0,(u-.62)/.38);
+  if(g){x.globalAlpha=g*g;x.fillStyle='#fff';x.fillRect(0,0,W,H)}
   if(u<1)requestAnimationFrame(frame);else{x.globalAlpha=1;x.fillStyle='#fff';x.fillRect(0,0,W,H);end()}
  }
  x.globalAlpha=1;x.clearRect(0,0,W,H);requestAnimationFrame(frame);
