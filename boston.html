@@ -250,6 +250,21 @@ d.addEventListener('close',()=>toggle(false))})();
 #hoptop::before{content:'';display:inline-block;margin-right:.6em;border-left:.65em solid #fff;border-top:.4em solid transparent;border-bottom:.4em solid transparent}
 #hop,#hoptop,#hop2{-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
 #m{clear:both}
+/* phone on its side: the photo gets the full height and the controls move into the margins */
+@media (orientation:landscape) and (max-height:500px){
+ dialog[open]{display:block;padding:0}
+ dialog[open]>div{display:contents}
+ dialog[open]>img{position:absolute;left:68px;top:0;width:calc(100% - 136px);height:100%;object-position:center}
+ dialog[open] b{position:absolute;z-index:3;left:8px;top:8px;max-width:130px;font-size:.85rem;line-height:1.25;background:rgba(255,255,255,.85);border-radius:3px}
+ dialog[open] b .st,dialog[open] b .no{display:block;font-size:inherit}
+ dialog #x{position:absolute;z-index:3;right:8px;top:8px}
+ dialog #pv,dialog #nx{position:absolute;z-index:3;top:50%;margin-top:-28px}
+ dialog #pv{left:6px}
+ dialog #nx{right:6px}
+ dialog #hop2.inline{position:absolute!important;top:auto!important;bottom:8px!important;left:6px!important;z-index:3}
+ dialog[open]>p .ds{font-size:.75rem}
+ dialog[open]>p{position:absolute;z-index:2;right:8px;bottom:6px;width:auto!important;max-width:180px;transform:none!important;font-size:.75rem;background:rgba(255,255,255,.85);border-radius:3px;padding:2px 6px}
+}
 #ss{position:absolute;inset:0;width:100%;height:100%;background:#fff;z-index:10;cursor:pointer}
 </style>
 <script>
