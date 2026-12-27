@@ -92,38 +92,23 @@ const P=[["boston-photos/20261224_100541.jpg","Headhouse and clock, South Statio
 const $=q=>document.querySelector(q),M=$('#m'),d=$('dialog'),big=d.querySelector('img'),G=5;
 const tan=a=>Math.tan(a*Math.PI/180),clamp=(v,k)=>Math.max(-k,Math.min(k,v));
 const tiles=P.map((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',p[1]);b.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+p[0]+'">';b.onclick=()=>{show(i);d.showModal()};M.append(b);return b});
-// rows and big-photo blocks in ride order, every box cut to its photo's own shape
+// front page: one lead photo, then a cover for each stop, none of them cropped
 function layout(){
- const W=M.clientWidth,wide=W>=700,r=i=>P[i][4];
- // a box is [photo, left, top, width, height]
- const put=(i,x,y,w,h)=>{const t=tiles[i].style;t.left=x+'px';t.top=y+'px';t.width=w+'px';t.height=h+'px';t.clipPath='none'};
- // one large photo beside k columns of two, solved so the edges line up exactly
- function block(i,y,k,flip){
-  const S=[...Array(k)].map((_,j)=>1/r(i+1+2*j)+1/r(i+2+2*j)),inv=S.reduce((a,v)=>a+1/v,0);
-  const H=(W-k*G+G*inv)/(r(i)+inv),boxes=[[i,H*r(i),[i]]];
-  S.forEach((v,j)=>boxes.push([i+1+2*j,(H-G)/v,[i+1+2*j,i+2+2*j]]));
-  if(flip)boxes.reverse();
-  let x=0;
-  boxes.forEach(([first,w,list])=>{let top=y;list.forEach(n=>{const h=list.length>1?w/r(n):H;put(n,x,top,w,h);top+=h+G});x+=w+G});
-  return H;
+ const LEAD=5,COVERS=[2,4,24,62,65,83,87,90],W=M.clientWidth,n=W>=700?4:2,gap=10;
+ const put=(t,x,y,w,h)=>Object.assign(t.style,{display:'',left:x+'px',top:y+'px',width:w+'px',height:h+'px',clipPath:'none'});
+ tiles.forEach(t=>t.style.display='none');
+ M.querySelectorAll('.cap').forEach(e=>e.remove());
+ let y=W/P[LEAD][4];put(tiles[LEAD],0,0,W,y);y+=gap*2;
+ for(let k=0;k<8;k+=n){
+  const ids=COVERS.slice(k,k+n),h=(W-(n-1)*gap)/ids.reduce((a,i)=>a+P[i][4],0);let x=0;
+  ids.forEach(i=>{const w=h*P[i][4],c=document.createElement('div'),first=P.findIndex(p=>p[2]===P[i][2]);
+   put(tiles[i],x,y,w,h);
+   tiles[i].setAttribute('aria-label',P[i][3]);tiles[i].onclick=()=>{show(first);d.showModal()};
+   c.className='cap';c.textContent=P[i][3];c.style.cssText='position:absolute;left:'+x+'px;top:'+(y+h+6)+'px;width:'+w+'px;font-weight:800;font-size:.95rem;line-height:1.2';
+   M.append(c);x+=w+gap});
+  y+=h+52;
  }
- function row(i,y,n){
-  const ids=[...Array(n)].map((_,j)=>i+j),sum=ids.reduce((a,j)=>a+r(j),0),h=Math.min((W-(n-1)*G)/sum,wide?520:460);
-  let x=(W-h*sum-(n-1)*G)/2;
-  ids.forEach(j=>{put(j,x,y,h*r(j),h);x+=h*r(j)+G});return h;
- }
- const cycle=wide?[['b',2,0],['r',4],['b',2,1],['r',3]]:[['b',1,0],['r',3],['b',1,1],['r',2]];
- let i=0,y=0,c=0;
- while(i<P.length){
-  const left=P.length-i;let [type,n,flip]=cycle[c%cycle.length],take=type=='b'?1+2*n:n,h;
-  // on phones a sideways shot gets the whole width to itself
-  if(!wide&&r(i)>1.2){take=1;h=row(i,y,1)}
-  else{c++;
-   // never leave one photo stranded on the last line
-   if(left<=take+1){take=left;h=row(i,y,take)}else h=type=='b'?block(i,y,n,flip):row(i,y,n)}
-  i+=take;y+=h+G;
- }
- M.style.height=y-G+'px';
+ M.style.height=y-8+'px';
 }
 let n=0,last=0;
 new ResizeObserver(()=>{if(M.clientWidth!=last){last=M.clientWidth;layout()}}).observe(M);
@@ -258,6 +243,7 @@ function play(){
   frameId=requestAnimationFrame(frame);
  });
 }
+document.querySelectorAll('main ol a').forEach(l=>l.onclick=e=>{e.preventDefault();document.querySelector('details').open=false;show(P.findIndex(p=>p[2]===+l.dataset.s));d.showModal()});
 const hop=document.createElement('button');hop.id='hop';hop.type='button';hop.textContent='Hop on train';M.after(hop);
 hop.onclick=()=>{show(0);play()};
 // and again at the top, where it's seen first
