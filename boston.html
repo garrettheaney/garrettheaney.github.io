@@ -89,74 +89,28 @@ dialog.zoomed>p{transform:none!important}</style>
 <script>
 // [file, description, stop, stop name, width/height, lean°, tilt°] – angles measured from each photo
 const P=[["boston-photos/20261224_100541.jpg","Headhouse and clock, South Station Tower behind",0,"South Station",0.562,-8,10],["boston-photos/20261224_100705.jpg","Mural: a robed rider and a deep blue horse",0,"South Station",0.818,32,32],["boston-photos/20261224_123520.jpg","The headhouse again, in the rain",0,"South Station",0.741,-8,-8],["boston-photos/20261224_100733.jpg","Ribbed glass tower over a glass pavilion",0,"South Station",0.562,-8,8],["boston-photos/20261224_102817.jpg","Tea Party Museum ship",1,"Fort Point",0.828,-8,-8],["boston-photos/20261224_102501.jpg","Pigeons in a row, brick warehouses across",1,"Fort Point",1.778,-8,-8],["boston-photos/20261224_102432.jpg","Pigeon assembly",1,"Fort Point",1.778,-8,8],["boston-photos/20261224_101916.jpg","Yellow brick warehouses from the bridge",1,"Fort Point",1.333,10,8],["boston-photos/20261224_101746.jpg","“Endless Courage!” on a utility box",1,"Fort Point",1.001,8,-8],["boston-photos/20261224_104117.jpg","Brick and green glass at the water’s edge",1,"Fort Point",1.564,8,-8],["boston-photos/20261224_104020.jpg","Its layers of glass and brick",1,"Fort Point",1.0,-8,-8],["boston-photos/20261224_103701.jpg","New glass along the bridge",1,"Fort Point",1.778,-8,-8],["boston-photos/20261224_103419.jpg","Miniature pink facade by the Harborwalk sign",1,"Fort Point",0.562,8,-32],["boston-photos/20261224_103058.jpg","Faceted glass behind a twin lamp",1,"Fort Point",0.562,-24,8],["boston-photos/20261224_103016.jpg","The faceted glass in full",1,"Fort Point",1.778,30,8],["boston-photos/20261224_100923_046_saved.jpg","Entrance hung with snowflakes",1,"Fort Point",1.778,-8,8],["boston-photos/20261224_111211.jpg","ICA cantilever and harbor stairs",2,"Seaport and the ICA",1.333,8,-14],["boston-photos/20261224_111242.jpg","ICA from the street",2,"Seaport and the ICA",0.75,-8,-8],["boston-photos/20261224_111606.jpg","ICA lettering and reflection",2,"Seaport and the ICA",0.75,32,-8],["boston-photos/20261224_111353.jpg","Museum hours on the glass",2,"Seaport and the ICA",0.75,8,8],["boston-photos/20261224_111330.jpg","Welcome at the door",2,"Seaport and the ICA",0.75,10,-22],["boston-photos/20261224_111201.jpg","Harbor and ICA mirrored in glass",2,"Seaport and the ICA",1.333,-8,8],["boston-photos/20261224_111649.jpg","Colored panels in a glass wall",2,"Seaport and the ICA",1.333,8,-8],["boston-photos/20261224_111720.jpg","Angled glass beside stacked balconies",2,"Seaport and the ICA",1.333,-8,20],["boston-photos/20261224_110058.jpg","Shark jaws: the Drift Collective",2,"Seaport and the ICA",0.75,8,8],["boston-photos/20261224_110141.jpg","Truck side: two surfers",2,"Seaport and the ICA",1.333,-8,8],["boston-photos/20261224_110133.jpg","Truck from the corner",2,"Seaport and the ICA",1.333,-8,-16],["boston-photos/20261224_110036.jpg","The DRIFT shark",2,"Seaport and the ICA",0.75,-8,-10],["boston-photos/20261224_110744_002_saved.jpg","Balconies, with ICA stripes beyond",2,"Seaport and the ICA",1.333,-8,10],["boston-photos/20261224_105546.jpg","New blocks under a white sky",2,"Seaport and the ICA",1.351,-8,-32],["boston-photos/20261224_105346.jpg","GRAND spelled down a sign",2,"Seaport and the ICA",0.75,32,8],["boston-photos/20261224_105016.jpg","Big yellow letters: nowhere better than Boston",2,"Seaport and the ICA",1.0,8,12],["boston-photos/20261224_104838.jpg","The lettering continues",2,"Seaport and the ICA",1.778,-8,-8],["boston-photos/20261224_104812.jpg","“Come on in” garage mouth",2,"Seaport and the ICA",0.645,-28,8],["boston-photos/20261224_104751.jpg","The garage from across the street",2,"Seaport and the ICA",1.778,-8,-16],["boston-photos/20261224_104534.jpg","Towers past a Do Not Block sign",2,"Seaport and the ICA",1.778,-22,-8],["boston-photos/20261224_104250.jpg","Glass towers above a WeWork",2,"Seaport and the ICA",0.562,8,14],["boston-photos/20261224_112208.jpg","Curved and square towers",2,"Seaport and the ICA",1.333,8,-8],["boston-photos/20261224_112029.jpg","Rippled tower face",2,"Seaport and the ICA",0.75,-8,-10],["boston-photos/20261224_111912.jpg","Faceted towers and a lamp",2,"Seaport and the ICA",0.75,8,-8],["boston-photos/20261224_111848.jpg","Retail space available",2,"Seaport and the ICA",1.333,-10,8],["boston-photos/20261224_112018.jpg","Harbor cruiser at its berth",2,"Seaport and the ICA",1.333,-8,8],["boston-photos/20261224_111821.jpg","Boat and long pier building",2,"Seaport and the ICA",1.333,-8,-8],["boston-photos/20261224_111818.jpg","Two boats at the pier",2,"Seaport and the ICA",1.333,8,-8],["boston-photos/20261224_111113.jpg","Stacked balconies",2,"Seaport and the ICA",0.75,-8,-8],["boston-photos/20261224_111036.jpg","Balconies in zigzag",2,"Seaport and the ICA",0.75,-22,-28],["boston-photos/20261224_110923.jpg","Empty docks",2,"Seaport and the ICA",0.75,8,8],["boston-photos/20261224_110905.jpg","Wavy glass facade",2,"Seaport and the ICA",1.333,8,12],["boston-photos/20261224_110741.jpg","Terraces and wet plaza",2,"Seaport and the ICA",1.333,-8,8],["boston-photos/20261224_110610.jpg","Towers and ICA stripes",2,"Seaport and the ICA",1.333,-10,-8],["boston-photos/20261224_110224.jpg","Glass canyon",2,"Seaport and the ICA",0.562,8,8],["boston-photos/20261224_113913.jpg","The great arch to the harbor",3,"Rowes Wharf",0.562,8,-8],["boston-photos/20261224_113950.jpg","Tree and dome through the arch",3,"Rowes Wharf",0.562,10,-8],["boston-photos/20261224_114153.jpg","The arch from across the street",3,"Rowes Wharf",0.746,32,-32],["boston-photos/20261224_113745.jpg","Dandelion’s hanging sign",3,"Rowes Wharf",0.75,12,8],["boston-photos/20261224_113731.jpg","Dandelion storefront",3,"Rowes Wharf",0.75,-8,-8],["boston-photos/20261224_103432.jpg","Round towers of International Place, by Philip Johnson",3,"Rowes Wharf",0.562,-8,-8],["boston-photos/20261224_115007.jpg","Golden reindeer at International Place",3,"Rowes Wharf",1.597,-8,-8],["boston-photos/20261224_115005.jpg","The curved glass entrance",3,"Rowes Wharf",1.778,-8,-8],["boston-photos/20261224_114937.jpg","Reindeer, closer",3,"Rowes Wharf",1.307,-8,-8],["boston-photos/20261224_114447.jpg","Wendell Street sign and layered skyline",3,"Rowes Wharf",1.0,8,-8],["boston-photos/20261224_114603.jpg","Brick corner bakery",3,"Rowes Wharf",0.963,-8,-8],["boston-photos/20261224_115602.jpg","Ferris wheel on a rainy day",3,"Rowes Wharf",0.75,-8,8],["boston-photos/20261224_121827.jpg","Rotunda ceiling strung with lights",4,"Faneuil Hall",0.562,-26,32],["boston-photos/20261224_121043.jpg","North Market’s painted gable",4,"Faneuil Hall",0.641,-32,32],["boston-photos/20261224_120928.jpg","Mayor Kevin White in bronze",4,"Faneuil Hall",0.75,28,32],["boston-photos/20261224_120926.jpg","White, mid-stride among autumn leaves",4,"Faneuil Hall",0.562,-32,10],["boston-photos/20261224_120954.jpg","Tree, market and Faneuil Hall’s brick edge",4,"Faneuil Hall",0.999,8,-32],["boston-photos/20261224_121103.jpg","The market dome through lit branches",4,"Faneuil Hall",0.562,10,-30],["boston-photos/20261224_121230.jpg","Best of Boston banners and street clock",4,"Faneuil Hall",0.999,-8,24],["boston-photos/20261224_121340.jpg","Holiday stalls under glass",4,"Faneuil Hall",0.562,8,-18],["boston-photos/20261224_121845.jpg","Garlands on the rotunda balcony",4,"Faneuil Hall",1.778,-10,-32],["boston-photos/20261224_121236.jpg","Rain selfie",4,"Faneuil Hall",0.566,8,32],["boston-photos/20261224_120321.jpg","A very thorough hydrant sign",4,"Faneuil Hall",0.562,-8,16],["boston-photos/20261224_115655.jpg","Joia’s holiday bear and nutcracker",4,"Faneuil Hall",0.744,8,-8],["boston-photos/20261224_115636.jpg","Joia’s white deer",4,"Faneuil Hall",0.691,-8,8],["boston-photos/20261224_123018.jpg","Glass entry beside a red stone tower",4,"Faneuil Hall",0.562,-8,-8],["boston-photos/20261224_123112.jpg","Patchwork granite paving",4,"Faneuil Hall",0.562,10,-8],["boston-photos/20261224_094002.jpg","Wet brick paving in herringbone",5,"Downtown Crossing",0.846,-8,-10],["boston-photos/20261224_094948.jpg","Masonry towers stacked up a narrow street",5,"Downtown Crossing",0.562,8,8],["boston-photos/20261224_095046.jpg","Bronze crucifix, likely St. Anthony Shrine",5,"Downtown Crossing",0.481,-8,-8],["boston-photos/20261224_094335.jpg","Nutcracker guards at the stairs",5,"Downtown Crossing",0.551,-32,32],["boston-photos/20261224_094116.jpg","Old Navy’s glass box, likely Millennium Tower above",5,"Downtown Crossing",0.577,8,-8],["boston-photos/20261224_093821.jpg","Narrow street with a green facade",5,"Downtown Crossing",0.75,-8,8],["boston-photos/20261224_094759.jpg","Pigeon on brick",5,"Downtown Crossing",0.562,-8,-8],["boston-photos/20261224_100234.jpg","Dark tower flaring out above its base",5,"Downtown Crossing",0.562,8,-8],["boston-photos/20261224_091622.jpg","Longwood shelter through glass",6,"Longwood and Fenway",1.333,-32,-14],["boston-photos/20261224_091826.jpg","Fenway sign and system map",6,"Longwood and Fenway",1.333,-8,-8],["boston-photos/Screenshot_20261224-084337_Video_Editor.jpg","A chalk G and arrow",7,"Brighton",0.997,8,-8],["boston-photos/20261223_231814.jpg","Red walls and stained glass",7,"Brighton",0.75,-8,-8],["boston-photos/20261224_072136.jpg","Altar: seated golden figure before painted panels",7,"Brighton",0.75,8,8],["boston-photos/20261224_072116.jpg","The hall under dark trusses",7,"Brighton",0.75,8,-8],["boston-photos/20261224_072049.jpg","Year boards beneath pointed windows",7,"Brighton",1.333,-8,-14],["boston-photos/20261224_072034.jpg","The altar from across the floor",7,"Brighton",1.333,8,-8],["boston-photos/Screenshot_20261224-084434_Video_Editor.jpg","Zen Sword Karate sign and stone tower",7,"Brighton",1.022,12,-8],["boston-photos/20261224_082207.jpg","Granite setts, water beyond bare trees",7,"Brighton",0.75,32,32],["boston-photos/20261224_083227.jpg","Arrival under the red gate",7,"Brighton",0.908,8,8]];
-// file: [left-edge lean°, right-edge lean°, left strength, right strength] – measured from the lines in each photo
-const C={"Screenshot_20261224-084337_Video_Editor.jpg":[-5,1,0.1,0.2],"20261223_231814.jpg":[-5,2,2.6,3.0],"20261224_072136.jpg":[0,1,1.4,2.1],"20261224_072116.jpg":[26,-26,9,9],"20261224_072049.jpg":[0,26,9,9],"20261224_072034.jpg":[26,-26,9,9],"Screenshot_20261224-084434_Video_Editor.jpg":[9,-5,9,9],"20261224_082207.jpg":[1,0,0.1,0],"20261224_091622.jpg":[1,-34,0.5,1.1],"20261224_091826.jpg":[-6,-1,1.7,4.2],"20261224_094002.jpg":[-6,-1,0.2,2.3],"20261224_094948.jpg":[4,-5,1.3,1.3],"20261224_095046.jpg":[-1,-4,2.3,1.6],"20261224_094335.jpg":[0,-2,0,1.2],"20261224_094116.jpg":[11,-16,1.0,0.4],"20261224_093821.jpg":[8,-1,3.5,6.1],"20261224_094759.jpg":[-12,-8,0.1,0.2],"20261224_100234.jpg":[5,3,0.2,1.2],"20261224_100541.jpg":[6,-4,0.3,2.5],"20261224_100705.jpg":[4,-5,0.3,0.1],"20261224_123520.jpg":[0,-1,3.6,0.6],"20261224_100733.jpg":[0,-11,0.7,0.3],"20261224_102817.jpg":[0,-2,0,0.2],"20261224_102501.jpg":[-3,0,7.5,5.5],"20261224_102432.jpg":[-11,4,4.9,2.8],"20261224_101916.jpg":[0,-1,0.1,1.4],"20261224_101746.jpg":[-1,2,0.9,3.0],"20261224_104117.jpg":[2,-3,3.1,3.6],"20261224_104020.jpg":[1,-1,1.8,3.4],"20261224_103701.jpg":[0,-3,1.0,3.7],"20261224_103419.jpg":[-1,3,0.3,3.5],"20261224_103058.jpg":[28,-13,0.2,1.3],"20261224_103016.jpg":[26,-23,1.1,0.7],"20261224_100923_046_saved.jpg":[3,-4,1.4,2.2],"20261224_111211.jpg":[4,-1,0.6,1.4],"20261224_111242.jpg":[-30,-4,0.8,1.5],"20261224_111606.jpg":[0,-1,1.3,2.4],"20261224_111353.jpg":[-1,2,0.2,10.7],"20261224_111330.jpg":[4,-8,7.3,3.6],"20261224_111201.jpg":[-2,0,2.6,3.1],"20261224_111649.jpg":[11,-10,2.7,2.1],"20261224_111720.jpg":[8,-9,0.4,1.2],"20261224_110058.jpg":[0,1,1.7,3.3],"20261224_110141.jpg":[0,-1,2.8,1.4],"20261224_110133.jpg":[0,1,3.1,2.1],"20261224_110036.jpg":[1,-2,0.4,1.0],"20261224_110744_002_saved.jpg":[7,-8,1.3,1.0],"20261224_105546.jpg":[0,-2,3.0,9.0],"20261224_105346.jpg":[5,-2,0.1,5.9],"20261224_105016.jpg":[2,1,1.8,2.3],"20261224_104838.jpg":[-2,-9,6.8,4.5],"20261224_104812.jpg":[0,1,0.6,0.4],"20261224_104751.jpg":[-2,-8,4.0,3.0],"20261224_104534.jpg":[2,-18,1.8,1.3],"20261224_104250.jpg":[0,-3,0,0.5],"20261224_112208.jpg":[4,-3,1.6,0.7],"20261224_112029.jpg":[5,-7,0.5,1.6],"20261224_111912.jpg":[7,-13,0.6,1.5],"20261224_111848.jpg":[0,-5,2.3,1.8],"20261224_112018.jpg":[2,-1,1.1,0.4],"20261224_111821.jpg":[1,-3,0.6,1.1],"20261224_111818.jpg":[3,0,0.6,0],"20261224_111113.jpg":[8,-5,2.3,3.0],"20261224_111036.jpg":[12,-2,0.8,0.8],"20261224_110923.jpg":[0,0,0,0.1],"20261224_110905.jpg":[4,-7,6.4,0.1],"20261224_110741.jpg":[4,-4,1.3,1.2],"20261224_110610.jpg":[1,-5,0.2,1.5],"20261224_110224.jpg":[6,-5,1.4,0.5],"20261224_113913.jpg":[4,-5,0.4,0.5],"20261224_113950.jpg":[6,-4,0.3,0.7],"20261224_114153.jpg":[4,-3,0.1,0.5],"20261224_113745.jpg":[5,-1,0.9,14.7],"20261224_113731.jpg":[2,-4,2.2,2.5],"20261224_103432.jpg":[5,-7,0.7,0.7],"20261224_115007.jpg":[1,-3,12.0,13.5],"20261224_115005.jpg":[2,-4,10.3,8.6],"20261224_114937.jpg":[1,-3,7.4,7.9],"20261224_114447.jpg":[4,-1,5.4,3.4],"20261224_114603.jpg":[1,-1,4.2,3.0],"20261224_115602.jpg":[0,0,0.3,0],"20261224_121827.jpg":[26,-26,9,9],"20261224_121043.jpg":[0,-5,0,0.4],"20261224_120928.jpg":[12,2,9,9],"20261224_120926.jpg":[1,-29,0.3,0.2],"20261224_120954.jpg":[1,0,1.5,1.5],"20261224_121103.jpg":[0,-1,0,0.2],"20261224_121230.jpg":[0,1,2.4,6.2],"20261224_121340.jpg":[-9,4,0.2,0.9],"20261224_121845.jpg":[13,-13,2.2,3.5],"20261224_121236.jpg":[2,4,0.4,0.2],"20261224_120321.jpg":[-4,3,0.6,0.6],"20261224_115655.jpg":[1,4,0.5,2.5],"20261224_115636.jpg":[-1,-2,1.3,0.4],"20261224_123018.jpg":[-2,-4,1.0,1.3],"20261224_123112.jpg":[2,-9,1.0,0.4],"20261224_083227.jpg":[2,-1,3.1,1.9]};
-// rows holding these keep their original cuts
-const KEEP=['20261224_112018.jpg','20261224_111821.jpg','20261224_111818.jpg'];
-const file=p=>p[0].split('/')[1];
-// the shark truck: these always share one row
-const TRUCK=['20261224_110058.jpg','20261224_110141.jpg','20261224_110133.jpg','20261224_110036.jpg'];
-function lean(a,b){
- const x=C[file(a)],y=C[file(b)],l=x[1],r=y[0],wl=x[3]*(Math.abs(l)+2),wr=y[2]*(Math.abs(r)+2);
- if(l*r>=0||Math.abs(l-r)<8)return(l*wl+r*wr)/(wl+wr||1);
- return wl>wr?l:r;
-}
 const $=q=>document.querySelector(q),M=$('#m'),d=$('dialog'),big=d.querySelector('img'),G=5;
 const tan=a=>Math.tan(a*Math.PI/180),clamp=(v,k)=>Math.max(-k,Math.min(k,v));
 const tiles=P.map((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',p[1]);b.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+p[0]+'">';b.onclick=()=>{show(i);d.showModal()};M.append(b);return b});
+// blocks of rectangles, in ride order. s = columns, then each photo's [column, row, width, height] in units
 function layout(){
- const W=M.clientWidth,H=W<600?170:290,rows=[];let r=[],sum=0;
- P.forEach((p,i)=>{r.push(i);sum+=p[4];if(sum*H>=W){rows.push(r);r=[];sum=0}});
- if(r.length)r.length<3&&rows.length?rows[rows.length-1].push(...r):rows.push(r);
- const sumW=r=>r.reduce((a,i)=>a+P[i][4],0),rowH=r=>Math.max(H*.7,Math.min(H*1.35,W/sumW(r)));
- function cutsFor(r,h){
-  const w=r.map(i=>P[i][4]),tw=sumW(r);
-  // each cut: centre x and horizontal run per pixel of height
-  const cuts=[[0,0]];let x=0;
-  const keep=r.some(i=>KEEP.includes(file(P[i])));
-  r.forEach((i,j)=>{x+=w[j]/tw*W;if(j<r.length-1){const a=P[i][5],c=P[r[j+1]][5];cuts.push([x,tan(keep?clamp(Math.abs(a)>Math.abs(c)?a:c,24):clamp(lean(P[i],P[r[j+1]]),28))])}});
-  cuts.push([W,0]);
-  // stop opposing angles from pinching a narrow photo to a sliver
-  if(!keep)for(let n=0;n<4;n++)r.forEach((i,j)=>{const wide=w[j]/tw*W,d=(cuts[j+1][1]-cuts[j][1])*h/2,max=wide*.45;if(Math.abs(d)>max){const f=max/Math.abs(d);if(j)cuts[j][1]*=f;if(j<r.length-1)cuts[j+1][1]*=f}});
-  return cuts;
+ const W=M.clientWidth,wide=W>=700;
+ // unit height is a share of the full width
+ const big=wide?{s:4,h:.25,c:[[0,0,2,2],[2,0,1,1],[3,0,1,1],[2,1,1,1],[3,1,1,1]]}:{s:3,h:.44,c:[[0,0,2,2],[2,0,1,1],[2,1,1,1]]};
+ const flip={...big,c:big.c.map(([x,y,w,h])=>[big.s-x-w,y,w,h])};
+ const row=(n,h)=>({s:n,h,c:[...Array(n)].map((_,x)=>[x,0,1,1])});
+ const cycle=wide?[big,row(4,.32),flip,row(3,.3)]:[big,row(3,.44),flip,row(2,.62)];
+ let i=0,y=0,k=0;
+ while(i<P.length){
+  const left=P.length-i;let b=cycle[k%cycle.length];
+  // on phones a sideways shot gets the whole width to itself
+  if(!wide&&P[i][4]>1.2)b={s:1,h:1/P[i][4],c:[[0,0,1,1]]};
+  else{k++;if(left<b.c.length)b=row(left,left>2?(wide?.3:.44):left>1?.6:.7)}
+  const u=(W+G)/b.s,v=Math.round(b.h*W);
+  b.c.forEach(([x,cy,w,h])=>{const t=tiles[i++].style;t.left=x*u+'px';t.top=y+cy*(v+G)+'px';t.width=w*u-G+'px';t.height=h*(v+G)-G+'px';t.clipPath='none'});
+  y+=Math.max(...b.c.map(c=>c[1]+c[3]))*(v+G);
  }
- // remember each row's tilt and every cut angle before the truck is moved
- const angle={},slopes=new Map();
- rows.forEach((r,k)=>{
-  slopes.set(r,k==rows.length-1?0:clamp(r.reduce((a,i)=>a+P[i][6],0)/r.length+(k%2?-2:2),3.5));
-  cutsFor(r,rowH(r)).slice(1,-1).forEach((c,j)=>angle[r[j]+'-'+r[j+1]]=c[1]);
- });
- // if the truck straddles two rows, move the break to just before or just after it
- const truck=i=>TRUCK.includes(file(P[i])),k=rows.findIndex(r=>r.some(truck));
- const m=rows.reduce((m,r,j)=>r.some(truck)?j:m,-1);
- if(m>k){
-  const A=rows[k],B=rows[m],all=rows.slice(k,m+1).flat(),from=all.findIndex(truck),to=from+all.filter(truck).length;
-  const miss=r=>r.length?Math.abs(Math.log(sumW(r)*H/W)):0;
-  const cut=miss(all.slice(0,from))+miss(all.slice(from))<miss(all.slice(0,to))+miss(all.slice(to))?from:to;
-  rows.slice(k+1,m).forEach(r=>r.length=0);
-  A.splice(0,A.length,...all.slice(0,cut));B.splice(0,B.length,...all.slice(cut));
- }
- let y=0,top=[0,0];
- rows.filter(r=>r.length).forEach(r=>{
-  const w=r.map(i=>P[i][4]),tw=sumW(r);
-  // the truck row may run shorter than usual so that its photos aren't squeezed
-  const h=r.some(truck)?Math.min(rowH(r),W/tw):rowH(r);
-  const slope=slopes.get(r);
-  const dy=tan(slope)*W,bot=[y+h-dy/2,y+h+dy/2];
-  const at=(l,x)=>l[0]+(l[1]-l[0])*x/W;
-  const cuts=cutsFor(r,h);
-  cuts.slice(1,-1).forEach((c,j)=>c[1]=angle[r[j]+'-'+r[j+1]]??c[1]);
-  const end=(c,l,g)=>{const mid=(at(top,c[0])+at(bot,c[0]))/2;let px=c[0]+g,py=at(l,px);px=c[0]+g-c[1]*(py-mid);return[px,at(l,px)]};
-  r.forEach((i,j)=>{
-   const L=cuts[j],R=cuts[j+1],gl=j?G/2:0,gr=j<r.length-1?-G/2:0;
-   const q=[end(L,top,gl),end(R,top,gr),end(R,bot,gr),end(L,bot,gl)];
-   const xs=q.map(v=>v[0]),ys=q.map(v=>v[1]),x0=Math.min(...xs),y0=Math.min(...ys),s=tiles[i].style;
-   s.left=x0+'px';s.top=y0+'px';s.width=Math.max(...xs)-x0+'px';s.height=Math.max(...ys)-y0+'px';
-   s.clipPath='polygon('+q.map(v=>(v[0]-x0)+'px '+(v[1]-y0)+'px').join()+')';
-  });
-  y+=h+G;top=[bot[0]+G,bot[1]+G];
- });
- M.style.height=y+'px';
+ M.style.height=y-G+'px';
 }
 let n=0,last=0;
 new ResizeObserver(()=>{if(M.clientWidth!=last){last=M.clientWidth;layout()}}).observe(M);
@@ -241,14 +195,11 @@ d.addEventListener('cancel',e=>{if(!menu.hidden){e.preventDefault();toggle(false
 d.addEventListener('close',()=>toggle(false))})();
 </script>
 <style>
-#hop,#hoptop{display:block;margin:28px auto 0;border:0;border-radius:3px;background:#000;color:#fff;font:800 1.2rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;padding:18px 28px;cursor:pointer}
-#hop2{position:fixed!important;top:50%!important;bottom:auto!important;z-index:4;width:68px!important;height:68px!important;padding:0;border:0;border-radius:50%!important;background:#000!important;color:#fff;box-shadow:0 0 0 3px #fff;font:800 .8rem/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:center;transform:translateY(-50%);cursor:pointer}
-#hop2.inline{position:static!important;transform:none;width:56px!important;height:56px!important;flex:none;box-shadow:none;font-size:.68rem}
-.zoomed #hop2{display:none}
-#hoptop{float:right;margin:0;padding:14px 20px;font-size:1.05rem}
-#hoptop::before{content:'';display:inline-block;margin-right:.6em;border-left:.65em solid #fff;border-top:.4em solid transparent;border-bottom:.4em solid transparent}
-#hop,#hoptop,#hop2{-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+#hop,#hoptop,#hop2{display:block;width:60px!important;height:60px!important;flex:none;padding:0;border:0;border-radius:50%!important;background:#f3f4f5!important;color:#000!important;font:800 .72rem/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif!important;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+#hop{margin:24px auto 0}
+#hoptop{float:right;margin:0 0 8px}
 #m{clear:both}
+.zoomed #hop2{display:none}
 /* phone on its side: the photo gets the full height and the controls move into the margins */
 @media (orientation:landscape) and (max-height:500px){
  dialog[open]{display:block;padding:0}
@@ -260,7 +211,7 @@ d.addEventListener('close',()=>toggle(false))})();
  dialog #pv,dialog #nx{position:absolute;z-index:3;top:50%;margin-top:-28px}
  dialog #pv{left:6px}
  dialog #nx{right:6px}
- dialog #hop2.inline{position:absolute!important;top:auto!important;bottom:8px!important;left:6px!important;z-index:3}
+ dialog #hop2{position:absolute!important;top:auto!important;bottom:8px!important;left:6px!important;z-index:3}
  dialog[open]>p .ds{font-size:.75rem}
  dialog[open]>p{position:absolute;z-index:2;right:8px;bottom:6px;width:auto!important;max-width:180px;transform:none!important;font-size:.75rem;background:rgba(255,255,255,.85);border-radius:3px;padding:2px 6px}
 }
@@ -296,19 +247,8 @@ hop.onclick=()=>{show(0);play()};
 // and again at the top, where it's seen first
 const top1=hop.cloneNode(true);top1.id='hoptop';document.querySelector('main').prepend(top1);top1.onclick=hop.onclick;
 // the same button between the arrows in full view
-const hop2=hop.cloneNode(true);hop2.id='hop2';d.append(hop2);hop2.onclick=play;hop2.setAttribute('aria-label','Hop on train');
+const hop2=hop.cloneNode(true);hop2.id='hop2';d.querySelector('#pv').after(hop2);hop2.onclick=play;hop2.setAttribute('aria-label','Hop on train');
 hop2.textContent='Hop on Train';
-// sit beside the photo, halfway up; on narrow screens it rests on the photo's left edge
-const photo=d.querySelector(':scope>img'),place=()=>{if(!photo.naturalWidth)return;
- const w=photo.clientWidth,h=photo.clientHeight,k=Math.min(w/photo.naturalWidth,h/photo.naturalHeight),cw=photo.naturalWidth*k,ch=photo.naturalHeight*k;
- hop2.style.left=Math.max(8,photo.offsetLeft+(w-cw)/2-80)+'px'};
-photo.addEventListener('load',place);
-// on phones it sits between the arrows and takes their grey; on wide screens it stays beside the photo
-const phone=matchMedia('(max-width:700px),(max-height:500px)'),pv=d.querySelector('#pv'),dock=()=>{
- const on=phone.matches,a=getComputedStyle(pv);
- on?pv.after(hop2):d.append(hop2);hop2.classList.toggle('inline',on);
- hop2.style.setProperty('background',on?a.backgroundColor:'#000','important');hop2.style.color=on?a.color:'#fff';place()};
-phone.addEventListener('change',dock);dock();new ResizeObserver(place).observe(photo);
 // changing photo cancels the ride
 const plain=show;show=i=>{stop();plain(i)};
 d.addEventListener('close',stop);
