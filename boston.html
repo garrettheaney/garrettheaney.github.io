@@ -94,7 +94,7 @@ const tan=a=>Math.tan(a*Math.PI/180),clamp=(v,k)=>Math.max(-k,Math.min(k,v));
 const tiles=P.map((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',p[1]);b.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+p[0]+'">';b.onclick=()=>{show(i);d.showModal()};M.append(b);return b});
 // front page: one lead photo, then a cover for each stop, none of them cropped
 function layout(){
- const LEAD=5,COVERS=[2,4,24,62,65,83,87,90],W=M.clientWidth,n=W>=700?4:2,gap=10;
+ const LEAD=21,COVERS=[2,4,24,62,65,83,87,90],W=M.clientWidth,n=W>=700?4:2,gap=10;
  const put=(t,x,y,w,h)=>Object.assign(t.style,{display:'',left:x+'px',top:y+'px',width:w+'px',height:h+'px',clipPath:'none'});
  tiles.forEach(t=>t.style.display='none');
  M.querySelectorAll('.cap').forEach(e=>e.remove());
