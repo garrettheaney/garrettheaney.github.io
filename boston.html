@@ -39,30 +39,29 @@ summary::-webkit-details-marker{display:none}summary:after{content:"▾"}[open] 
 ol{list-style:none;padding:0;margin:0 0 28px 6px}li{border-left:6px solid var(--c);position:relative;padding:8px 0 8px 22px}
 li:before{content:"";position:absolute;left:-12px;top:12px;width:10px;height:10px;border:0;border-radius:50%;background:var(--c);width:18px;height:18px}
 li a{color:inherit;text-decoration:none}li span{display:block;font-size:.85rem;color:#5b6469}
-
-
-
-
-
-
-
-
-
-
-
-
+#m{position:relative}
+#m button{position:absolute;border:0;padding:0;background:#e8ebed;cursor:zoom-in;transition:filter .3s,opacity .3s}
+#m img{width:100%;height:100%;object-fit:cover;display:block}
+#m button:hover,#m button:focus-visible{filter:brightness(1.12) contrast(1.05)}
+#m .dim{opacity:.2}
+@media(prefers-reduced-motion:reduce){#m button{transition:none}}
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:12px;background:var(--bg);color:var(--ink)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
+dialog img{width:100%;height:100%;object-fit:contain}
+dialog div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+dialog button{border:0;background:#f3f4f5;border-radius:3px;width:44px;height:44px;flex:none;font-size:1.2rem;cursor:pointer}
+dialog p{margin:0;text-align:center;font-size:.9rem}
 
 </style><style>.top .glogo .gc{fill:#fff}.top .glogo .gt{fill:var(--bg)}.top .nav a[aria-current="page"]::before{background:#fff}</style>
 <style>.top{background:#fff;border-bottom:0}.top,.top a{color:#14171a}.top .tag{border-left-color:#d9dde0}.top .glogo .gc{fill:#80276c}.top .glogo .gt{fill:#fff}.top .nav a[aria-current="page"]::before{background:#80276c}</style>
 <style>.top .nav a::before,.top .nav a[aria-current="page"]::before,li:before{background:#000!important}.top .glogo .gc{fill:#000!important}li{border-left-color:#000!important}summary{border-bottom-color:#000!important}li span{color:#444}:focus-visible{outline-color:#000!important}::selection{background:#000;color:#fff}</style>
-<style></style>
 <style>
-
+#pv,#nx{width:56px!important;height:56px!important;background:#f3f4f5!important;color:#000!important;border:0;border-radius:3px!important;font-size:1.4rem!important;touch-action:manipulation}
 #x{width:52px!important;height:52px!important}
-
+dialog>img{touch-action:none;user-select:none;-webkit-user-drag:none;}
 </style>
-<style>
-
+<style>dialog>div:first-child b{font-weight:400;line-height:1.3}
+dialog div p{flex:1;max-width:34rem;margin:0 auto;text-align:center;line-height:1.3}
 .st{display:block;font-weight:800;font-size:clamp(1.3rem,4vw,2rem);font-weight:800;letter-spacing:-.04em}
 .ds{display:block;font-size:.95rem;color:#444}
 .rt{display:flex;justify-content:space-between;align-items:center;max-width:15rem;height:14px;margin:8px auto 2px;background:linear-gradient(#000,#000) center/100% 3px no-repeat}
@@ -70,11 +69,11 @@ li a{color:inherit;text-decoration:none}li span{display:block;font-size:.85rem;c
 .no{display:block;font-size:.75rem;font-weight:700;letter-spacing:.1em;color:#666;font-variant-numeric:tabular-nums}</style>
 <style>.st{font-weight:200!important;font-family:"HelveticaNeue-Thin","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em}.no{font-weight:300!important;font-size:.9rem!important;letter-spacing:.04em!important;color:#444!important}</style>
 <style>.st{font-weight:800!important;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important;letter-spacing:-.04em!important}
-
-
-
-
-</style>
+dialog[open]{grid-template-rows:auto minmax(0,1fr) auto auto}
+dialog>img{object-position:center bottom}
+dialog>p{justify-self:center;text-align:right;margin:0}
+@media(max-width:34rem){dialog>img{object-position:center}}
+dialog.zoomed>p{transform:none!important}</style>
 </head><body><header class="top">
   <a class="tlogo" href="./" data-k="ink" aria-label="Home"><svg class="glogo" viewBox="0 0 40 40" aria-hidden="true"><circle class="gc" cx="20" cy="20" r="20" fill="#ED8B00"></circle><text class="gt" x="20" y="28.6" text-anchor="middle">G</text></svg></a>
   <p class="tag">Editor · Author · Designer · Prepress</p>
@@ -85,79 +84,173 @@ li a{color:inherit;text-decoration:none}li span{display:block;font-size:.85rem;c
     <a href="practice.html" data-k="green" style="--c:#00843D">Practice</a>
     <a href="boston.html" aria-current="page" data-k="silver" style="--c:#80276c">Boston</a>
   </nav>
-</header>
-<style>
-main{max-width:1200px;margin:0 auto;padding:0 16px 48px}
-#lead{display:block;width:100%;height:auto;max-height:70vh;object-fit:cover;cursor:pointer;border-radius:3px}
-#bar{position:sticky;top:0;z-index:2;background:#fff;display:flex;gap:6px;align-items:center;padding:10px 0}
-#stops{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
-#bar button{border:0;border-radius:3px;background:#f3f4f5;color:#000;font:700 .85rem/1 inherit;font-family:inherit;padding:10px 14px;white-space:nowrap;cursor:pointer}
-#bar #ride{background:#000;color:#fff}
-h2{font-size:1.4rem;font-weight:800;letter-spacing:-.03em;margin:28px 0 10px}
-section{scroll-margin-top:56px}
-.g{display:flex;flex-wrap:wrap;gap:6px}
-.g::after{content:'';flex-grow:1000}
-.g button{border:0;padding:0;background:#f3f4f5;cursor:pointer;flex:var(--r) 1 calc(var(--r)*var(--h));aspect-ratio:var(--r);max-width:calc(var(--r)*var(--h)*1.6)}
-.g{--h:230px}@media(max-width:600px){.g{--h:150px}}
-.g img{display:block;width:100%;height:100%;object-fit:cover}
-dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#fff;color:#000}
-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
-dialog{outline:0!important}
-dialog button{border:0;background:none;color:#000;font:inherit;cursor:pointer}
-.hd{display:flex;align-items:center;gap:8px;padding:8px 12px}
-.hd div{flex:1;line-height:1.25}.hd small{display:block;color:#555}
-.hd button{height:40px!important;width:auto!important;min-width:40px;border-radius:3px;background:#f3f4f5;padding:0 14px;font-weight:700}
-.stage{position:relative;min-height:0}
-#big{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.stage button{position:absolute;top:0;bottom:0;width:50%;font-size:2.6rem;font-weight:200;padding:0 14px;text-shadow:0 0 8px #fff}
-#pv{left:0;text-align:left;cursor:w-resize!important}#nx{right:0;text-align:right;cursor:e-resize!important}
-#cap{margin:0;padding:8px 12px;text-align:center;font-size:.9rem}
-#strip{display:flex;gap:4px;overflow-x:auto;padding:0 12px 12px;scrollbar-width:thin}
-#strip button{flex:none;padding:0;height:56px;width:56px;opacity:.45}
-#strip button[aria-current]{opacity:1;outline:2px solid #000;outline-offset:-2px}
-#strip img{width:100%;height:100%;object-fit:cover}
-@media(max-height:500px){#strip,#cap{display:none}}
-</style>
-<main><img id="lead" alt=""><div id="bar"><button id="ride">Hop on train ▸</button><nav id="stops" aria-label="Stops"></nav></div><div id="list"></div></main>
-<dialog aria-label="Photo viewer"><div class="hd"><div><b id="st"></b><small id="no"></small></div><button id="play">Hop on train</button><button id="full" aria-label="Full screen">⤢</button><button id="x" aria-label="Close">✕</button></div>
-<div class="stage"><img id="big" alt=""><button id="pv" aria-label="Previous photo">‹</button><button id="nx" aria-label="Next photo">›</button></div><p id="cap"></p><div id="strip"></div></dialog>
+</header><main><details><summary>Itinerary</summary><ol><li style="--c:#DA291C"><a href="#" data-s="0"><b>South Station</b><span>Red Line · Headhouse clock, South Station Tower</span></a></li><li style="--c:#7C878E"><a href="#" data-s="1"><b>Fort Point</b><span>Silver Line, Courthouse · Boston Tea Party Ships, Harborwalk</span></a></li><li style="--c:#7C878E"><a href="#" data-s="2"><b>Seaport and the ICA</b><span>Silver Line, Courthouse · Institute of Contemporary Art</span></a></li><li style="--c:#003DA5"><a href="#" data-s="3"><b>Rowes Wharf</b><span>Blue Line, Aquarium · Rowes Wharf Arch, International Place</span></a></li><li style="--c:#003DA5"><a href="#" data-s="4"><b>Faneuil Hall</b><span>Blue and Orange Lines, State · Quincy Market, Custom House Tower</span></a></li><li style="--c:#DA291C"><a href="#" data-s="5"><b>Downtown Crossing</b><span>Orange and Red Lines</span></a></li><li style="--c:#00843D"><a href="#" data-s="6"><b>Longwood and Fenway</b><span>Green Line D</span></a></li><li style="--c:#00843D"><a href="#" data-s="7"><b>Brighton</b><span>Green Line B · Shim Gum Do</span></a></li></ol></details><div id="m"></div></main>
+<dialog aria-label="Photo viewer"><div><b></b><button id="x" aria-label="Close">✕</button></div><img alt=""><div><button id="pv" aria-label="Previous photo">←</button><p aria-live="polite"></p><button id="nx" aria-label="Next photo">→</button></div></dialog>
 <script>
+// [file, description, stop, stop name, width/height, lean°, tilt°] – angles measured from each photo
 const P=[["boston-photos/20261224_100541.jpg","Headhouse and clock, South Station Tower behind",0,"South Station",0.562,-8,10],["boston-photos/20261224_100705.jpg","Mural: a robed rider and a deep blue horse",0,"South Station",0.818,32,32],["boston-photos/20261224_123520.jpg","The headhouse again, in the rain",0,"South Station",0.741,-8,-8],["boston-photos/20261224_100733.jpg","Ribbed glass tower over a glass pavilion",0,"South Station",0.562,-8,8],["boston-photos/20261224_102817.jpg","Tea Party Museum ship",1,"Fort Point",0.828,-8,-8],["boston-photos/20261224_102501.jpg","Pigeons in a row, brick warehouses across",1,"Fort Point",1.778,-8,-8],["boston-photos/20261224_102432.jpg","Pigeon assembly",1,"Fort Point",1.778,-8,8],["boston-photos/20261224_101916.jpg","Yellow brick warehouses from the bridge",1,"Fort Point",1.333,10,8],["boston-photos/20261224_101746.jpg","“Endless Courage!” on a utility box",1,"Fort Point",1.001,8,-8],["boston-photos/20261224_104117.jpg","Brick and green glass at the water’s edge",1,"Fort Point",1.564,8,-8],["boston-photos/20261224_104020.jpg","Its layers of glass and brick",1,"Fort Point",1.0,-8,-8],["boston-photos/20261224_103701.jpg","New glass along the bridge",1,"Fort Point",1.778,-8,-8],["boston-photos/20261224_103419.jpg","Miniature pink facade by the Harborwalk sign",1,"Fort Point",0.562,8,-32],["boston-photos/20261224_103058.jpg","Faceted glass behind a twin lamp",1,"Fort Point",0.562,-24,8],["boston-photos/20261224_103016.jpg","The faceted glass in full",1,"Fort Point",1.778,30,8],["boston-photos/20261224_100923_046_saved.jpg","Entrance hung with snowflakes",1,"Fort Point",1.778,-8,8],["boston-photos/20261224_111211.jpg","ICA cantilever and harbor stairs",2,"Seaport and the ICA",1.333,8,-14],["boston-photos/20261224_111242.jpg","ICA from the street",2,"Seaport and the ICA",0.75,-8,-8],["boston-photos/20261224_111606.jpg","ICA lettering and reflection",2,"Seaport and the ICA",0.75,32,-8],["boston-photos/20261224_111353.jpg","Museum hours on the glass",2,"Seaport and the ICA",0.75,8,8],["boston-photos/20261224_111330.jpg","Welcome at the door",2,"Seaport and the ICA",0.75,10,-22],["boston-photos/20261224_111201.jpg","Harbor and ICA mirrored in glass",2,"Seaport and the ICA",1.333,-8,8],["boston-photos/20261224_111649.jpg","Colored panels in a glass wall",2,"Seaport and the ICA",1.333,8,-8],["boston-photos/20261224_111720.jpg","Angled glass beside stacked balconies",2,"Seaport and the ICA",1.333,-8,20],["boston-photos/20261224_110058.jpg","Shark jaws: the Drift Collective",2,"Seaport and the ICA",0.75,8,8],["boston-photos/20261224_110141.jpg","Truck side: two surfers",2,"Seaport and the ICA",1.333,-8,8],["boston-photos/20261224_110133.jpg","Truck from the corner",2,"Seaport and the ICA",1.333,-8,-16],["boston-photos/20261224_110036.jpg","The DRIFT shark",2,"Seaport and the ICA",0.75,-8,-10],["boston-photos/20261224_110744_002_saved.jpg","Balconies, with ICA stripes beyond",2,"Seaport and the ICA",1.333,-8,10],["boston-photos/20261224_105546.jpg","New blocks under a white sky",2,"Seaport and the ICA",1.351,-8,-32],["boston-photos/20261224_105346.jpg","GRAND spelled down a sign",2,"Seaport and the ICA",0.75,32,8],["boston-photos/20261224_105016.jpg","Big yellow letters: nowhere better than Boston",2,"Seaport and the ICA",1.0,8,12],["boston-photos/20261224_104838.jpg","The lettering continues",2,"Seaport and the ICA",1.778,-8,-8],["boston-photos/20261224_104812.jpg","“Come on in” garage mouth",2,"Seaport and the ICA",0.645,-28,8],["boston-photos/20261224_104751.jpg","The garage from across the street",2,"Seaport and the ICA",1.778,-8,-16],["boston-photos/20261224_104534.jpg","Towers past a Do Not Block sign",2,"Seaport and the ICA",1.778,-22,-8],["boston-photos/20261224_104250.jpg","Glass towers above a WeWork",2,"Seaport and the ICA",0.562,8,14],["boston-photos/20261224_112208.jpg","Curved and square towers",2,"Seaport and the ICA",1.333,8,-8],["boston-photos/20261224_112029.jpg","Rippled tower face",2,"Seaport and the ICA",0.75,-8,-10],["boston-photos/20261224_111912.jpg","Faceted towers and a lamp",2,"Seaport and the ICA",0.75,8,-8],["boston-photos/20261224_111848.jpg","Retail space available",2,"Seaport and the ICA",1.333,-10,8],["boston-photos/20261224_112018.jpg","Harbor cruiser at its berth",2,"Seaport and the ICA",1.333,-8,8],["boston-photos/20261224_111821.jpg","Boat and long pier building",2,"Seaport and the ICA",1.333,-8,-8],["boston-photos/20261224_111818.jpg","Two boats at the pier",2,"Seaport and the ICA",1.333,8,-8],["boston-photos/20261224_111113.jpg","Stacked balconies",2,"Seaport and the ICA",0.75,-8,-8],["boston-photos/20261224_111036.jpg","Balconies in zigzag",2,"Seaport and the ICA",0.75,-22,-28],["boston-photos/20261224_110923.jpg","Empty docks",2,"Seaport and the ICA",0.75,8,8],["boston-photos/20261224_110905.jpg","Wavy glass facade",2,"Seaport and the ICA",1.333,8,12],["boston-photos/20261224_110741.jpg","Terraces and wet plaza",2,"Seaport and the ICA",1.333,-8,8],["boston-photos/20261224_110610.jpg","Towers and ICA stripes",2,"Seaport and the ICA",1.333,-10,-8],["boston-photos/20261224_110224.jpg","Glass canyon",2,"Seaport and the ICA",0.562,8,8],["boston-photos/20261224_113913.jpg","The great arch to the harbor",3,"Rowes Wharf",0.562,8,-8],["boston-photos/20261224_113950.jpg","Tree and dome through the arch",3,"Rowes Wharf",0.562,10,-8],["boston-photos/20261224_114153.jpg","The arch from across the street",3,"Rowes Wharf",0.746,32,-32],["boston-photos/20261224_113745.jpg","Dandelion’s hanging sign",3,"Rowes Wharf",0.75,12,8],["boston-photos/20261224_113731.jpg","Dandelion storefront",3,"Rowes Wharf",0.75,-8,-8],["boston-photos/20261224_103432.jpg","Round towers of International Place, by Philip Johnson",3,"Rowes Wharf",0.562,-8,-8],["boston-photos/20261224_115007.jpg","Golden reindeer at International Place",3,"Rowes Wharf",1.597,-8,-8],["boston-photos/20261224_115005.jpg","The curved glass entrance",3,"Rowes Wharf",1.778,-8,-8],["boston-photos/20261224_114937.jpg","Reindeer, closer",3,"Rowes Wharf",1.307,-8,-8],["boston-photos/20261224_114447.jpg","Wendell Street sign and layered skyline",3,"Rowes Wharf",1.0,8,-8],["boston-photos/20261224_114603.jpg","Brick corner bakery",3,"Rowes Wharf",0.963,-8,-8],["boston-photos/20261224_115602.jpg","Ferris wheel on a rainy day",3,"Rowes Wharf",0.75,-8,8],["boston-photos/20261224_121827.jpg","Rotunda ceiling strung with lights",4,"Faneuil Hall",0.562,-26,32],["boston-photos/20261224_121043.jpg","North Market’s painted gable",4,"Faneuil Hall",0.641,-32,32],["boston-photos/20261224_120928.jpg","Mayor Kevin White in bronze",4,"Faneuil Hall",0.75,28,32],["boston-photos/20261224_120926.jpg","White, mid-stride among autumn leaves",4,"Faneuil Hall",0.562,-32,10],["boston-photos/20261224_120954.jpg","Tree, market and Faneuil Hall’s brick edge",4,"Faneuil Hall",0.999,8,-32],["boston-photos/20261224_121103.jpg","The market dome through lit branches",4,"Faneuil Hall",0.562,10,-30],["boston-photos/20261224_121230.jpg","Best of Boston banners and street clock",4,"Faneuil Hall",0.999,-8,24],["boston-photos/20261224_121340.jpg","Holiday stalls under glass",4,"Faneuil Hall",0.562,8,-18],["boston-photos/20261224_121845.jpg","Garlands on the rotunda balcony",4,"Faneuil Hall",1.778,-10,-32],["boston-photos/20261224_121236.jpg","Rain selfie",4,"Faneuil Hall",0.566,8,32],["boston-photos/20261224_120321.jpg","A very thorough hydrant sign",4,"Faneuil Hall",0.562,-8,16],["boston-photos/20261224_115655.jpg","Joia’s holiday bear and nutcracker",4,"Faneuil Hall",0.744,8,-8],["boston-photos/20261224_115636.jpg","Joia’s white deer",4,"Faneuil Hall",0.691,-8,8],["boston-photos/20261224_123018.jpg","Glass entry beside a red stone tower",4,"Faneuil Hall",0.562,-8,-8],["boston-photos/20261224_123112.jpg","Patchwork granite paving",4,"Faneuil Hall",0.562,10,-8],["boston-photos/20261224_094002.jpg","Wet brick paving in herringbone",5,"Downtown Crossing",0.846,-8,-10],["boston-photos/20261224_094948.jpg","Masonry towers stacked up a narrow street",5,"Downtown Crossing",0.562,8,8],["boston-photos/20261224_095046.jpg","Bronze crucifix, likely St. Anthony Shrine",5,"Downtown Crossing",0.481,-8,-8],["boston-photos/20261224_094335.jpg","Nutcracker guards at the stairs",5,"Downtown Crossing",0.551,-32,32],["boston-photos/20261224_094116.jpg","Old Navy’s glass box, likely Millennium Tower above",5,"Downtown Crossing",0.577,8,-8],["boston-photos/20261224_093821.jpg","Narrow street with a green facade",5,"Downtown Crossing",0.75,-8,8],["boston-photos/20261224_094759.jpg","Pigeon on brick",5,"Downtown Crossing",0.562,-8,-8],["boston-photos/20261224_100234.jpg","Dark tower flaring out above its base",5,"Downtown Crossing",0.562,8,-8],["boston-photos/20261224_091622.jpg","Longwood shelter through glass",6,"Longwood and Fenway",1.333,-32,-14],["boston-photos/20261224_091826.jpg","Fenway sign and system map",6,"Longwood and Fenway",1.333,-8,-8],["boston-photos/Screenshot_20261224-084337_Video_Editor.jpg","A chalk G and arrow",7,"Brighton",0.997,8,-8],["boston-photos/20261223_231814.jpg","Red walls and stained glass",7,"Brighton",0.75,-8,-8],["boston-photos/20261224_072136.jpg","Altar: seated golden figure before painted panels",7,"Brighton",0.75,8,8],["boston-photos/20261224_072116.jpg","The hall under dark trusses",7,"Brighton",0.75,8,-8],["boston-photos/20261224_072049.jpg","Year boards beneath pointed windows",7,"Brighton",1.333,-8,-14],["boston-photos/20261224_072034.jpg","The altar from across the floor",7,"Brighton",1.333,8,-8],["boston-photos/Screenshot_20261224-084434_Video_Editor.jpg","Zen Sword Karate sign and stone tower",7,"Brighton",1.022,12,-8],["boston-photos/20261224_082207.jpg","Granite setts, water beyond bare trees",7,"Brighton",0.75,32,32],["boston-photos/20261224_083227.jpg","Arrival under the red gate",7,"Brighton",0.908,8,8]];
-const $=q=>document.querySelector(q),el=(t,p,o)=>p.appendChild(Object.assign(document.createElement(t),o)),d=$('dialog');
-let n=0,timer=0;
-const LEAD=P.findIndex(p=>p[1]==='Harbor and ICA mirrored in glass');
-const thumbs=[];let grid,stop=-1;
-P.forEach((p,i)=>{
- if(p[2]!==stop){stop=p[2];const s=el('section',$('#list'),{id:'s'+stop});el('h2',s,{textContent:p[3]});grid=el('div',s,{className:'g'});
-  el('button',$('#stops'),{textContent:p[3],onclick:()=>s.scrollIntoView({behavior:'smooth'})})}
- const b=el('button',grid,{onclick:()=>open(i),ariaLabel:p[1]});b.style.setProperty('--r',p[4]);el('img',b,{loading:'lazy',src:p[0],alt:''});
- const t=el('button',$('#strip'),{onclick:()=>{halt();show(i)},ariaLabel:p[1]});el('img',t,{loading:'lazy',src:p[0],alt:''});thumbs.push(t);
-});
-$('#lead').src=P[LEAD][0];$('#lead').alt=P[LEAD][1];$('#lead').onclick=()=>open(LEAD);
-function show(i){
- n=(i+P.length)%P.length;const p=P[n];
- $('#big').src=p[0];$('#big').alt=p[1];$('#st').textContent=p[3];$('#no').textContent=(n+1)+' / '+P.length;$('#cap').textContent=p[1];
- thumbs.forEach((t,j)=>j===n?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current'));
- const s=$('#strip'),t=thumbs[n];s.scrollLeft=t.offsetLeft-s.clientWidth/2+28;
- [1,2,-1].forEach(k=>new Image().src=P[(n+k+P.length)%P.length][0]);
+const $=q=>document.querySelector(q),M=$('#m'),d=$('dialog'),big=d.querySelector('img'),G=5;
+const tan=a=>Math.tan(a*Math.PI/180),clamp=(v,k)=>Math.max(-k,Math.min(k,v));
+const tiles=P.map((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',p[1]);b.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+p[0]+'">';b.onclick=()=>{show(i);d.showModal()};M.append(b);return b});
+// blocks of rectangles, in ride order: columns, row height, then each photo's [column, row, width, height]
+function layout(){
+ const W=M.clientWidth,wide=W>=700;
+ const big=wide?{s:4,h:.25,c:[[0,0,2,2],[2,0,1,1],[3,0,1,1],[2,1,1,1],[3,1,1,1]]}:{s:3,h:.44,c:[[0,0,2,2],[2,0,1,1],[2,1,1,1]]};
+ const flip={...big,c:big.c.map(([x,y,w,h])=>[big.s-x-w,y,w,h])};
+ const row=(n,h)=>({s:n,h,c:[...Array(n)].map((_,x)=>[x,0,1,1])});
+ const cycle=wide?[big,row(4,.32),flip,row(3,.3)]:[big,row(3,.44),flip,row(2,.62)];
+ let i=0,y=0,k=0;
+ while(i<P.length){
+  const left=P.length-i;let b=cycle[k%cycle.length];
+  if(!wide&&P[i][4]>1.2)b={s:1,h:1/P[i][4],c:[[0,0,1,1]]};
+  else{k++;if(left<b.c.length)b=row(left,left>2?(wide?.3:.44):left>1?.6:.7)}
+  const u=(W+G)/b.s,v=Math.round(b.h*W);
+  b.c.forEach(([x,cy,w,h])=>{const t=tiles[i++].style;t.left=x*u+'px';t.top=y+cy*(v+G)+'px';t.width=w*u-G+'px';t.height=h*(v+G)-G+'px';t.clipPath='none'});
+  y+=Math.max(...b.c.map(c=>c[1]+c[3]))*(v+G);
+ }
+ M.style.height=y-G+'px';
 }
-function open(i){if(!d.open)d.showModal();show(i);d.tabIndex=-1;d.focus()}
-function halt(){clearInterval(timer);timer=0;$('#play').textContent='Hop on train'}
-function ride(){
- halt();$('#play').textContent='Stop';
- timer=setInterval(()=>{if(!$('#big').complete)return;if(n===P.length-1){d.close();scrollTo(0,0)}else show(n+1)},180);
+let n=0,last=0;
+new ResizeObserver(()=>{if(M.clientWidth!=last){last=M.clientWidth;layout()}}).observe(M);
+function show(i){n=(i+P.length)%P.length;big.src=P[n][0];big.alt=P[n][1];d.querySelector('b').textContent=P[n][3];d.querySelector('p').textContent=P[n][1]}
+$('#x').onclick=()=>d.close();$('#pv').onclick=()=>show(n-1);$('#nx').onclick=()=>show(n+1);
+d.onkeydown=e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)};
+document.querySelectorAll('li a').forEach(a=>a.onclick=e=>{e.preventDefault();const s=+a.dataset.s;$('details').open=false;tiles.forEach((t,i)=>t.classList.toggle('dim',P[i][2]!=s));tiles[P.findIndex(p=>p[2]==s)].scrollIntoView({block:'start'});setTimeout(()=>tiles.forEach(t=>t.classList.remove('dim')),2500)});
+</script><script>
+// photo viewer touch: swipe between photos, pinch or double-tap to zoom, drag to move around
+(()=>{const d=document.querySelector('dialog'),i=d.querySelector(':scope>img');i.draggable=false;
+const pts=new Map();let s=1,tx=0,ty=0,start=null,tap=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function draw(){
+ d.classList.toggle('zoomed',s>1.01);
+ const w=i.clientWidth,h=i.clientHeight;
+ if(s<=1.01){s=1;tx=ty=0;i.style.transform=i.style.clipPath='';return}
+ const k=Math.min(w/i.naturalWidth,h/i.naturalHeight),cw=i.naturalWidth*k,ch=i.naturalHeight*k;
+ // keep the photo's edges from being dragged inward
+ const hold=(t,box,size,from)=>{const c=box/2;return size*s<=box?-(s-1)*(from+size/2-c):clamp(t,box-c-s*(from+size-c),-c-s*(from-c))};
+ tx=hold(tx,w,cw,(w-cw)/2);
+ ty=hold(ty,h,ch,getComputedStyle(i).objectPosition.endsWith('100%')?h-ch:(h-ch)/2);
+ i.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';
+ // clip so the zoomed photo never covers the title, caption or arrows
+ const l=w/2-(w/2+tx)/s,t=h/2-(h/2+ty)/s;
+ i.style.clipPath='inset('+t+'px '+(w-l-w/s)+'px '+(h-t-h/s)+'px '+l+'px)';
 }
-const step=k=>{halt();show(n+k)};
-$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);$('#x').onclick=()=>d.close();
-$('#play').onclick=()=>timer?halt():ride();
-$('#ride').onclick=()=>{open(0);ride()};
-$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
-d.onclose=()=>{halt();if(document.fullscreenElement)document.exitFullscreen()};
-d.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();step(k)}if(e.key==='f')$('#full').click()};
-let sx=null;const st=$('.stage');
-st.ontouchstart=e=>{sx=e.touches.length===1?e.touches[0].clientX:null};
-st.ontouchend=e=>{if(sx===null||(window.visualViewport?.scale||1)>1.05)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){e.preventDefault();step(dx<0?1:-1)}};
-// keep the photos warm so the ride doesn't stall
-addEventListener('load',()=>{let k=0;const next=()=>{if(k<P.length){const m=new Image();m.onload=m.onerror=next;m.src=P[k++][0]}};next();next();next();next()});
+// a point measured from the centre of the unzoomed photo box
+const at=e=>{const r=i.getBoundingClientRect();return{x:e.x-(r.left+r.width/2-tx),y:e.y-(r.top+r.height/2-ty)}};
+function zoom(to,now,was=now){const n=clamp(to,1,5),f=n/s;tx=now.x-f*(was.x-tx);ty=now.y-f*(was.y-ty);s=n;draw()}
+const pair=()=>{const[a,b]=[...pts.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,gap:Math.hypot(a.x-b.x,a.y-b.y)}};
+i.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});i.setPointerCapture(e.pointerId);
+ start=pts.size===1?{x:e.clientX,y:e.clientY}:null});
+i.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;
+ const before=pts.size>1?pair():null,old={...p};p.x=e.clientX;p.y=e.clientY;
+ if(before){const after=pair();zoom(s*after.gap/(before.gap||1),at(after),at(before))}
+ else if(s>1){tx+=p.x-old.x;ty+=p.y-old.y;draw()}});
+i.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);start=null});
+i.addEventListener('pointerup',e=>{if(!pts.delete(e.pointerId)||!start)return;
+ const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;
+ if(Math.hypot(dx,dy)<10){
+  if(e.timeStamp-tap<300){tap=0;zoom(s>1?1:2.5,at({x:e.clientX,y:e.clientY}))}else tap=e.timeStamp;
+ }else if(s===1&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))d.querySelector(dx<0?'#nx':'#pv').click()});
+const reset=()=>{s=1;pts.clear();start=null;draw()};
+new MutationObserver(reset).observe(i,{attributes:true,attributeFilter:['src']});
+new ResizeObserver(reset).observe(i);
+d.addEventListener('close',reset)})();
+</script>
+<script>
+(()=>{const d=document.querySelector('dialog'),i=d.querySelector(':scope>img'),c=d.querySelector('p');
+new MutationObserver(()=>{const k=P.findIndex(x=>x[0]===i.getAttribute('src'));if(k<0)return;const x=P[k],el=(cl,t)=>{const e=document.createElement('span');e.className=cl;e.textContent=t||'';return e};
+d.querySelector('b').replaceChildren(el('st',x[3]),el('no','Stop '+(x[2]+1)+' of 8 · '+(k+1)+' / '+P.length));
+c.replaceChildren(el('ds',x[1]))}).observe(i,{attributes:true,attributeFilter:['src']})})();
+</script>
+<script>
+(()=>{const d=document.querySelector('dialog'),i=d.querySelector(':scope>img'),c=d.querySelector('p');i.after(c);
+const fit=()=>{if(!i.naturalWidth)return;c.style.width=Math.min(i.clientWidth,i.clientHeight*i.naturalWidth/i.naturalHeight)+'px';
+// on phones the photo is centered, so lift the caption to stay just under it
+const gap=Math.max(0,i.clientHeight-i.clientWidth*i.naturalHeight/i.naturalWidth)/2;
+c.style.transform=matchMedia('(max-width:34rem)').matches?'translateY(-'+gap+'px)':''};
+i.addEventListener('load',fit);new ResizeObserver(fit).observe(i)})();
+</script>
+<style>
+.st button.go{width:44px;height:28px;background:none;color:var(--ink);font:800 1rem/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:normal;vertical-align:middle;padding:0}
+.jump{position:absolute;z-index:5;top:72px;left:12px;right:12px;max-width:24rem;max-height:calc(100% - 84px);overflow:auto;background:#fff;border:1px solid #d9dde0;border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:12px 12px 12px 18px}
+.jump[hidden]{display:none}.jump ol{margin:0 0 0 6px}.jump li a{display:block}.jump a[aria-current] b{text-decoration:underline 2px;text-underline-offset:4px}
+</style>
+<script>
+// full view: a dropdown beside the stop name that jumps to the first photo of any stop
+(()=>{const d=document.querySelector('dialog'),i=d.querySelector(':scope>img'),head=d.querySelector('b');
+const menu=document.createElement('nav');menu.className='jump';menu.hidden=true;menu.setAttribute('aria-label','Itinerary');
+menu.append(document.querySelector('main ol').cloneNode(true));d.append(menu);
+const arrow=document.createElement('button');arrow.className='go';arrow.setAttribute('aria-label','Jump to a stop');
+const toggle=open=>{menu.hidden=!open;arrow.textContent=open?'▴':'▾';arrow.setAttribute('aria-expanded',open)};toggle(false);
+arrow.onclick=()=>{toggle(menu.hidden);const k=P.findIndex(x=>x[0]===i.getAttribute('src'));
+ menu.querySelectorAll('a').forEach(a=>+a.dataset.s===P[k][2]?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+// the heading is rebuilt for every photo, so put the arrow back each time
+new MutationObserver(()=>{const t=head.querySelector('.st');if(t&&!t.contains(arrow))t.append(arrow)}).observe(head,{childList:true});
+menu.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();toggle(false);show(P.findIndex(x=>x[2]===+a.dataset.s))});
+new MutationObserver(()=>toggle(false)).observe(i,{attributes:true,attributeFilter:['src']});
+d.addEventListener('click',e=>{if(!menu.contains(e.target)&&e.target!==arrow)toggle(false)});
+d.addEventListener('cancel',e=>{if(!menu.hidden){e.preventDefault();toggle(false)}});
+d.addEventListener('close',()=>toggle(false))})();
+</script>
+<style>
+#hop,#hoptop,#hop2{display:block;width:60px!important;height:60px!important;flex:none;padding:0;border:0;border-radius:50%!important;background:#f3f4f5!important;color:#000!important;font:800 .72rem/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif!important;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+#hop{margin:24px auto 0}
+#hoptop{float:right;margin:0 0 8px}
+#m{clear:both}
+#hoptop{width:auto!important;height:auto!important;margin:0 0 20px;padding:6px 0;border:0;border-bottom:6px solid #000;border-radius:0!important;background:none!important;color:inherit!important;font:inherit!important;font-weight:800!important;display:flex;align-items:center;gap:10px}
+#hoptop::after{content:'';border-left:.55em solid currentColor;border-top:.34em solid transparent;border-bottom:.34em solid transparent}
+.zoomed #hop2{display:none}
+@media (orientation:landscape) and (max-height:500px){
+ dialog[open]{display:block;padding:0}
+ dialog[open]>div{display:contents}
+ dialog[open]>img{position:absolute;left:68px;top:0;width:calc(100% - 136px);height:100%;object-position:center}
+ dialog[open] b{position:absolute;z-index:3;left:8px;top:8px;max-width:130px;font-size:.85rem;line-height:1.25;background:rgba(255,255,255,.85)}
+ dialog[open] b .st,dialog[open] b .no{display:block;font-size:inherit}
+ dialog #x{position:absolute;z-index:3;right:8px;top:8px}
+ dialog #pv,dialog #nx{position:absolute;z-index:3;top:50%;margin-top:-28px}
+ dialog #pv{left:6px}
+ dialog #nx{right:6px}
+ dialog #hop2{position:absolute;z-index:3;bottom:8px;left:6px}
+ dialog[open]>p{position:absolute;z-index:2;right:8px;bottom:6px;width:auto!important;max-width:180px;transform:none!important}
+ dialog[open]>p .ds{font-size:.75rem}
+}
+#ss{position:absolute;inset:0;width:100%;height:100%;background:#fff;z-index:10;cursor:pointer}
+</style>
+<script>
+// the whole trip as a quick slideshow, then back to the mosaic
+(()=>{const PACE=180,small=[];let next=0,cv=null,frameId=0;
+// keep a small copy of every photo ready, a few at a time
+function load(){const k=next++;if(k>=P.length)return;const m=new Image();
+ m.onload=()=>{const f=Math.min(1,900/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=m.naturalWidth*f;c.height=m.naturalHeight*f;c.getContext('2d').drawImage(m,0,0,c.width,c.height);small[k]=c;load()};
+ m.onerror=load;m.src=P[k][0]}
+addEventListener('load',()=>{for(let n=0;n<4;n++)load()});
+function stop(){cancelAnimationFrame(frameId);if(cv){cv.remove();cv=null}}
+function back(){stop();d.close();M.scrollIntoView({block:'start'})}
+function play(){
+ // ride from the photo on screen to the end of the line
+ const list=small.slice(n).filter(Boolean);
+ if(!list.length)return;
+ cv=document.createElement('canvas');cv.id='ss';cv.setAttribute('aria-label','Slideshow. Tap to skip.');d.append(cv);
+ if(!d.open)d.showModal();
+ const q=Math.min(2,devicePixelRatio||1),W=cv.width=cv.clientWidth*q,H=cv.height=cv.clientHeight*q,x=cv.getContext('2d');let t0;
+ cv.onclick=back;
+ frameId=requestAnimationFrame(function frame(t){
+  t0=t0||t;const u=(t-t0)/(list.length*PACE);if(u>=1)return back();
+  const c=list[Math.floor(u*list.length)],f=Math.min(W/c.width,H/c.height);
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(c,(W-c.width*f)/2,(H-c.height*f)/2,c.width*f,c.height*f);
+  frameId=requestAnimationFrame(frame);
+ });
+}
+const hop=document.createElement('button');hop.id='hop';hop.type='button';hop.textContent='Hop on train';M.after(hop);
+hop.onclick=()=>{show(0);play()};
+// and again at the top, where it's seen first
+const top1=hop.cloneNode(true);top1.id='hoptop';document.querySelector('main').prepend(top1);top1.onclick=hop.onclick;
+// the same button between the arrows in full view
+const hop2=hop.cloneNode(true);hop2.id='hop2';d.querySelector('#pv').after(hop2);hop2.onclick=play;hop2.setAttribute('aria-label','Hop on train');
+hop2.textContent='Hop on Train';
+// changing photo cancels the ride
+const plain=show;show=i=>{stop();plain(i)};
+d.addEventListener('close',stop);
+})();
 </script>
 </body></html>
