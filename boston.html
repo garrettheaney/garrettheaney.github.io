@@ -244,6 +244,7 @@ d.addEventListener('close',()=>toggle(false))})();
 <style>
 #hop,#hoptop{display:block;margin:28px auto 0;border:0;border-radius:3px;background:#000;color:#fff;font:800 1.2rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;padding:18px 28px;cursor:pointer}
 #hop2{position:fixed!important;top:50%!important;bottom:auto!important;z-index:4;width:68px!important;height:68px!important;padding:0;border:0;border-radius:50%!important;background:#000!important;color:#fff;box-shadow:0 0 0 3px #fff;font:800 .8rem/1.15 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:center;transform:translateY(-50%);cursor:pointer}
+#hop2.inline{position:static!important;transform:none;width:56px!important;height:56px!important;flex:none;box-shadow:none;font-size:.68rem}
 .zoomed #hop2{display:none}
 #hoptop{float:right;margin:0;padding:14px 20px;font-size:1.05rem}
 #hoptop::before{content:'';display:inline-block;margin-right:.6em;border-left:.65em solid #fff;border-top:.4em solid transparent;border-bottom:.4em solid transparent}
@@ -287,7 +288,13 @@ hop2.textContent='Hop on Train';
 const photo=d.querySelector(':scope>img'),place=()=>{if(!photo.naturalWidth)return;
  const w=photo.clientWidth,h=photo.clientHeight,k=Math.min(w/photo.naturalWidth,h/photo.naturalHeight),cw=photo.naturalWidth*k,ch=photo.naturalHeight*k;
  hop2.style.left=Math.max(8,photo.offsetLeft+(w-cw)/2-80)+'px'};
-photo.addEventListener('load',place);new ResizeObserver(place).observe(photo);
+photo.addEventListener('load',place);
+// on phones it sits between the arrows and takes their grey; on wide screens it stays beside the photo
+const phone=matchMedia('(max-width:700px),(max-height:500px)'),pv=d.querySelector('#pv'),dock=()=>{
+ const on=phone.matches,a=getComputedStyle(pv);
+ on?pv.after(hop2):d.append(hop2);hop2.classList.toggle('inline',on);
+ hop2.style.setProperty('background',on?a.backgroundColor:'#000','important');hop2.style.color=on?a.color:'#fff';place()};
+phone.addEventListener('change',dock);dock();new ResizeObserver(place).observe(photo);
 // changing photo cancels the ride
 const plain=show;show=i=>{stop();plain(i)};
 d.addEventListener('close',stop);
