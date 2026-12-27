@@ -99,13 +99,16 @@ function layout(){
  const flip={...big,c:big.c.map(([x,y,w,h])=>[big.s-x-w,y,w,h])};
  const row=(n,h)=>({s:n,h,c:[...Array(n)].map((_,x)=>[x,0,1,1])});
  const cycle=wide?[big,row(4,.32),flip,row(3,.3)]:[big,row(3,.44),flip,row(2,.62)];
- let i=0,y=0,k=0;
- while(i<P.length){
-  const left=P.length-i;let b=cycle[k%cycle.length];
-  if(!wide&&P[i][4]>1.2)b={s:1,h:1/P[i][4],c:[[0,0,1,1]]};
+ // the pigeons lead, full width and whole; the rest follow in ride order
+ const lead=P.findIndex(p=>p[1]==='Pigeon assembly'),order=[...P.keys()].filter(j=>j!==lead);
+ let i=0,y=Math.round(W/P[lead][4])+G,k=0;
+ Object.assign(tiles[lead].style,{left:0,top:0,width:W+'px',height:y-G+'px',clipPath:'none'});
+ while(i<order.length){
+  const left=order.length-i;let b=cycle[k%cycle.length];
+  if(!wide&&P[order[i]][4]>1.2)b={s:1,h:1/P[order[i]][4],c:[[0,0,1,1]]};
   else{k++;if(left<b.c.length)b=row(left,left>2?(wide?.3:.44):left>1?.6:.7)}
   const u=(W+G)/b.s,v=Math.round(b.h*W);
-  b.c.forEach(([x,cy,w,h])=>{const t=tiles[i++].style;t.left=x*u+'px';t.top=y+cy*(v+G)+'px';t.width=w*u-G+'px';t.height=h*(v+G)-G+'px';t.clipPath='none'});
+  b.c.forEach(([x,cy,w,h])=>{const t=tiles[order[i++]].style;t.left=x*u+'px';t.top=y+cy*(v+G)+'px';t.width=w*u-G+'px';t.height=h*(v+G)-G+'px';t.clipPath='none'});
   y+=Math.max(...b.c.map(c=>c[1]+c[3]))*(v+G);
  }
  M.style.height=y-G+'px';
