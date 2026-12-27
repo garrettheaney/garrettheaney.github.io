@@ -256,4 +256,16 @@ const plain=show;show=i=>{stop();plain(i)};
 d.addEventListener('close',stop);
 })();
 </script>
+<style>
+/* controls sit on the cover, which meets the header */
+main{position:relative;padding-top:0}
+main>details,#hoptop{position:absolute;z-index:4;top:6px}
+main>details{left:calc(clamp(16px,4vw,48px) + 14px)}
+#hoptop{right:calc(clamp(16px,4vw,48px) + 14px);margin:0;color:#fff!important}
+main>details>summary{color:#fff;margin:0}
+main>details>summary,#hoptop{text-shadow:0 1px 4px rgba(0,0,0,.9)}
+#hoptop::after{filter:drop-shadow(0 1px 3px rgba(0,0,0,.9))}
+main>details>summary:focus-visible,#hoptop:focus-visible{outline:2px solid #fff!important}
+main>details>ol{margin:4px 0 0 -6px;padding:12px 14px 12px 20px;max-width:22rem;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+</style>
 </body></html>
