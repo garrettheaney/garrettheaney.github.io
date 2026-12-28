@@ -217,7 +217,7 @@ d.addEventListener('close',()=>toggle(false))})();
  dialog[open]>p{position:absolute;z-index:2;right:8px;bottom:6px;width:auto!important;max-width:180px;transform:none!important}
  dialog[open]>p .ds{font-size:.75rem}
 }
-#ss{position:absolute;inset:0;width:100%;height:100%;background:#fff;z-index:10;cursor:pointer}
+#ss{position:absolute;inset:0;width:100%;height:100%;background:#000;z-index:10;cursor:pointer}
 </style>
 <script>
 // the whole trip as a quick slideshow, then back to the mosaic
@@ -228,7 +228,27 @@ function load(){const k=next++;if(k>=P.length)return;const m=new Image();
  m.onerror=load;m.src=P[k][0]}
 addEventListener('load',()=>{for(let n=0;n<4;n++)load()});
 function stop(){cancelAnimationFrame(frameId);if(cv){cv.remove();cv=null}}
-function back(){stop();d.close();M.scrollIntoView({block:'start'})}
+function back(){stop();d.close();scrollTo(0,0)}
+// arches and lamps rush outward past the frame
+function tunnel(x,W,H,S,ms){
+ const cx=W/2,cy=H/2,far=Math.hypot(W,H)/S;
+ x.fillStyle='#000';x.fillRect(0,0,W,H);x.lineCap='round';
+ for(let k=0;k<9;k++){
+  const z=(k/9+ms/1400)%1,r=S/2*(.9+z*z*far*1.6),r2=r*1.18;
+  x.strokeStyle='rgba(150,170,200,'+z*.3+')';x.lineWidth=1+z*S*.012;
+  x.beginPath();x.roundRect(cx-r,cy-r,r*2,r*2,r*.3);x.stroke();
+  for(const[dx,dy] of [[-1,-.5],[1,-.5],[-1,.55],[1,.55]]){
+   const line=(w,col)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(cx+dx*r,cy+dy*r);x.lineTo(cx+dx*r2,cy+dy*r2);x.stroke()};
+   const rgb=dy<0?'255,190,90':'110,180,255';
+   line(2+z*S*.07,'rgba('+rgb+','+z*.18+')');
+   line(1+z*S*.014,'rgba('+rgb+','+Math.min(1,z*1.5)+')');
+  }
+ }
+ // soft spill of light around the photo
+ const g=x.createRadialGradient(cx,cy,S*.5,cx,cy,S);
+ g.addColorStop(0,'rgba(255,205,130,.28)');g.addColorStop(1,'rgba(255,205,130,0)');
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+}
 function play(){
  // ride from the photo on screen to the end of the line
  const list=small.slice(n).filter(Boolean);
@@ -239,8 +259,8 @@ function play(){
  cv.onclick=back;
  frameId=requestAnimationFrame(function frame(t){
   t0=t0||t;const u=(t-t0)/(list.length*PACE);if(u>=1)return back();
-  const c=list[Math.floor(u*list.length)],S=Math.min(W,H,560*q);
-  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(c,(W-S)/2,(H-S)/2,S,S);
+  const c=list[Math.floor(u*list.length)],S=Math.min(Math.min(W,H)*.72,420*q);
+  tunnel(x,W,H,S,matchMedia('(prefers-reduced-motion:reduce)').matches?700:t-t0);x.drawImage(c,(W-S)/2,(H-S)/2,S,S);
   frameId=requestAnimationFrame(frame);
  });
 }
