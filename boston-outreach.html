@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boston hotel outreach</title>
+<meta name="claude:search" content="A checklist of Boston-area hotels and resorts for tracking which ones have been contacted. Each row has distance, transit stop and a careers link. Minimalist list with transit line colors.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#111;--paper:#fff;--hi:#80276c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Source Serif 4",Georgia,serif}
+header,.bar,main,#list,footer{max-width:1100px;margin-inline:auto;padding-inline:20px}
+header{padding-top:40px}h1,label[for],.bar,summary,h3{font-family:Archivo,"Arial Black",sans-serif}
+h1{font-size:clamp(2.6rem,10vw,6.5rem);line-height:.9;font-weight:900;font-stretch:115%;margin:0 0 16px;letter-spacing:-.02em;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:3px}a:hover{background:var(--hi);color:#fff}:focus-visible{outline:4px solid #0645ff;outline-offset:2px}
+.bar{color:#fff;position:sticky;top:0;z-index:2;background:var(--hi);border-block:4px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:12px}
+#list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px;padding-block:28px}
+#list li{border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:16px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-content:start;min-width:0;overflow-wrap:anywhere}
+.bar input{accent-color:#fff}input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink)}
+label[for]{font-size:1.35rem;font-weight:800;line-height:1.1}
+p{margin:4px 0}i{display:inline-block;width:12px;height:12px;margin-right:4px;border:1px solid #000}
+.R{background:#da291c}.G{background:#00843d}.O{background:#ed8b00}.B{background:#003da5}.S{background:#7c878e}.C{background:#80276c}
+#list li>a{grid-column:1/-1;border:3px solid var(--ink);padding:8px 12px;text-decoration:none;font:700 1rem Archivo,sans-serif}
+#list li>a small{display:block;font-weight:400}#list li>a:hover{background:var(--ink);color:#fff}
+.who{border-top:3px solid var(--ink);margin-top:10px;padding-top:8px}.who h3{font-size:1rem;margin:0 0 4px}
+.named .who a:hover{background:#fff;color:#111}.named .who{color:#fff;background:var(--hi);padding:8px;border:3px solid var(--ink)}
+.who small{display:block}summary{cursor:pointer;font-weight:700;margin-top:6px}
+textarea{width:100%;font:inherit;border:2px solid var(--ink)}
+.hide li:has(>input:checked),.only li:not(.named){display:none}
+footer{border-top:4px solid var(--ink);padding-block:20px 40px}
+</style></head><body><main>
+<header><h1>Boston hotel outreach</h1>
+<p>Sorted by straight-line miles from Shim Gum Do, 203 Chestnut Hill Ave, Brighton. Travel time will differ.</p></header>
+<div class="bar"><strong id="count" aria-live="polite"></strong><label><input type="checkbox" id="hide"> Hide contacted</label><label><input type="checkbox" id="only"> Only hotels with names</label></div>
+<ul id="list">
+<li><input type="checkbox" id="thecharleshotel" checked data-d="1">
+<div><label for="thecharleshotel">The Charles Hotel</label><p>Harvard Square · 2.7 mi</p><p><i class="R" title="Red"></i>Red: Harvard</p><p><a class="x" href="https://charleshotel.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://www.charleshotel.com/jobs" target="_blank" rel="noopener">Charles<small>Careers</small></a></li>
+<li><input type="checkbox" id="hotelcommonwealth" checked data-d="1">
+<div><label for="hotelcommonwealth">Hotel Commonwealth</label><p>Kenmore · 3.1 mi</p><p><i class="G" title="Green"></i>Green: B, C, D (Kenmore)</p><p><a class="x" href="https://hotelcommonwealth.com" target="_blank" rel="noopener">Website</a></p><p><a class="x" href="mailto:allreservations@hotelcommonwealth.com">allreservations@hotelcommonwealth.com</a> (reservations, Harvard alumni page)</p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://hcareers.com/hotel-commonwealth" target="_blank" rel="noopener">Hcareers<small>Job board</small></a></li>
+<li><input type="checkbox" id="theeliothotel" checked data-d="1">
+<div><label for="theeliothotel">The Eliot Hotel †</label><p>Back Bay · 3.4 mi</p><p><i class="G" title="Green"></i>Green: B, C, D (Hynes)</p><p><a class="x" href="https://eliothotel.com" target="_blank" rel="noopener">Website</a></p><p><a class="x" href="mailto:email@eliothotel.com">email@eliothotel.com</a> (general, outside listing)</p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://www.eliothotel.com" target="_blank" rel="noopener">Eliot<small>Main</small></a></li>
+<li><input type="checkbox" id="fourseasonsonedalton" checked data-d="1">
+<div><label for="fourseasonsonedalton">Four Seasons One Dalton</label><p>Back Bay · 3.7 mi</p><p><i class="G" title="Green"></i>Green: E (Prudential); B, C, D (Hynes)</p><p><a class="x" href="https://fourseasons.com/onedalton/" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://fourseasons.com/onedalton/landing-pages/property/careers" target="_blank" rel="noopener">Four Seasons<small>Careers</small></a></li>
+<li><input type="checkbox" id="sheratonboston" checked data-d="1">
+<div><label for="sheratonboston">Sheraton Boston</label><p>Back Bay · 3.7 mi</p><p><i class="G" title="Green"></i>Green: E (Prudential); B, C, D (Hynes)</p><p><a class="x" href="https://marriott.com/en-us/hotels/bosbo-sheraton-boston-hotel/overview/" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://careers.marriott.com" target="_blank" rel="noopener">Marriott<small>Careers</small></a></li>
+<li><input type="checkbox" id="thecolonnade" checked data-d="1">
+<div><label for="thecolonnade">The Colonnade</label><p>Back Bay · 3.8 mi</p><p><i class="G" title="Green"></i>Green: E (Prudential)</p><p><a class="x" href="https://colonnadehotel.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://colonnadehotel.com/careers" target="_blank" rel="noopener">Colonnade<small>Careers (by appointment)</small></a></li>
+<li><input type="checkbox" id="mandarinoriental">
+<div><label for="mandarinoriental">Mandarin Oriental</label><p>Back Bay · 3.8 mi</p><p><i class="G" title="Green"></i>Green: E (Prudential); B, C, D (Copley)</p><p><a class="x" href="https://mandarinoriental.com/en/boston/back-bay" target="_blank" rel="noopener">Website</a></p><p><a class="x" href="mailto:mobos-reservations@mohg.com">mobos-reservations@mohg.com</a> (reservations, hotel’s site)</p><div class="who"><h3>Role to ask for</h3><p>Ask for the Director of People and Culture, or the Director of Front Office Operations for guest services. <a href="https://alumni.mandarinoriental.com/jobs/director-of-front-office-operations-boston-massachusetts-united-states" target="_blank" rel="noopener">Front office posting</a></p></div></div>
+<a href="https://careers.mandarinoriental.com" target="_blank" rel="noopener">Mandarin Oriental<small>Careers</small></a></li>
+<li><input type="checkbox" id="thelenox" checked data-d="1">
+<div><label for="thelenox">The Lenox</label><p>Back Bay · 3.9 mi</p><p><i class="G" title="Green"></i>Green: Copley</p><p><a class="x" href="https://lenoxhotel.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>No HR or guest services name found.</p></div></div>
+<a href="https://www.lenoxhotel.com/careers/" target="_blank" rel="noopener">Lenox<small>Careers</small></a></li>
+<li><input type="checkbox" id="achotelcambridge" checked data-d="1">
+<div><label for="achotelcambridge">AC Hotel Boston Cambridge</label><p>Alewife, Cambridge · 4.0 mi</p><p><i class="R" title="Red"></i>Red: Alewife, then a walk</p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://careers.hhmhotels.com" target="_blank" rel="noopener">HHM Hotels<small>Careers</small></a></li>
+<li><input type="checkbox" id="fairmontcopleyplaza" checked data-d="1">
+<div><label for="fairmontcopleyplaza">Fairmont Copley Plaza</label><p>Back Bay · 4.1 mi</p><p><i class="G" title="Green"></i><i class="O" title="Orange"></i>Green (Copley); Orange (Back Bay)</p><p><a class="x" href="https://fairmont.com/copley-plaza-boston/" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://careers.accor.com" target="_blank" rel="noopener">Accor<small>Careers</small></a></li>
+<li><input type="checkbox" id="rafflesboston" checked data-d="1">
+<div><label for="rafflesboston">Raffles Boston</label><p>Back Bay · 4.1 mi</p><p><i class="O" title="Orange"></i><i class="G" title="Green"></i>Orange (Back Bay); Green (Copley)</p><p><a class="x" href="https://raffles.com/boston/" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://careers.accor.com" target="_blank" rel="noopener">Accor<small>Careers</small></a></li>
+<li><input type="checkbox" id="thenewbury" checked data-d="1">
+<div><label for="thenewbury">The Newbury</label><p>Back Bay · 4.4 mi</p><p><i class="G" title="Green"></i>Green: Arlington</p><p><a class="x" href="https://thenewburyboston.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>No HR or guest services name found.</p></div></div>
+<a href="https://www.thenewburyboston.com" target="_blank" rel="noopener">The Newbury<small>Main</small></a></li>
+<li><input type="checkbox" id="kimptonmarlowe" checked data-d="1">
+<div><label for="kimptonmarlowe">Kimpton Marlowe</label><p>East Cambridge · 4.5 mi</p><p><i class="G" title="Green"></i>Green: D, E (Lechmere)</p><p><a class="x" href="https://hotelmarlowe.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://www.hcareers.com/employers/309329" target="_blank" rel="noopener">Hcareers<small>Job board</small></a></li>
+<li><input type="checkbox" id="thewhitneyhotel" checked data-d="1">
+<div><label for="thewhitneyhotel">The Whitney Hotel</label><p>Beacon Hill · 4.5 mi</p><p><i class="R" title="Red"></i>Red: Charles/MGH</p><p><a class="x" href="https://whitneyhotelboston.com" target="_blank" rel="noopener">Website</a></p><p><a class="x" href="mailto:reception@whitneyhotelboston.com">reception@whitneyhotelboston.com</a> (reception, outside listing)</p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://careers.hhmhotels.com" target="_blank" rel="noopener">HHM Hotels<small>Careers</small></a></li>
+<li><input type="checkbox" id="theliberty" checked data-d="1">
+<div><label for="theliberty">The Liberty</label><p>Beacon Hill · 4.6 mi</p><p><i class="R" title="Red"></i>Red: Charles/MGH</p><p><a class="x" href="https://libertyhotel.com" target="_blank" rel="noopener">Website</a></p><p><a class="x" href="mailto:concierge@libertyhotel.com">concierge@libertyhotel.com</a> (concierge, hotel’s site)</p><div class="who"><h3>Contacts</h3><p>No HR or guest services name found.</p></div></div>
+<a href="https://careers.marriott.com" target="_blank" rel="noopener">Marriott<small>Careers</small></a></li>
+<li><input type="checkbox" id="theritzcarlton" checked data-d="1">
+<div><label for="theritzcarlton">The Ritz-Carlton</label><p>Downtown · 4.8 mi</p><p><i class="O" title="Orange"></i><i class="G" title="Green"></i>Orange (Downtown Crossing); Green (Boylston)</p><p><a class="x" href="https://ritzcarlton.com/en/hotels/bosrz-the-ritz-carlton-boston/overview/" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://careers.marriott.com" target="_blank" rel="noopener">Marriott<small>Careers</small></a></li>
+<li><input type="checkbox" id="xvbeacon" checked data-d="1">
+<div><label for="xvbeacon">XV Beacon</label><p>Beacon Hill · 4.9 mi</p><p><i class="R" title="Red"></i><i class="G" title="Green"></i>Red, Green: Park Street</p><p><a class="x" href="https://xvbeacon.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>No HR or guest services name found.</p></div></div>
+<a href="https://columbushospitalitygroup.com/xv-beacon/" target="_blank" rel="noopener">Operator application<small>Careers</small></a></li>
+<li><input type="checkbox" id="omniparkerhouse">
+<div><label for="omniparkerhouse">Omni Parker House</label><p>Downtown · 5.0 mi</p><p><i class="R" title="Red"></i><i class="G" title="Green"></i><i class="B" title="Blue"></i>Red, Green (Park Street); Blue (Government Center)</p><p><a class="x" href="https://omnihotels.com/hotels/boston-parker-house" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Role to ask for</h3><p>Director of Human Resources was advertised. It may be filled by now. <a href="https://www.hcareers.com/jobs/4357157-director-of-human-resources" target="_blank" rel="noopener">Posting, July 2026</a></p></div></div>
+<a href="https://www.omnihotels.com/careers" target="_blank" rel="noopener">Omni<small>Careers</small></a></li>
+<li><input type="checkbox" id="eurostarstheboxer" checked data-d="1">
+<div><label for="eurostarstheboxer">Eurostars The Boxer †</label><p>West End · 5.0 mi</p><p><i class="G" title="Green"></i><i class="O" title="Orange"></i>Green, Orange: Haymarket or North Station</p><p><a class="x" href="https://eurostarshotels.com/eurostars-the-boxer.html" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://www.eurostarshotels.com" target="_blank" rel="noopener">Eurostars<small>Main</small></a></li>
+<li><input type="checkbox" id="thelangham" checked data-d="1">
+<div><label for="thelangham">The Langham</label><p>Financial District · 5.3 mi</p><p><i class="B" title="Blue"></i><i class="O" title="Orange"></i><i class="R" title="Red"></i>Blue, Orange (State); Red (Downtown Crossing)</p><p><a class="x" href="https://langhamhotels.com/en/the-langham/boston/" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Role to ask for</h3><p>For guest services, ask for the Director of Front Office. <a href="https://builtin.com/job/director-front-office-langham-boston/8784280" target="_blank" rel="noopener">Posting (may be open)</a></p></div></div>
+<a href="https://www.hospitalityonline.com/the-langham-boston" target="_blank" rel="noopener">Hospitality Online<small>Job board</small></a></li>
+<li class="named"><input type="checkbox" id="bostonharborhotel">
+<div><label for="bostonharborhotel">Boston Harbor Hotel</label><p>Waterfront · 5.5 mi</p><p><i class="B" title="Blue"></i><i class="R" title="Red"></i>Blue (Aquarium); Red (South Station)</p><p><a class="x" href="https://bhh.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p><strong>Judy Brooks</strong>, Regional Director, Human Resources<small><a href="https://www.datanyze.com/companies/boston-harbor-hotel/28463009" target="_blank" rel="noopener">Datanyze, undated directory</a></small></p><p><strong>Rebecca Rose</strong>, Assistant Director, Human Resources<small><a href="https://www.datanyze.com/companies/boston-harbor-hotel/28463009" target="_blank" rel="noopener">Datanyze, undated directory</a></small></p><p><strong>Gary Sloper</strong>, Director of Rooms<small><a href="https://www.datanyze.com/companies/boston-harbor-hotel/28463009" target="_blank" rel="noopener">Datanyze, undated directory</a></small></p></div></div>
+<a href="https://careers.hhmhotels.com/employers/317929/jobs" target="_blank" rel="noopener">HHM Hotels<small>Careers</small></a></li>
+<li><input type="checkbox" id="theenvoy" checked data-d="1">
+<div><label for="theenvoy">The Envoy</label><p>Seaport · 5.5 mi</p><p><i class="R" title="Red"></i><i class="S" title="Silver"></i>Red (South Station); Silver (Courthouse)</p><p><a class="x" href="https://theenvoyhotel.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://careers.hhmhotels.com" target="_blank" rel="noopener">HHM Hotels<small>Careers</small></a></li>
+<li class="named"><input type="checkbox" id="encorebostonharbor">
+<div><label for="encorebostonharbor">Encore Boston Harbor</label><p>Everett · 5.8 mi</p><p><i class="O" title="Orange"></i>Orange: Sullivan Square, then bus or shuttle</p><p><a class="x" href="https://encorebostonharbor.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p><strong>Lori Yeager</strong>, VP of Human Resources<small><a href="https://theorg.com/org/encore-boston-harbor/org-chart/lori-yeager" target="_blank" rel="noopener">The Org, undated profile</a></small></p><p><small>A 63-day strike ended in early November 2026 (<a href="https://www.wbur.org/news/2026/11/06/encore-boston-casino-strike-over" target="_blank" rel="noopener">WBUR</a>).</small></p></div></div>
+<a href="https://www.encorebostonharbor.com" target="_blank" rel="noopener">Encore<small>Main</small></a></li>
+<li><input type="checkbox" id="omnibostonseaport">
+<div><label for="omnibostonseaport">Omni Boston Seaport</label><p>Seaport · 5.8 mi</p><p><i class="S" title="Silver"></i>Silver: World Trade Center</p><p><a class="x" href="https://omnihotels.com/hotels/boston-seaport" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Role to ask for</h3><p>Director of Human Resources was being advertised, so the seat may be open. <a href="https://www.hcareers.com/jobs/4383966-director-of-human-resources" target="_blank" rel="noopener">Posting, Nov 25, 2026</a></p></div></div>
+<a href="https://www.omnihotels.com/careers" target="_blank" rel="noopener">Omni<small>Careers</small></a></li>
+<li><input type="checkbox" id="seaporthotel">
+<div><label for="seaporthotel">Seaport Hotel</label><p>Seaport · 5.9 mi</p><p><i class="S" title="Silver"></i>Silver: World Trade Center</p><p><a class="x" href="https://seaportboston.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Role to ask for</h3><p>Ask for the Senior Director of People Services (<a href="https://careers-coraltreehospitality.icims.com/jobs/9302/director-of-people-services/job" target="_blank" rel="noopener">2025 posting</a>) or Director of Guest Services (<a href="https://careers-coraltreehospitality.icims.com/jobs/13796/manager-guest-services/job" target="_blank" rel="noopener">posting</a>).</p></div></div>
+<a href="https://www.seaportboston.com/careers" target="_blank" rel="noopener">Seaport<small>Careers</small></a></li>
+<li><input type="checkbox" id="renaissanceseaportdistrict">
+<div><label for="renaissanceseaportdistrict">Renaissance Seaport District</label><p>Seaport · 5.9 mi</p><p><i class="S" title="Silver"></i>Silver: World Trade Center</p><p><a class="x" href="https://marriott.com/en-us/hotels/boswf-renaissance-boston-seaport-district/overview/" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://careers.marriott.com" target="_blank" rel="noopener">Marriott<small>Careers</small></a></li>
+<li><input type="checkbox" id="hyatthouseburlington">
+<div><label for="hyatthouseburlington">Hyatt House Boston/Burlington</label><p>Burlington · 10.0 mi</p><p>No train; bus or car (check the route)</p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://www.aimbridge.com/careers" target="_blank" rel="noopener">Aimbridge<small>Operator’s careers</small></a></li>
+<li><input type="checkbox" id="concordscolonialinn">
+<div><label for="concordscolonialinn">Concord’s Colonial Inn †</label><p>Concord · 12.9 mi</p><p><i class="C" title="Commuter Rail"></i>Commuter Rail: Fitchburg Line (Concord)</p><p><a class="x" href="https://concordscolonialinn.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://www.concordscolonialinn.com" target="_blank" rel="noopener">Colonial Inn<small>Main</small></a></li>
+<li><input type="checkbox" id="nantasketbeachresort">
+<div><label for="nantasketbeachresort">Nantasket Beach Resort</label><p>Hull · 15.7 mi</p><p>No train; ferry or bus connections</p><p><a class="x" href="https://nantasketbeachresort.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://www.newporthotelgroup.com" target="_blank" rel="noopener">Newport Hotel Group<small>Operator’s site</small></a></li>
+<li class="named"><input type="checkbox" id="hawthornehotel">
+<div><label for="hawthornehotel">Hawthorne Hotel</label><p>Salem · 18.4 mi</p><p><i class="C" title="Commuter Rail"></i>Commuter Rail: Newburyport/Rockport Line (Salem)</p><p><a class="x" href="https://hawthornehotel.com" target="_blank" rel="noopener">Website</a></p><p><a class="x" href="mailto:info@hawthornehotel.com">info@hawthornehotel.com</a> (front desk, hotel’s site)</p><div class="who"><h3>Contacts</h3><p><strong>Tom Capuzzo</strong>, Payroll and HR Manager<small><a href="https://rocketreach.co/hawthorne-hotel-management_b5ff9392f66523ce" target="_blank" rel="noopener">RocketReach, undated directory</a></small></p><p><strong>Brynn Bodero</strong>, Director of Rooms<small><a href="https://rocketreach.co/hawthorne-hotel-management_b5ff9392f66523ce" target="_blank" rel="noopener">RocketReach, undated directory</a></small></p></div></div>
+<a href="https://www.hawthornehotel.com" target="_blank" rel="noopener">Hawthorne<small>Main</small></a></li>
+<li><input type="checkbox" id="beauporthotel">
+<div><label for="beauporthotel">Beauport Hotel</label><p>Gloucester · 31.1 mi</p><p><i class="C" title="Commuter Rail"></i>Commuter Rail: Rockport branch (Gloucester)</p><p><a class="x" href="https://beauporthotel.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Role to ask for</h3><p>Ask for the HR Business Partner, who covers all Beauport properties. <a href="https://findroles.com/jobs/2610975222-human-resources-business-partner" target="_blank" rel="noopener">Undated posting</a></p></div></div>
+<a href="mailto:careers@beauporthospitality.com">careers@beauporthospitality.com<small>Email resume and cover letter</small></a></li>
+<li><input type="checkbox" id="greatwolflodge">
+<div><label for="greatwolflodge">Great Wolf Lodge</label><p>Fitchburg · 38.4 mi</p><p><i class="C" title="Commuter Rail"></i>Commuter Rail: To Fitchburg, then a ride</p><p><a class="x" href="https://greatwolf.com/new-england" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
+<a href="https://www.greatwolf.com/jobs/careers/locations/fitchburg" target="_blank" rel="noopener">Great Wolf<small>Careers</small></a></li>
+<li><input type="checkbox" id="oceanedgeresort">
+<div><label for="oceanedgeresort">Ocean Edge Resort †</label><p>Brewster · 68.8 mi</p><p>No T service</p><p><a class="x" href="https://oceanedge.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>No HR or guest services name found.</p></div></div>
+<a href="https://www.oceanedge.com" target="_blank" rel="noopener">Ocean Edge<small>Main</small></a></li>
+<li><input type="checkbox" id="wequassettresort">
+<div><label for="wequassettresort">Wequassett Resort</label><p>Harwich · 73.3 mi</p><p>No T service</p><p><a class="x" href="https://wequassett.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Role to ask for</h3><p>Ask for the Director of People &amp; Culture. <a href="https://diversity.usnlx.com/harwich-ma/director-of-people-culture/927F578F5CB2429E9EB9A878A0DF24DE/job" target="_blank" rel="noopener">Undated posting</a></p></div></div>
+<a href="https://careers.wequassett.com" target="_blank" rel="noopener">Wequassett<small>Careers</small></a></li>
+<li class="named"><input type="checkbox" id="chathambarsinn">
+<div><label for="chathambarsinn">Chatham Bars Inn</label><p>Chatham · 76.6 mi</p><p>No T service</p><p><a class="x" href="https://chathambarsinn.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p><strong>Danyel Matterson</strong>, Director of Human Resources<small><a href="https://www.bostonglobe.com/2023/07/03/business/amid-cape-housing-shortage-seasonal-workers-face-squeeze" target="_blank" rel="noopener">Boston Globe, July 2023</a></small></p></div></div>
+<a href="https://www.chathambarsinn.com/careers/" target="_blank" rel="noopener">Chatham Bars<small>Careers</small></a></li>
+</ul>
+<footer>
+<p>Contacts were searched Dec 30, 2026. Names come from public sources of varying age, so confirm each at the front desk before writing. This was a limited pass, not every hotel.</p>
+<p>Parts of the Green Line are due to close January 9–10 and 16–24, 2027 (<a href="https://wror.com/2026/12/28/taking-the-t-in-january-heres-where-the-mbta-is-shutting-down-service/" target="_blank" rel="noopener">WROR</a>).</p>
+<p>† Address from memory, not checked. Distances use Google Maps locations. T stops are the usual nearest ones, from general knowledge.</p>
+<p>Careers is the hotel’s or operator’s hiring page. Main is the hotel website (look for a careers link at the bottom). Job board is an outside listing. The last three, on Cape Cod, are mostly seasonal and too far to commute daily.</p>
+<p>Website links are mostly from memory and not checked. Emails were found Dec 30, 2026; I didn’t search every hotel, so a missing one doesn’t mean there is none.</p>
+<p>Notes and checkmarks updated from Gmail on Dec 30, 2026.</p>
+<p>List dated Dec 28, 2026. Checks and notes are saved in this browser only.</p>
+</footer></main>
+<script>
+const boxes=[...document.querySelectorAll('#list input')];
+const K='hotelsContacted';
+function load(){
+  try{const c=document.cookie.split('; ').find(x=>x.startsWith(K+'='));if(c)return JSON.parse(decodeURIComponent(c.slice(K.length+1)))}catch(e){}
+  try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}
+}
+const state=load();
+if(!state._gmail1230){for(const id of ["xvbeacon", "thewhitneyhotel", "theliberty", "thenewbury", "kimptonmarlowe", "thelangham", "theenvoy", "eurostarstheboxer"])state[id]=1;state._gmail1230=1}
+function save(){
+  const v=JSON.stringify(state);
+  try{document.cookie=K+'='+encodeURIComponent(v)+'; max-age=34560000; path=/; SameSite=Lax'}catch(e){}
+  try{localStorage.setItem(K,v)}catch(e){}
+}
+save();
+function count(){document.getElementById('count').textContent=boxes.filter(b=>b.checked).length+' of '+boxes.length+' contacted'}
+for(const b of boxes){
+  if(b.id in state)b.checked=!!state[b.id];else b.checked=!!b.dataset.d;
+  b.onchange=()=>{state[b.id]=b.checked?1:0;save();count()};
+}
+document.getElementById('hide').onchange=e=>document.getElementById('list').classList.toggle('hide',e.target.checked);
+count();
+document.getElementById('only').onchange=e=>document.getElementById('list').classList.toggle('only',e.target.checked);
+const NK='hotelNotes';
+let notes={};
+try{notes=JSON.parse(localStorage.getItem(NK))||{}}catch(e){}
+const SEED={
+"thecharleshotel": "Dec 28: Emailed hr@charleshotel.com and gordonbeebe@charleshotel.com (resume attached).\nAuto-reply from Gordon Lawrence Beebe, Director of Guest Relations: back Dec 29. 617-661-5023. Front Office: reception@charleshotel.com",
+"hotelcommonwealth": "Dec 28: Emailed info@hotelcommonwealth.com asking for HR.\nDec 28: Emailed sales@hotelcommonwealth.com about the marketing intern link (404).\nNo reply yet.",
+"theeliothotel": "Dec 28: Emailed email@eliothotel.com.\nDec 29: Reply from Pascale Schlaefli, General Manager (PSchlaefli@eliothotel.com), cc Joseph Paulauskas (JPaulauskas@eliothotel.com). Only opening: overnight manager, long-term commitment.\nDec 29: Sent Pascale my resume and said I'm interested.\nAuto-reply: Pascale out, returns Jan 4. For urgent help: manager on duty or email@eliothotel.com",
+"fourseasonsonedalton": "Dec 28: Applied for Full Time Houseperson, REQ10377720. The email says \"Four Seasons Hotel Boston\", so check whether that is One Dalton.",
+"thecolonnade": "Dec 28: Application received. TO DO: candidate survey (Hireology email, signed Christopher Howe).\nAn Indeed Doorperson application arrived a minute earlier, probably this one.",
+"rafflesboston": "Dec 28: Applied for Front Desk Agent. Queued for review.",
+"thenewbury": "Dec 29: Emailed hello@thenewburyboston.com asking who handles hiring. No reply yet.",
+"kimptonmarlowe": "Dec 29: Emailed talktous@hotelmarlowe.com asking for Lisa Stetson or HR.\nDec 29: Maria Arias, Front Office Manager (Maria.Arias@hotelmarlowe.com, mobile 617-416-0275), forwarded it to Lisa. Reply may be slow over the holidays.\nDec 29: Thanked Maria.",
+"thewhitneyhotel": "Dec 29: Applied for Bell Person (HHM Hotels). Delivered.",
+"theliberty": "Dec 28: Applied for Front Desk Agent (HEI Hotels). Received.",
+"xvbeacon": "Dec 29: Two emails to hr@xvbeacon.com BOUNCED (address rejected).\nDec 29: Emailed Mark D'Alessandro (mdale@chgboston.com), resume attached. Auto-reply: out of office.",
+"omniparkerhouse": "Dec 29: Applied for an Omni Front Office Desk Agent job (ID 7595). Email doesn't say Parker House or Seaport; check.\nTO DO: finish Omni's extra questionnaire (Dayforce email).",
+"eurostarstheboxer": "Dec 29: Sent Eurostars contact form (hotel listed as \"Exe Boston\"; check that means The Boxer).\nDec 30: They asked for my CV (info@eurostarshotelcompany.com, cc recursos.humanos@grupohotusa.com).\nDec 30: Sent it.",
+"thelangham": "Dec 29: Emailed info@langhamhotels.com asking to reach Robin White. No reply yet.",
+"theenvoy": "Dec 29: Applied for Front Desk Supervisor (HHM Hotels). Delivered.",
+"omnibostonseaport": "Dec 29: Applied for an Omni Front Office Desk Agent job (ID 7595). Email doesn't say Parker House or Seaport; check.\nTO DO: finish Omni's extra questionnaire (Dayforce email)."
+};
+if(!notes._gmail1230){
+  for(const id in SEED)notes[id]=notes[id]?notes[id]+'\n\n'+SEED[id]:SEED[id];
+  notes._gmail1230=1;
+  try{localStorage.setItem(NK,JSON.stringify(notes))}catch(e){}
+}
+const SEED2={"achotelcambridge": "Dec 29: Applied for Guest Service Agent (HHM Hotels). Delivered.", "hyatthouseburlington": "Dec 28: Started application for Complimentary AM Attendant (Aimbridge).\nTO DO: finish it using the applicant portal link in the email from Michelle Brickley (via Fountain).", "theritzcarlton": "Dec 28: Applied for General Runner, job 26158916 (Marriott; posting lists 1 Avery Street). Part time. Received.\nTO DO: Work Opportunity Tax Credit survey (Marriott email)."};
+if(!notes._gmail1230b){
+  for(const id in SEED2)notes[id]=notes[id]?notes[id]+'\n\n'+SEED2[id]:SEED2[id];
+  notes._gmail1230b=1;
+  try{localStorage.setItem(NK,JSON.stringify(notes))}catch(e){}
+}
+for(const b of boxes){
+  const d=document.createElement('details'),s=document.createElement('summary'),t=document.createElement('textarea');
+  t.value=notes[b.id]||'';t.rows=t.value?8:3;
+  t.setAttribute('aria-label','Notes for '+b.parentElement.querySelector('label').textContent);
+  const title=()=>{s.textContent=t.value.trim()?'Notes (saved)':'Add note'};
+  title();d.open=!!t.value.trim();
+  t.oninput=()=>{
+    notes[b.id]=t.value;title();
+    try{localStorage.setItem(NK,JSON.stringify(notes))}catch(e){s.textContent='Notes (not saved: this browser is blocking storage)'}
+  };
+  d.append(s,t);b.nextElementSibling.append(d);
+}
+</script></body></html>
