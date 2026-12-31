@@ -24,7 +24,7 @@ p{margin:4px 0}i{display:inline-block;width:12px;height:12px;margin-right:4px;bo
 .named .who a:hover{background:#fff;color:#111}.named .who{color:#fff;background:var(--hi);padding:8px;border:3px solid var(--ink)}
 .who small{display:block}summary{cursor:pointer;font-weight:700;margin-top:6px}
 textarea{width:100%;font:inherit;border:2px solid var(--ink)}
-.hide li:has(>input:checked),.only li:not(.named){display:none}
+#list.hide li:has(>input:checked){display:none}
 footer{border-top:4px solid var(--ink);padding-block:20px 40px}
 </style></head><body><main>
 <style>
@@ -38,7 +38,7 @@ footer{border-top:4px solid var(--ink);padding-block:20px 40px}
 
 <header><h1>Boston hotel outreach</h1>
 <p>Sorted by straight-line miles from Shim Gum Do, 203 Chestnut Hill Ave, Brighton. Travel time will differ.</p></header>
-<div class="bar"><strong id="count" aria-live="polite"></strong><label><input type="checkbox" id="hide"> Hide contacted</label><label><input type="checkbox" id="only"> Only hotels with names</label></div>
+<div class="bar"><strong id="count" aria-live="polite"></strong><label><input type="checkbox" id="hide"> Hide contacted</label></div>
 <ul id="list">
 <li><input type="checkbox" id="thecharleshotel" checked data-d="1">
 <div><label for="thecharleshotel">The Charles Hotel</label><p>Harvard Square · 2.7 mi</p><p><i class="R" title="Red"></i>Red: Harvard</p><p><a class="x" href="https://charleshotel.com" target="_blank" rel="noopener">Website</a></p><div class="who"><h3>Contacts</h3><p>Not searched yet.</p></div></div>
@@ -175,9 +175,9 @@ for(const b of boxes){
   if(b.id in state)b.checked=!!state[b.id];else b.checked=!!b.dataset.d;
   b.onchange=()=>{state[b.id]=b.checked?1:0;save();count()};
 }
-document.getElementById('hide').onchange=e=>document.getElementById('list').classList.toggle('hide',e.target.checked);
+const hide=document.getElementById('hide'),applyHide=()=>document.getElementById('list').classList.toggle('hide',hide.checked);
+hide.onchange=applyHide;applyHide();
 count();
-document.getElementById('only').onchange=e=>document.getElementById('list').classList.toggle('only',e.target.checked);
 const NK='hotelNotes';
 let notes={};
 try{notes=JSON.parse(localStorage.getItem(NK))||{}}catch(e){}
